@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto Sistema de Mezclas Tipo BATCH (Bacheo) | SENA C.E.A.I.</title>
+  <meta name="description" content="Portal del Proyecto Sistema de Mezclas Tipo BATCH (Bacheo) — TIA Portal (GRAFCET / Ladder), Inversión de Giro, Arranque Estrella-Triángulo (Y-Δ), Escalado PT100 (60 °C), EPLAN P8 / ProPanel 3D y HMI ISA 101. SENA C.E.A.I." />
+  <style>
+    :root {
+      --sena-green: #39A900;
+      --sena-green-dark: #287A00;
+      --sena-green-soft: #ECF7E6;
+      --sena-navy: #00324D;
+      --sena-navy-dark: #001B2B;
+      --sena-navy-soft: #EAF2F7;
+      --accent-orange: #FF6A00;
+      --accent-blue: #1A73E8;
+      --accent-amber: #D97706;
+      --danger: #DC2626;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border: #CBD5E1;
+      --bg-body: #F4F7FA;
+      --bg-card: #FFFFFF;
+      --shadow-sm: 0 2px 8px rgba(0, 50, 77, 0.06);
+      --shadow-md: 0 10px 28px rgba(0, 50, 77, 0.12);
+      --shadow-lg: 0 20px 48px rgba(0, 27, 43, 0.28);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    /* ==================== NAVBAR ==================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid var(--sena-green);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand img {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-text .org {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--sena-green-dark);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .brand-text .title {
+      font-size: 1.03rem;
+      font-weight: 800;
+      color: var(--sena-navy);
+      line-height: 1.2;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--sena-green-soft);
+      color: var(--sena-green-dark);
+    }
+
+    .nav-links a.back-suite {
+      background: var(--sena-navy-soft);
+      color: var(--sena-navy);
+      border: 1px solid #C8DCE9;
+    }
+
+    .nav-links a.cta-nav {
+      background: var(--sena-green);
+      color: #FFFFFF;
+    }
+
+    .nav-links a.cta-nav:hover {
+      background: var(--sena-green-dark);
+      color: #FFFFFF;
+    }
+
+    /* ==================== HERO PORTADA ==================== */
+    .hero {
+      position: relative;
+      background: linear-gradient(125deg, rgba(0, 27, 43, 0.96) 0%, rgba(0, 50, 77, 0.92) 55%, rgba(40, 122, 0, 0.84) 100%);
+      color: #FFFFFF;
+      padding: 52px 20px 68px;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(57, 169, 0, 0.22);
+      border: 1px solid rgba(123, 232, 66, 0.65);
+      color: #DCFCE7;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #65E828;
+      box-shadow: 0 0 8px #65E828;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.3vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.13;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span { color: #7BE842; }
+
+    .hero-lead {
+      font-size: 0.97rem;
+      color: #E2E8F0;
+      margin-bottom: 18px;
+      max-width: 600px;
+    }
+
+    .program-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #F1F5F9;
+    }
+
+    .author-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border-left: 4px solid #7BE842;
+      padding: 9px 14px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 20px;
+      font-size: 0.87rem;
+      color: #F8FAFC;
+    }
+
+    .author-banner strong { color: #7BE842; font-weight: 800; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 19px;
+      border-radius: 8px;
+      font-size: 0.89rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--sena-green);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(57, 169, 0, 0.36);
+    }
+
+    .btn-primary:hover {
+      background: var(--sena-green-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+    }
+
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* ==================== SINÓPTICO SCADA INTERACTIVO EN HERO ==================== */
+    .scada-panel {
+      background: rgba(11, 25, 37, 0.88);
+      border: 1px solid rgba(123, 232, 66, 0.45);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .scada-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .scada-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #7BE842;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .scada-status {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #F8FAFC;
+    }
+
+    .scada-svg-box {
+      background: #0F2233;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .scada-svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .scada-controls {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .phase-btn {
+      background: rgba(255, 255, 255, 0.11);
+      color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      padding: 7px 6px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .phase-btn:hover,
+    .phase-btn.active {
+      background: var(--sena-green);
+      border-color: var(--sena-green);
+      color: #FFFFFF;
+    }
+
+    .scada-note {
+      margin-top: 9px;
+      font-size: 0.78rem;
+      color: #CBD5E1;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border-left: 3px solid #7BE842;
+    }
+
+    /* Animaciones SVG */
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .mixer-cw { transform-origin: 270px 218px; animation: spinCW 1.1s linear infinite; }
+    .mixer-ccw { transform-origin: 270px 218px; animation: spinCCW 1.1s linear infinite; }
+
+    /* ==================== KPI STRIP ==================== */
+    .kpi-strip {
+      max-width: 1240px;
+      margin: -30px auto 40px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--sena-green);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .kpi-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .kpi-value {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--sena-navy);
+      margin: 4px 0 2px;
+    }
+
+    .kpi-sub { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ==================== SECCIONES ==================== */
+    .section {
+      max-width: 1240px;
+      margin: 0 auto 50px;
+      padding: 0 20px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #E2E8F0;
+    }
+
+    .section-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--sena-green-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 4px;
+    }
+
+    .section-head h2 {
+      font-size: 1.56rem;
+      color: var(--sena-navy);
+      font-weight: 800;
+    }
+
+    .section-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      max-width: 780px;
+      margin-top: 4px;
+    }
+
+    /* Banner evaluación */
+    .eval-banner {
+      background: linear-gradient(120deg, var(--sena-navy) 0%, #074C70 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      border-left: 6px solid var(--sena-green);
+    }
+
+    .eval-banner h3 { font-size: 1.16rem; margin-bottom: 4px; }
+    .eval-banner p { font-size: 0.88rem; color: #DBEAFE; max-width: 680px; }
+
+    /* Pilares evaluativos */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-top {
+      background: #F8FAFC;
+      padding: 15px 20px;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .section-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--sena-green-dark);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .card-top h3 {
+      font-size: 1.06rem;
+      color: var(--sena-navy);
+      font-weight: 800;
+    }
+
+    .pts-badge {
+      background: var(--sena-navy);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pts-badge.orange { background: var(--accent-orange); }
+    .pts-badge.green { background: var(--sena-green); }
+
+    .card-body {
+      padding: 16px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .spec-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      background: var(--sena-navy-soft);
+      color: var(--sena-navy);
+      border: 1px solid #C8DCE9;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .chip.green {
+      background: var(--sena-green-soft);
+      color: var(--sena-green-dark);
+      border-color: #B9E2A4;
+    }
+
+    .card-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .card-list li {
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .card-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--sena-green);
+      font-weight: 800;
+    }
+
+    .card-list strong { color: var(--text-main); }
+
+    code {
+      background: #EEF2F6;
+      color: var(--sena-navy);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* ==================== FASES DEL PROCESO ==================== */
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .phase-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--sena-navy);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .phase-card.f1 { border-top-color: var(--accent-blue); }
+    .phase-card.f2 { border-top-color: var(--accent-orange); }
+    .phase-card.f3 { border-top-color: var(--sena-green); }
+
+    .phase-num {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--sena-green-dark);
+    }
+
+    .phase-card h3 {
+      font-size: 1.08rem;
+      color: var(--sena-navy);
+      font-weight: 800;
+    }
+
+    .phase-card ol {
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modes-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .mode-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--sena-green);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-box.silo-bridge {
+      border-left-color: var(--accent-orange);
+      background: #FFFBF5;
+    }
+
+    .mode-box h4 {
+      font-size: 1rem;
+      color: var(--sena-navy);
+      margin-bottom: 6px;
+    }
+
+    .mode-box p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* ==================== LABORATORIO DE ESCALADO PT100 (60°C) ==================== */
+    .lab-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .slider-row {
+      margin: 14px 0;
+    }
+
+    .slider-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--sena-navy);
+      margin-bottom: 6px;
+    }
+
+    .slider-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--sena-green);
+      cursor: pointer;
+    }
+
+    .preset-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .preset-btn {
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #F1F5F9;
+      color: var(--sena-navy);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .preset-btn:hover {
+      background: var(--sena-green-soft);
+      border-color: var(--sena-green);
+      color: var(--sena-green-dark);
+    }
+
+    .calc-results {
+      background: var(--sena-navy-dark);
+      color: #F8FAFC;
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 8px;
+      font-size: 0.86rem;
+    }
+
+    .calc-row strong {
+      font-size: 1.1rem;
+      color: #7BE842;
+      font-family: Consolas, monospace;
+    }
+
+    .thermostat-badge {
+      padding: 9px 12px;
+      border-radius: 7px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .thermo-heating {
+      background: rgba(255, 106, 0, 0.22);
+      border: 1px solid #FF6A00;
+      color: #FDBA74;
+    }
+
+    .thermo-reached {
+      background: rgba(57, 169, 0, 0.25);
+      border: 1px solid #7BE842;
+      color: #DCFCE7;
+    }
+
+    /* ==================== TABLAS I/O ==================== */
+    .io-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .table-card-head {
+      background: var(--sena-navy);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .table-card-head.green { background: var(--sena-green-dark); }
+
+    .table-scroll { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    th, td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #E2E8F0;
+      text-align: left;
+    }
+
+    th {
+      background: #F8FAFC;
+      color: var(--sena-navy);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* ==================== NORMATIVA ==================== */
+    .norm-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .norm-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--sena-navy);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .norm-card strong {
+      display: block;
+      color: var(--sena-navy);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .norm-card p { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+      background: var(--sena-navy-dark);
+      color: #CBD5E1;
+      padding: 32px 20px;
+      margin-top: 36px;
+      border-top: 4px solid var(--sena-green);
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.84rem;
+    }
+
+    .footer-brand strong {
+      color: #FFFFFF;
+      display: block;
+      font-size: 0.96rem;
+      margin-bottom: 2px;
+    }
+
+    .footer-meta { text-align: right; }
+    .footer-meta span { color: #7BE842; font-weight: 700; }
+
+    @media (max-width: 1020px) {
+      .hero-inner, .cards-grid, .phases-grid, .modes-strip, .lab-card, .io-grid, .norm-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-grid, .scada-controls { grid-template-columns: 1fr 1fr; }
+      .footer-meta { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#inicio">
+        <img
+          src="https://www.camaraocana.com/wp-content/uploads/2025/10/logo-sena-verde-complementario-png-2022.png"
+          alt="Logo SENA"
+          onerror="this.src='https://bogota.gov.co/sites/default/files/inline-images/logosena.png';"
+        />
+        <div class="brand-text">
+          <div class="org">SENA · Regional Valle del Cauca · C.E.A.I.</div>
+          <div class="title">Proyecto Sistema de Mezclas Tipo BATCH (Bacheo)</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html" class="back-suite">← Suite</a>
+        <a href="#evaluacion">Evaluación</a>
+        <a href="#fases">Fases del Proceso</a>
+        <a href="#escalado">Escalado 60 °C</a>
+        <a href="#mapeo">Mapeo I/O</a>
+        <a href="BATCH.html" class="cta-nav">📋 Lista de Chequeo</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO PORTADA -->
+  <section id="inicio" class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Fase 5 · Control Programable · RAE22 · 88 Horas
+        </div>
+        <h1>
+          Sistema de Mezclas Tipo <span>BATCH (Bacheo)</span>
+        </h1>
+        <p class="hero-lead">
+          Diseño, ingeniería eléctrica y programación estructurada en <strong>TIA Portal (GRAFCET / Ladder)</strong> para un reactor de mezclas por lotes: dosificación secuencial con dos bombas, tratamiento térmico a <strong>60 °C</strong> con <strong>mezclador reversible</strong> y evacuación mediante <strong>arranque Estrella–Triángulo (Y–Δ)</strong> hacia la tolva del Sistema SILO.
+        </p>
+
+        <div class="program-pills">
+          <span class="pill">ASM · Cód. 224312</span>
+          <span class="pill">S7-1200 · TIA Portal</span>
+          <span class="pill">Inversión de Giro + Y–Δ</span>
+          <span class="pill">PT100 · NORM_X / SCALE_X</span>
+          <span class="pill">EPLAN P8 · HMI ISA 101</span>
+        </div>
+
+        <div class="author-banner">
+          <span>👨‍🏫 Instructor Evaluador: <strong>Ing. Brayan Camilo Noreña Agudelo</strong></span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="BATCH.html" class="btn btn-primary">📋 Abrir Lista de Chequeo (BATCH.html)</a>
+          <a href="#fases" class="btn btn-ghost">⚙️ Explorar las 3 Fases</a>
+          <a href="index_SILO.html" class="btn btn-ghost">🔗 Ir al Sistema SILO</a>
+        </div>
+      </div>
+
+      <!-- SINÓPTICO SCADA INTERACTIVO DEL SISTEMA BATCH -->
+      <div class="scada-panel">
+        <div class="scada-header">
+          <span class="scada-title">Sinóptico SCADA Interactivo · Reactor BATCH</span>
+          <span id="scadaBadge" class="scada-status">ESTADO: REPOSO (STOP)</span>
+        </div>
+
+        <div class="scada-svg-box">
+          <svg viewBox="0 0 540 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama SCADA interactivo del Sistema BATCH">
+            <!-- Fondo técnico -->
+            <rect width="540" height="330" fill="#0F2233"/>
+            <g stroke="#1D3549" stroke-width="1">
+              <line x1="0" y1="60" x2="540" y2="60"/><line x1="0" y1="120" x2="540" y2="120"/>
+              <line x1="0" y1="180" x2="540" y2="180"/><line x1="0" y1="240" x2="540" y2="240"/>
+              <line x1="90" y1="0" x2="90" y2="330"/><line x1="180" y1="0" x2="180" y2="330"/>
+              <line x1="270" y1="0" x2="270" y2="330"/><line x1="360" y1="0" x2="360" y2="330"/>
+              <line x1="450" y1="0" x2="450" y2="330"/>
+            </g>
+
+            <!-- Tuberías de entrada (PUMP 1 y PUMP 2) -->
+            <path id="pipe1" d="M 55 82 L 155 82 L 155 110 L 210 110" fill="none" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+            <path id="pipe2" d="M 485 82 L 385 82 L 385 110 L 330 110" fill="none" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+            <!-- Tubería de evacuación (PUMP 3 hacia SILO) -->
+            <path id="pipe3" d="M 270 278 L 270 302 L 485 302" fill="none" stroke="#475569" stroke-width="9" stroke-linecap="round"/>
+
+            <!-- Etiquetas de componentes -->
+            <text x="20" y="45" fill="#94A3B8" font-size="11" font-weight="700">COMP. A</text>
+            <text x="455" y="45" fill="#94A3B8" font-size="11" font-weight="700">COMP. B</text>
+
+            <!-- PUMP 1 -->
+            <circle id="svgPump1" cx="95" cy="82" r="20" fill="#1E293B" stroke="#94A3B8" stroke-width="3"/>
+            <text x="95" y="86" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">P1</text>
+            <text x="95" y="116" text-anchor="middle" fill="#CBD5E1" font-size="10" font-weight="700">PUMP 1 (5s)</text>
+
+            <!-- PUMP 2 -->
+            <circle id="svgPump2" cx="445" cy="82" r="20" fill="#1E293B" stroke="#94A3B8" stroke-width="3"/>
+            <text x="445" y="86" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">P2</text>
+            <text x="445" y="116" text-anchor="middle" fill="#CBD5E1" font-size="10" font-weight="700">PUMP 2</text>
+
+            <!-- TANQUE REACTOR BATCH -->
+            <rect x="195" y="105" width="150" height="173" rx="14" fill="#172A3A" stroke="#94A3B8" stroke-width="3"/>
+            <!-- Líquido dinámico -->
+            <rect id="svgLiquid" x="198" y="255" width="144" height="20" rx="8" fill="#0284C7" opacity="0.88"/>
+
+            <!-- Motor y Eje del Mezclador (MIXER) -->
+            <rect id="svgMixerMotor" x="247" y="42" width="46" height="34" rx="6" fill="#1E293B" stroke="#94A3B8" stroke-width="2.5"/>
+            <text x="270" y="63" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">MIXER</text>
+            <line x1="270" y1="76" x2="270" y2="218" stroke="#CBD5E1" stroke-width="4"/>
+            <g id="svgBlades">
+              <ellipse cx="250" cy="218" rx="18" ry="6" fill="#94A3B8"/>
+              <ellipse cx="290" cy="218" rx="18" ry="6" fill="#94A3B8"/>
+              <circle cx="270" cy="218" r="6" fill="#E2E8F0"/>
+            </g>
+
+            <!-- Resistencia Calentador (HEATER) -->
+            <path id="svgHeater" d="M 215 248 L 228 236 L 241 258 L 254 236 L 267 258 L 280 236 L 293 258 L 306 236 L 320 248" fill="none" stroke="#64748B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="270" y="271" text-anchor="middle" fill="#CBD5E1" font-size="9.5" font-weight="700">HEATER</text>
+
+            <!-- Sensores de nivel HIGH-LEVEL y LOW-LEVEL -->
+            <rect id="svgHighLvl" x="172" y="132" width="24" height="12" rx="3" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/>
+            <text x="166" y="141" text-anchor="end" fill="#E2E8F0" font-size="10" font-weight="700">HIGH-LEVEL</text>
+
+            <rect id="svgLowLvl" x="172" y="252" width="24" height="12" rx="3" fill="#39A900" stroke="#7BE842" stroke-width="1.5"/>
+            <text x="166" y="261" text-anchor="end" fill="#E2E8F0" font-size="10" font-weight="700">LOW-LEVEL</text>
+
+            <!-- Sensor de Temperatura T1 / PT100 -->
+            <rect id="svgThermo" x="344" y="185" width="74" height="32" rx="6" fill="#1E293B" stroke="#94A3B8" stroke-width="1.8"/>
+            <text x="381" y="198" text-anchor="middle" fill="#94A3B8" font-size="9" font-weight="700">T1 (PT100)</text>
+            <text id="svgTempVal" x="381" y="212" text-anchor="middle" fill="#7BE842" font-size="12" font-weight="800">24.0 °C</text>
+
+            <!-- PUMP 3 (Arranque Y-Delta) -->
+            <circle id="svgPump3" cx="385" cy="302" r="20" fill="#1E293B" stroke="#94A3B8" stroke-width="3"/>
+            <text x="385" y="306" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">P3 Y-Δ</text>
+            <text x="488" y="294" text-anchor="end" fill="#7BE842" font-size="10" font-weight="800">HACIA SILO →</text>
+
+            <!-- Panel de Pilotos STOP / RUN / IDLE -->
+            <rect x="16" y="176" width="112" height="58" rx="8" fill="#0B1925" stroke="#334155" stroke-width="1.5"/>
+            <text x="72" y="191" text-anchor="middle" fill="#94A3B8" font-size="9" font-weight="700">PANEL PILOTOS</text>
+            <circle id="pilStop" cx="38" cy="211" r="9" fill="#DC2626"/>
+            <text x="38" y="229" text-anchor="middle" fill="#E2E8F0" font-size="8.5" font-weight="700">STOP</text>
+            <circle id="pilRun" cx="72" cy="211" r="9" fill="#334155"/>
+            <text x="72" y="229" text-anchor="middle" fill="#E2E8F0" font-size="8.5" font-weight="700">RUN</text>
+            <circle id="pilIdle" cx="106" cy="211" r="9" fill="#334155"/>
+            <text x="106" y="229" text-anchor="middle" fill="#E2E8F0" font-size="8.5" font-weight="700">IDLE</text>
+          </svg>
+        </div>
+
+        <div class="scada-controls">
+          <button type="button" class="phase-btn active" onclick="setPhase(0, this)">Reposo (STOP)</button>
+          <button type="button" class="phase-btn" onclick="setPhase(1, this)">1. Llenado</button>
+          <button type="button" class="phase-btn" onclick="setPhase(2, this)">2. Tratamiento</button>
+          <button type="button" class="phase-btn" onclick="setPhase(3, this)">3. Evacuación Y-Δ</button>
+        </div>
+        <div id="scadaNote" class="scada-note">
+          <strong>Estado Inicial:</strong> Máquina energizada con piloto <code>STOP</code> encendido y nivel en <code>LOW-LEVEL</code>. Lista para iniciar en Ciclo Único o Ciclo Continuo (5 ciclos).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDICADORES CLAVE -->
+  <div class="kpi-strip">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Instrumento Evaluativo</div>
+        <div class="kpi-value">20 Criterios</div>
+        <div class="kpi-sub">4 ejes técnicos en BATCH.html</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Secuencia de Proceso</div>
+        <div class="kpi-value">3 Fases · 5 Lotes</div>
+        <div class="kpi-sub">Llenado · Tratamiento · Evacuación</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Potencia y Analógica</div>
+        <div class="kpi-value">Inv. Giro + Y–Δ</div>
+        <div class="kpi-sub">Mezclador 5s/5s/5s · T1 60 °C · P3 Y–Δ</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Juicio de Aprobación</div>
+        <div class="kpi-value">&ge; 85 / 100 pts</div>
+        <div class="kpi-sub">Calificación parcial, progreso y PDF</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 1: ESTRUCTURA EVALUATIVA -->
+  <section id="evaluacion" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Lista de Chequeo de Producto y Desempeño · RAE22</div>
+        <h2>Estructura de Evaluación del Proyecto BATCH</h2>
+        <p class="section-desc">
+          El proyecto se califica sobre <strong>100 puntos</strong> distribuidos en cuatro pilares de ingeniería, con aprobación mínima de <strong>85 puntos</strong>, alineados con el formato institucional del C.E.A.I.
+        </p>
+      </div>
+    </div>
+
+    <div class="eval-banner">
+      <div>
+        <h3>Instrumento Oficial de Revisión — Sistema de Mezclas Tipo BATCH</h3>
+        <p>
+          Evalúa en tiempo real los 20 criterios (Documentación APA, EPLAN P8 / ProPanel 3D, Lógica TIA Portal en Ciclo Único y Continuo, e Interfaz HMI ISA 101) con emisión automática de veredicto y PDF.
+        </p>
+      </div>
+      <a href="BATCH.html" class="btn btn-primary">📋 Ir a la Lista de Chequeo BATCH</a>
+    </div>
+
+    <div class="cards-grid">
+      <article class="pillar-card">
+        <div class="card-top">
+          <div>
+            <span class="section-tag">Sección 1 · Ítems 1 al 4</span>
+            <h3>Documentación Técnica, Mapeo I/O y Sustentación</h3>
+          </div>
+          <span class="pts-badge">15 pts</span>
+        </div>
+        <div class="card-body">
+          <div class="spec-chips">
+            <span class="chip green">Word (Norma APA)</span>
+            <span class="chip">Matriz GEMMA</span>
+            <span class="chip">PowerPoint</span>
+          </div>
+          <ul class="card-list">
+            <li><strong>Informe técnico APA (4 pts):</strong> Objetivos RAE22, función global, análisis estructural, conclusiones y bibliografía.</li>
+            <li><strong>Mapeo I/O completo (4 pts):</strong> Entradas digitales, canal analógico <code>%IW64</code> (PT100), bombas 1–3, mezclador, calentador y pilotos.</li>
+            <li><strong>Evolución temporal y GEMMA (3 pts):</strong> Matriz de estados (Paro, Marcha, Llenado 1/2, Tratamiento, Evacuación y Fallo).</li>
+            <li><strong>Sustentación (4 pts):</strong> Exposición técnica sustentada en IEC 61131-3, IEC 60204-1, ISA 5.1/101 y RETIE.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="pillar-card">
+        <div class="card-top">
+          <div>
+            <span class="section-tag">Sección 2 · Ítems 5 al 9</span>
+            <h3>Diseño Eléctrico (EPLAN P8) y Gemelo 3D (ProPanel)</h3>
+          </div>
+          <span class="pts-badge">25 pts</span>
+        </div>
+        <div class="card-body">
+          <div class="spec-chips">
+            <span class="chip green">Inversión de Giro</span>
+            <span class="chip">Arranque Y–Δ</span>
+            <span class="chip">Smart PDF + *.zw1</span>
+          </div>
+          <ul class="card-list">
+            <li><strong>Protecciones y sectorización (5 pts):</strong> Termomagnéticos AC, fuente 24 VDC, relés térmicos y borneras.</li>
+            <li><strong>Potencia Mezclador (5 pts):</strong> Inversor de giro (<code>KM_DER</code> / <code>KM_IZQ</code>) con doble enclavamiento eléctrico y mecánico.</li>
+            <li><strong>Potencia Bomba #3 (5 pts):</strong> Arranque Estrella–Triángulo (<code>KM_L</code>, <code>KM_Y</code>, <code>KM_Δ</code>) con enclavamiento seguro.</li>
+            <li><strong>Aislamiento y ProPanel 3D (10 pts):</strong> Relés de interfaz en salidas PLC, gabinete 3D con ruteo, BOM y respaldo <code>*.zw1</code>.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="pillar-card">
+        <div class="card-top">
+          <div>
+            <span class="section-tag">Sección 3 · Ítems 10 al 16</span>
+            <h3>Programación del PLC y Secuencia BATCH (TIA Portal)</h3>
+          </div>
+          <span class="pts-badge orange">40 pts</span>
+        </div>
+        <div class="card-body">
+          <div class="spec-chips">
+            <span class="chip green">GRAFCET / Ladder</span>
+            <span class="chip">Ciclo Único / Continuo (5)</span>
+            <span class="chip">PT100 · 60 °C</span>
+          </div>
+          <ul class="card-list">
+            <li><strong>Arquitectura IEC 61131-3 (5 pts):</strong> GRAFCET y Ladder estructurado con bloques FC/FB/DB comentados.</li>
+            <li><strong>Fase 1 — Llenado (6 pts):</strong> <code>PUMP 1</code> (5 s) → <code>PUMP 2</code> + <code>IDLE</code> → paro en <code>HIGH-LEVEL</code>.</li>
+            <li><strong>Fase 2 — Tratamiento (13 pts):</strong> Pausa 5 s → <code>HEATER</code> + <code>MIXER</code> (5 s Der / 5 s Paro / 5 s Izq) hasta <code>T1 = 60 °C</code>.</li>
+            <li><strong>Fase 3, Ciclos y Seguridad (16 pts):</strong> <code>PUMP 3 (Y–Δ)</code> hasta <code>LOW-LEVEL</code>, divergencia excluyente Único vs. Continuo (<code>CTU = 5</code>) y paro seguro.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="pillar-card">
+        <div class="card-top">
+          <div>
+            <span class="section-tag">Sección 4 · Ítems 17 al 20</span>
+            <h3>Interfaz HMI (ISA 101) y Comisionamiento BATCH → SILO</h3>
+          </div>
+          <span class="pts-badge green">20 pts</span>
+        </div>
+        <div class="card-body">
+          <div class="spec-chips">
+            <span class="chip green">WinCC · ISA 101</span>
+            <span class="chip">Alarmas y Tendencia</span>
+            <span class="chip">Enlace SILO</span>
+          </div>
+          <ul class="card-list">
+            <li><strong>Estética ISA 101 (5 pts):</strong> Fondos neutros, codificación cromática de estados y lectura sin fatiga visual.</li>
+            <li><strong>Sinóptico dinámico (5 pts):</strong> Animación de nivel, bombas 1–3 (estado Y/Δ), sentido de giro, temperatura y contador (0–5).</li>
+            <li><strong>Mando y alarmas (5 pts):</strong> Selectores de ciclo, START/STOP, reset de contador y gestión de fallos térmicos.</li>
+            <li><strong>Integración de planta (5 pts):</strong> Validación en PLCSIM / banco real y verificación de entrega hacia la tolva del SILO.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: LAS 3 FASES DEL PROCESO Y MODOS DE OPERACIÓN -->
+  <section id="fases" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Ingeniería de Proceso · Control Secuencial</div>
+        <h2>Fases Operativas y Modos de Funcionamiento</h2>
+        <p class="section-desc">
+          El proceso BATCH ejecuta tres fases estrictamente encadenadas y permite operar en <strong>Ciclo Único</strong> o en <strong>Ciclo Continuo (5 lotes automáticos)</strong>.
+        </p>
+      </div>
+    </div>
+
+    <div class="phases-grid">
+      <article class="phase-card f1">
+        <span class="phase-num">Fase 01 · Dosificación</span>
+        <h3>Llenado Secuencial (PUMP 1 → PUMP 2)</h3>
+        <ol>
+          <li>Al energizar la máquina se enciende el piloto <code>STOP</code>.</li>
+          <li>Al pulsar <code>START</code> se activa <strong>Bomba #1 (<code>PUMP 1</code>)</strong>, enciende <code>RUN</code> y apaga <code>STOP</code>.</li>
+          <li>Tras <strong>5 segundos</strong>, apaga <code>PUMP 1</code>, activa <strong>Bomba #2 (<code>PUMP 2</code>)</strong> y enciende el piloto <code>IDLE</code>.</li>
+          <li>Cuando se activa el sensor de nivel alto <code>HIGH-LEVEL</code>, se apaga <code>PUMP 2</code> y concluye el llenado.</li>
+        </ol>
+      </article>
+
+      <article class="phase-card f2">
+        <span class="phase-num">Fase 02 · Acondicionamiento</span>
+        <h3>Tratamiento (Inversión de Giro + 60 °C)</h3>
+        <ol>
+          <li>Se ejecuta una <strong>pausa de 5 segundos</strong> de estabilización con tanque lleno.</li>
+          <li>Se activan simultáneamente el <strong>Calentador (<code>HEATER</code>)</strong> y el <strong>Mezclador (<code>MIXER</code>)</strong>.</li>
+          <li><code>MIXER</code> repite el ciclo reversible: <strong>5 s derecha</strong> → <strong>5 s pausa</strong> → <strong>5 s izquierda</strong>.</li>
+          <li>Al detectar <strong>60 °C</strong> en el termostato <code>T1</code> (o PT100 <code>%IW64</code>), se apagan <code>HEATER</code> y <code>MIXER</code>.</li>
+        </ol>
+      </article>
+
+      <article class="phase-card f3">
+        <span class="phase-num">Fase 03 · Descarga Y–Δ</span>
+        <h3>Evacuación (PUMP 3 Arranque Y–Δ)</h3>
+        <ol>
+          <li>Se enciende la <strong>Bomba #3 (<code>PUMP 3</code>)</strong> para evacuar el producto homogeneizado.</li>
+          <li>El motor arranca obligatoriamente en <strong>Estrella–Triángulo (<code>Y–Δ</code>)</strong> con transición temporizada segura.</li>
+          <li>El vaciado finaliza al activarse el sensor de nivel bajo <code>LOW-LEVEL</code>, apagando <code>PUMP 3</code>.</li>
+          <li>El producto evacuado abastece directamente el tanque del <strong>Sistema SILO</strong>.</li>
+        </ol>
+      </article>
+    </div>
+
+    <div class="modes-strip">
+      <div class="mode-box">
+        <h4>🔁 Divergencia Excluyente: Ciclo Único vs. Ciclo Continuo (5 Ciclos)</h4>
+        <p>
+          Al terminar la Fase 3 (<code>LOW-LEVEL</code>), en <strong>Ciclo Único</strong> (o Manual) el sistema apaga <code>RUN</code> y enciende <code>STOP</code> regresando al estado inicial. En <strong>Ciclo Continuo</strong>, un contador ascendente (<code>CTU</code>, <code>PV = 5</code>) reinicia automáticamente el bacheo hasta completar <strong>5 lotes</strong>, manteniendo <code>RUN</code> activo durante toda la producción.
+        </p>
+      </div>
+      <div class="mode-box silo-bridge">
+        <h4>🔗 Integración de Línea: Planta BATCH → Sistema SILO</h4>
+        <p>
+          En la arquitectura formativa del C.E.A.I., el <strong>Sistema BATCH</strong> prepara, mezcla y lleva a 60 °C el fluido industrial que posteriormente alimenta la tolva del <strong>Sistema SILO</strong> (sensor ultrasónico <code>SB9</code>) para el envasado secuencial de botellas con control de calidad.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: LABORATORIO INTERACTIVO DE ESCALADO ANALÓGICO (PT100 - 60°C) -->
+  <section id="escalado" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">TIA Portal · Bloques NORM_X y SCALE_X · Canal %IW64</div>
+        <h2>Laboratorio Interactivo: Escalado Analógico de Temperatura (PT100)</h2>
+        <p class="section-desc">
+          Verifica la matemática que ejecuta el PLC S7-1200 durante la <strong>Fase 2 (Tratamiento)</strong> para transformar las cuentas del conversor ADC (<code>0 – 27648</code>) a unidades de ingeniería (<code>20.0 – 100.0 °C</code>) y detectar el umbral exacto de <strong>60.0 °C</strong>.
+        </p>
+      </div>
+    </div>
+
+    <div class="lab-card">
+      <div>
+        <h3 style="color:var(--sena-navy); margin-bottom:6px;">Simulador de Entrada Analógica <code>%IW64</code> (PT100 · 0–10 V / 4–20 mA)</h3>
+        <p style="font-size:0.86rem; color:var(--text-muted);">
+          Desliza el valor de cuentas ADC que lee el módulo analógico del S7-1200 o selecciona un punto de prueba rápido para comprobar los bloques <code>NORM_X</code> y <code>SCALE_X</code>:
+        </p>
+
+        <div class="slider-row">
+          <label for="adcSlider">
+            <span>Valor crudo en <code>%IW64</code> (INT):</span>
+            <span id="adcLabel">13824 cuentas</span>
+          </label>
+          <input type="range" id="adcSlider" min="0" max="27648" step="1" value="13824" oninput="updateScaling(this.value)" />
+        </div>
+
+        <div class="preset-btns">
+          <button type="button" class="preset-btn" onclick="setAdc(0)">0 cuentas (20 °C)</button>
+          <button type="button" class="preset-btn" onclick="setAdc(6912)">6912 cuentas (40 °C)</button>
+          <button type="button" class="preset-btn" onclick="setAdc(13824)">13824 cuentas (60 °C · Setpoint)</button>
+          <button type="button" class="preset-btn" onclick="setAdc(20736)">20736 cuentas (80 °C)</button>
+          <button type="button" class="preset-btn" onclick="setAdc(27648)">27648 cuentas (100 °C)</button>
+        </div>
+      </div>
+
+      <div class="calc-results">
+        <div class="calc-row">
+          <span>Entrada Cruda <code>%IW64</code></span>
+          <strong id="outRaw">13824</strong>
+        </div>
+        <div class="calc-row">
+          <span><code>NORM_X</code> (0.0 – 1.0)</span>
+          <strong id="outNorm">0.5000</strong>
+        </div>
+        <div class="calc-row">
+          <span><code>SCALE_X</code> (20.0 – 100.0 °C)</span>
+          <strong id="outTemp">60.0 °C</strong>
+        </div>
+        <div id="thermoState" class="thermostat-badge thermo-reached">
+          ✓ TEMPERATURA OBJETIVO ALCANZADA (&ge; 60 °C) → APAGAR HEATER Y MIXER
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4: MAPEO I/O DE REFERENCIA -->
+  <section id="mapeo" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Arquitectura S7-1200 · Referencia de Cableado</div>
+        <h2>Mapeo Sugerido de Entradas y Salidas (I/O)</h2>
+        <p class="section-desc">
+          Tabla base de variables simbólicas y direccionamiento sugerido en PLC SIEMENS S7-1200 para la implementación en TIA Portal y planos eléctricos en EPLAN P8.
+        </p>
+      </div>
+    </div>
+
+    <div class="io-grid">
+      <div class="table-card">
+        <div class="table-card-head">Entradas del Sistema (Digitales %I y Analógica %IW)</div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Tag Simbólico</th><th>Dir. Sugerida</th><th>Tipo</th><th>Función en Proceso</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>START</code></td><td><code>%I0.0</code></td><td>NA</td><td>Inicio de ciclo BATCH</td></tr>
+              <tr><td><code>STOP</code></td><td><code>%I0.1</code></td><td>NC</td><td>Parada segura del proceso</td></tr>
+              <tr><td><code>SEL_UNICO</code></td><td><code>%I0.2</code></td><td>NA</td><td>Selector modo Ciclo Único</td></tr>
+              <tr><td><code>SEL_CONT</code></td><td><code>%I0.3</code></td><td>NA</td><td>Selector modo Ciclo Continuo (5 lotes)</td></tr>
+              <tr><td><code>HIGH_LEVEL</code></td><td><code>%I0.4</code></td><td>NA</td><td>Sensor de nivel alto del tanque</td></tr>
+              <tr><td><code>LOW_LEVEL</code></td><td><code>%I0.5</code></td><td>NA</td><td>Sensor de nivel bajo (fin evacuación)</td></tr>
+              <tr><td><code>T1_60C</code></td><td><code>%I0.6</code></td><td>NA</td><td>Termostato digital 60 °C (opcional/respaldo)</td></tr>
+              <tr><td><code>F_TERMICO</code></td><td><code>%I0.7</code></td><td>NC</td><td>Contacto 95–96 relés térmicos (fallo)</td></tr>
+              <tr><td><code>AI_PT100</code></td><td><code>%IW64</code></td><td>INT</td><td>Entrada analógica temperatura (0–27648)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-card-head green">Salidas del Sistema (Actuadores de Potencia y Pilotos %Q)</div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Tag Simbólico</th><th>Dir. Sugerida</th><th>Actuador</th><th>Acción en Planta</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>PUMP_1</code></td><td><code>%Q0.0</code></td><td>Contactor KM1</td><td>Bomba #1 · Componente A (5 s)</td></tr>
+              <tr><td><code>PUMP_2</code></td><td><code>%Q0.1</code></td><td>Contactor KM2</td><td>Bomba #2 · Componente B (hasta HIGH)</td></tr>
+              <tr><td><code>MIXER_DER</code></td><td><code>%Q0.2</code></td><td>Contactor KM3</td><td>Mezclador giro derecha (5 s)</td></tr>
+              <tr><td><code>MIXER_IZQ</code></td><td><code>%Q0.3</code></td><td>Contactor KM4</td><td>Mezclador giro izquierda (5 s)</td></tr>
+              <tr><td><code>HEATER</code></td><td><code>%Q0.4</code></td><td>Relé / SSR</td><td>Calentador eléctrico (hasta 60 °C)</td></tr>
+              <tr><td><code>PUMP3_LIN</code></td><td><code>%Q0.5</code></td><td>KM5 (Línea)</td><td>Bomba #3 · Contactor principal Y–Δ</td></tr>
+              <tr><td><code>PUMP3_Y</code></td><td><code>%Q0.6</code></td><td>KM6 (Estrella)</td><td>Bomba #3 · Arranque en Estrella</td></tr>
+              <tr><td><code>PUMP3_D</code></td><td><code>%Q0.7</code></td><td>KM7 (Triángulo)</td><td>Bomba #3 · Régimen en Triángulo</td></tr>
+              <tr><td><code>PIL_STOP / RUN / IDLE</code></td><td><code>%Q1.0–1.2</code></td><td>Pilotos LED</td><td>Señalización de estado (ISA 101)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 5: NORMATIVA -->
+  <section id="normativa" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Estándares de Ingeniería Aplicados</div>
+        <h2>Normativa Técnica de Referencia</h2>
+      </div>
+    </div>
+    <div class="norm-grid">
+      <div class="norm-card">
+        <strong>IEC 61131-3 &amp; Guía GEMMA</strong>
+        <p>Programación estructurada en GRAFCET y Ladder, gestión formal de modos de marcha, parada, ciclos y estados de fallo.</p>
+      </div>
+      <div class="norm-card">
+        <strong>IEC 60204-1 · NTC 2050 · RETIE</strong>
+        <p>Seguridad eléctrica en tableros de máquinas, enclavamientos de potencia (inversión y Y–Δ), protecciones térmicas y cableado en EPLAN P8.</p>
+      </div>
+      <div class="norm-card">
+        <strong>ANSI / ISA 5.1 &amp; ISA 101</strong>
+        <p>Simbología de instrumentación P&amp;ID (PT100, sensores de nivel, bombas) y diseño de pantallas HMI situacionales de alto desempeño.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>Servicio Nacional de Aprendizaje — SENA</strong>
+        Regional Valle del Cauca · Centro de Electricidad y Automatización Industrial (C.E.A.I.)<br />
+        Proyecto Formativo: Sistema de Mezclas Tipo BATCH (Bacheo) · ASM (224312)
+      </div>
+      <div class="footer-meta">
+        Elaborado por: <span>Ing. Brayan Camilo Noreña Agudelo</span><br />
+        <a href="index.html" style="color:#CBD5E1; text-decoration:underline;">Volver a la Suite</a> ·
+        <a href="BATCH.html" style="color:#7BE842; text-decoration:underline; font-weight:700;">Abrir Lista de Chequeo</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Simulación visual de fases en el Sinóptico SCADA */
+    let mixerInterval = null;
+    let mixerStep = 0;
+
+    function clearMixerCycle() {
+      if (mixerInterval) {
+        clearInterval(mixerInterval);
+        mixerInterval = null;
+      }
+      const blades = document.getElementById("svgBlades");
+      blades.setAttribute("class", "");
+    }
+
+    function setPhase(phase, btn) {
+      document.querySelectorAll(".phase-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      clearMixerCycle();
+
+      const p1 = document.getElementById("svgPump1");
+      const p2 = document.getElementById("svgPump2");
+      const p3 = document.getElementById("svgPump3");
+      const pipe1 = document.getElementById("pipe1");
+      const pipe2 = document.getElementById("pipe2");
+      const pipe3 = document.getElementById("pipe3");
+      const liq = document.getElementById("svgLiquid");
+      const motor = document.getElementById("svgMixerMotor");
+      const blades = document.getElementById("svgBlades");
+      const heater = document.getElementById("svgHeater");
+      const hi = document.getElementById("svgHighLvl");
+      const lo = document.getElementById("svgLowLvl");
+      const tempVal = document.getElementById("svgTempVal");
+      const pilStop = document.getElementById("pilStop");
+      const pilRun = document.getElementById("pilRun");
+      const pilIdle = document.getElementById("pilIdle");
+      const badge = document.getElementById("scadaBadge");
+      const note = document.getElementById("scadaNote");
+
+      // Reset visual defaults
+      [p1, p2, p3, motor].forEach(el => { el.setAttribute("fill", "#1E293B"); el.setAttribute("stroke", "#94A3B8"); });
+      [pipe1, pipe2, pipe3].forEach(el => el.setAttribute("stroke", "#475569"));
+      heater.setAttribute("stroke", "#64748B");
+      hi.setAttribute("fill", "#334155"); hi.setAttribute("stroke", "#94A3B8");
+      lo.setAttribute("fill", "#334155"); lo.setAttribute("stroke", "#94A3B8");
+      pilStop.setAttribute("fill", "#334155");
+      pilRun.setAttribute("fill", "#334155");
+      pilIdle.setAttribute("fill", "#334155");
+
+      if (phase === 0) {
+        liq.setAttribute("y", "255"); liq.setAttribute("height", "20"); liq.setAttribute("fill", "#0284C7");
+        lo.setAttribute("fill", "#39A900"); lo.setAttribute("stroke", "#7BE842");
+        pilStop.setAttribute("fill", "#DC2626");
+        tempVal.textContent = "24.0 °C";
+        badge.textContent = "ESTADO: REPOSO (STOP)";
+        note.innerHTML = "<strong>Estado Inicial:</strong> Máquina energizada con piloto <code>STOP</code> encendido y nivel en <code>LOW-LEVEL</code>. Lista para iniciar en Ciclo Único o Ciclo Continuo (5 ciclos).";
+      } else if (phase === 1) {
+        p1.setAttribute("fill", "#287A00"); p1.setAttribute("stroke", "#7BE842");
+        p2.setAttribute("fill", "#0369A1"); p2.setAttribute("stroke", "#38BDF8");
+        pipe1.setAttribute("stroke", "#38BDF8");
+        pipe2.setAttribute("stroke", "#38BDF8");
+        liq.setAttribute("y", "134"); liq.setAttribute("height", "141"); liq.setAttribute("fill", "#0EA5E9");
+        hi.setAttribute("fill", "#39A900"); hi.setAttribute("stroke", "#7BE842");
+        pilRun.setAttribute("fill", "#39A900");
+        pilIdle.setAttribute("fill", "#F59E0B");
+        tempVal.textContent = "28.5 °C";
+        badge.textContent = "FASE 1: LLENADO (P1 5s → P2)";
+        note.innerHTML = "<strong>Fase 1 — Llenado:</strong> <code>PUMP 1</code> dosifica 5 s con piloto <code>RUN</code> activo; luego <code>PUMP 2</code> + piloto <code>IDLE</code> completan la mezcla hasta activar <code>HIGH-LEVEL</code>.";
+      } else if (phase === 2) {
+        liq.setAttribute("y", "134"); liq.setAttribute("height", "141"); liq.setAttribute("fill", "#EA580C");
+        hi.setAttribute("fill", "#39A900"); hi.setAttribute("stroke", "#7BE842");
+        motor.setAttribute("fill", "#287A00"); motor.setAttribute("stroke", "#7BE842");
+        heater.setAttribute("stroke", "#FF6A00");
+        pilRun.setAttribute("fill", "#39A900");
+        tempVal.textContent = "60.0 °C";
+        badge.textContent = "FASE 2: TRATAMIENTO (MIXER 5s/5s/5s + 60 °C)";
+        note.innerHTML = "<strong>Fase 2 — Tratamiento:</strong> Tras 5 s de pausa, <code>HEATER</code> calienta hasta <code>60 °C</code> mientras <code>MIXER</code> alterna 5 s Derecha → 5 s Pausa → 5 s Izquierda.";
+
+        mixerStep = 0;
+        const applyMixer = () => {
+          if (mixerStep === 0) {
+            blades.setAttribute("class", "mixer-cw");
+            badge.textContent = "FASE 2: MIXER DERECHA (5 s) + HEATER → 60 °C";
+          } else if (mixerStep === 1) {
+            blades.setAttribute("class", "");
+            badge.textContent = "FASE 2: MIXER PAUSA DE SEGURIDAD (5 s)";
+          } else {
+            blades.setAttribute("class", "mixer-ccw");
+            badge.textContent = "FASE 2: MIXER IZQUIERDA (5 s) + HEATER → 60 °C";
+          }
+          mixerStep = (mixerStep + 1) % 3;
+        };
+        applyMixer();
+        mixerInterval = setInterval(applyMixer, 2200);
+      } else if (phase === 3) {
+        p3.setAttribute("fill", "#287A00"); p3.setAttribute("stroke", "#7BE842");
+        pipe3.setAttribute("stroke", "#7BE842");
+        liq.setAttribute("y", "242"); liq.setAttribute("height", "33"); liq.setAttribute("fill", "#F59E0B");
+        lo.setAttribute("fill", "#39A900"); lo.setAttribute("stroke", "#7BE842");
+        pilRun.setAttribute("fill", "#39A900");
+        tempVal.textContent = "59.4 °C";
+        badge.textContent = "FASE 3: EVACUACIÓN PUMP 3 (Y–Δ → SILO)";
+        note.innerHTML = "<strong>Fase 3 — Evacuación:</strong> <code>PUMP 3</code> arranca en Estrella–Triángulo (<code>Y–Δ</code>) enviando el producto homogeneizado hacia el <strong>Sistema SILO</strong> hasta activar <code>LOW-LEVEL</code>.";
+      }
+    }
+
+    /* Laboratorio interactivo NORM_X / SCALE_X (PT100 20–100 °C) */
+    function updateScaling(rawVal) {
+      const raw = Math.max(0, Math.min(27648, parseInt(rawVal, 10) || 0));
+      const norm = raw / 27648;
+      const temp = norm * (100.0 - 20.0) + 20.0;
+
+      document.getElementById("adcLabel").textContent = `${raw} cuentas`;
+      document.getElementById("outRaw").textContent = raw;
+      document.getElementById("outNorm").textContent = norm.toFixed(4);
+      document.getElementById("outTemp").textContent = `${temp.toFixed(1)} °C`;
+
+      const stateEl = document.getElementById("thermoState");
+      if (temp >= 60.0) {
+        stateEl.className = "thermostat-badge thermo-reached";
+        stateEl.textContent = "✓ TEMPERATURA OBJETIVO ALCANZADA (≥ 60.0 °C) → APAGAR HEATER Y MIXER";
+      } else {
+        stateEl.className = "thermostat-badge thermo-heating";
+        stateEl.textContent = "🔥 CALENTANDO (< 60.0 °C) → HEATER ON + MIXER EN CICLO REVERSIBLE";
+      }
+    }
+
+    function setAdc(val) {
+      document.getElementById("adcSlider").value = val;
+      updateScaling(val);
+    }
+
+    updateScaling(13824);
+  </script>
+</body>
+</html>

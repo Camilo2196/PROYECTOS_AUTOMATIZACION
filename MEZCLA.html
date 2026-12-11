@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Chequeo SENA - Estación de Mezcla MPS® PA</title>
+  <style>
+    :root {
+      --sena-green: #39A900;
+      --sena-dark: #00324D;
+      --sena-light: #f2f8ee;
+      --border-color: #d1d9e0;
+      --text-main: #1f2937;
+      --text-muted: #55606e;
+      --danger: #c62828;
+      --warning: #d97706;
+      --bg-page: #f5f7fa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      margin: 0;
+      padding: 24px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 18px rgba(0, 50, 77, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    /* Encabezado institucional */
+    .header {
+      display: grid;
+      grid-template-columns: 110px 1fr 200px;
+      align-items: center;
+      border-bottom: 4px solid var(--sena-green);
+      background: #ffffff;
+    }
+
+    .header-logo {
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-right: 1px solid var(--border-color);
+      height: 100%;
+    }
+
+    .header-logo img {
+      max-width: 82px;
+      max-height: 82px;
+      object-fit: contain;
+    }
+
+    .header-title {
+      padding: 14px 20px;
+      text-align: center;
+      border-right: 1px solid var(--border-color);
+    }
+
+    .header-title h1 {
+      margin: 0;
+      font-size: 1.18rem;
+      color: var(--sena-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .header-title p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .header-meta {
+      padding: 12px 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .header-meta div {
+      margin-bottom: 4px;
+    }
+
+    .header-meta strong {
+      color: var(--sena-dark);
+    }
+
+    /* Datos generales */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 18px 24px;
+      background: #fafbfc;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .info-field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info-field.span-2 {
+      grid-column: span 2;
+    }
+
+    .info-field label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--sena-dark);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .info-field input {
+      padding: 7px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    /* Barra de resumen sticky */
+    .score-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--sena-dark);
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .score-metrics {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .metric-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metric-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .metric-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .progress-wrap {
+      width: 220px;
+    }
+
+    .progress-track {
+      position: relative;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--sena-green);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .threshold-mark {
+      position: absolute;
+      left: 85%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #ffeb3b;
+    }
+
+    .status-badge {
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      background: #64748b;
+      color: #ffffff;
+    }
+
+    .status-badge.approved {
+      background: var(--sena-green);
+    }
+
+    .status-badge.failed {
+      background: var(--danger);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn-print {
+      background: var(--sena-green);
+      color: #ffffff;
+    }
+
+    .btn-reset {
+      background: #ffffff;
+      color: var(--sena-dark);
+    }
+
+    /* Secciones y tablas */
+    .content {
+      padding: 20px 24px 28px;
+    }
+
+    .instructions {
+      background: var(--sena-light);
+      border-left: 4px solid var(--sena-green);
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .section-title {
+      background: var(--sena-dark);
+      color: #ffffff;
+      padding: 9px 14px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 6px 6px 0 0;
+      margin-top: 22px;
+    }
+
+    .section-subtotal {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border-color);
+      padding: 9px 10px;
+      vertical-align: middle;
+    }
+
+    thead th {
+      background: #eef2f6;
+      color: var(--sena-dark);
+      font-weight: 700;
+      text-align: left;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    .col-id { width: 48px; text-align: center; font-weight: 700; color: var(--sena-dark); }
+    .col-pts { width: 64px; text-align: center; font-weight: 700; }
+    .col-eval { width: 210px; text-align: center; }
+    .col-obs { width: 210px; }
+
+    .radio-group {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .radio-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 7px;
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    .radio-option input {
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .radio-option.opt-si:has(input:checked) {
+      background: #e6f6df;
+      border-color: var(--sena-green);
+      color: #216100;
+    }
+
+    .radio-option.opt-parcial:has(input:checked) {
+      background: #fef3c7;
+      border-color: var(--warning);
+      color: #92400e;
+    }
+
+    .radio-option.opt-no:has(input:checked) {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    .obs-input {
+      width: 100%;
+      border: 1px solid #dce3ea;
+      border-radius: 4px;
+      padding: 5px 7px;
+      font-size: 0.82rem;
+      font-family: inherit;
+    }
+
+    /* Observaciones generales y firmas */
+    .general-obs {
+      margin-top: 24px;
+    }
+
+    .general-obs label {
+      display: block;
+      font-weight: 700;
+      color: var(--sena-dark);
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .general-obs textarea {
+      width: 100%;
+      min-height: 80px;
+      padding: 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      resize: vertical;
+    }
+
+    .signatures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 44px;
+      padding-top: 10px;
+    }
+
+    .sign-box {
+      text-align: center;
+    }
+
+    .sign-line {
+      border-top: 1px solid var(--text-main);
+      margin-bottom: 6px;
+      padding-top: 6px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--sena-dark);
+    }
+
+    .sign-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Estilos para impresión / PDF */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .container {
+        box-shadow: none;
+        border: none;
+        max-width: 100%;
+      }
+      .score-bar {
+        position: static;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .actions {
+        display: none;
+      }
+      .section-title, thead th, .status-badge, .instructions {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      tr {
+        page-break-inside: avoid;
+      }
+      .section-block {
+        page-break-inside: avoid;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .header {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .header-logo, .header-title {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      .info-field.span-2 {
+        grid-column: span 1;
+      }
+      .signatures {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Encabezado Institucional SENA -->
+    <header class="header">
+      <div class="header-logo">
+        <img src="https://bogota.gov.co/sites/default/files/inline-images/logosena.png" alt="Logo SENA" />
+      </div>
+      <div class="header-title">
+        <h1>Lista de Chequeo — Evaluación de Proyecto</h1>
+        <p>Estación de Mezcla MPS® PA (Festo Didactic) — Automatización de Procesos</p>
+      </div>
+      <div class="header-meta">
+        <div><strong>Instrumento:</strong> Evaluación Técnica</div>
+        <div><strong>Puntaje Máximo:</strong> 100 puntos</div>
+        <div><strong>Aprobación:</strong> ≥ 85 puntos</div>
+        <div><strong>Versión:</strong> 1.0</div>
+      </div>
+    </header>
+
+    <!-- Datos del Aprendiz y Formación -->
+    <section class="info-grid">
+      <div class="info-field span-2">
+        <label for="aprendiz">Nombre del Aprendiz / Equipo de Proyecto</label>
+        <input type="text" id="aprendiz" placeholder="Ingrese nombre(s) completo(s)" />
+      </div>
+      <div class="info-field">
+        <label for="ficha">Número de Ficha</label>
+        <input type="text" id="ficha" placeholder="Ej. 2845120" />
+      </div>
+      <div class="info-field">
+        <label for="programa">Programa de Formación</label>
+        <input type="text" id="programa" placeholder="Ej. Automatización Industrial" />
+      </div>
+      <div class="info-field">
+        <label for="instructor">Instructor Evaluador</label>
+        <input type="text" id="instructor" placeholder="Nombre del instructor" />
+      </div>
+      <div class="info-field">
+        <label for="fecha">Fecha de Evaluación</label>
+        <input type="date" id="fecha" />
+      </div>
+    </section>
+
+    <!-- Panel de Puntaje en Tiempo Real -->
+    <div class="score-bar">
+      <div class="score-metrics">
+        <div class="metric-box">
+          <span class="metric-label">Puntaje Obtenido</span>
+          <span class="metric-value"><span id="total-score">0.0</span> / 100</span>
+        </div>
+        <div class="progress-wrap">
+          <span class="metric-label">Progreso (Mín. 85 pts)</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+            <div class="threshold-mark" title="Mínimo para aprobar: 85 puntos"></div>
+          </div>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Ítems Evaluados</span>
+          <span class="metric-value" style="font-size: 1rem;"><span id="evaluated-count">0</span> / <span id="total-items">0</span></span>
+        </div>
+        <div id="status-badge" class="status-badge">Pendiente</div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-reset" onclick="resetChecklist()">Reiniciar</button>
+        <button type="button" class="btn btn-print" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </div>
+
+    <!-- Contenido de la Lista de Chequeo -->
+    <main class="content">
+      <div class="instructions">
+        <strong>Instrucciones de calificación:</strong> Evalúe cada criterio seleccionando <strong>Sí</strong> (100% del puntaje asignado), <strong>Parcial</strong> (50% del puntaje) o <strong>No</strong> (0 puntos). El proyecto se considera <strong>APROBADO</strong> cuando el puntaje total es igual o superior a <strong>85 puntos sobre 100 posibles</strong>.
+      </div>
+
+      <div id="checklist-container"></div>
+
+      <!-- Observaciones Generales -->
+      <div class="general-obs">
+        <label for="obs-generales">Observaciones Generales y Plan de Mejoramiento (si aplica):</label>
+        <textarea id="obs-generales" placeholder="Registre hallazgos relevantes, recomendaciones técnicas o acciones de mejora..."></textarea>
+      </div>
+
+      <!-- Firmas -->
+      <div class="signatures">
+        <div class="sign-box">
+          <div class="sign-line">Firma del Instructor Evaluador</div>
+          <div class="sign-sub">SENA — Evaluación de Competencias</div>
+        </div>
+        <div class="sign-box">
+          <div class="sign-line">Firma del Aprendiz / Representante del Equipo</div>
+          <div class="sign-sub">Aceptación de resultados de la evaluación</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const checklistData = [
+      {
+        id: "sec1",
+        title: "1. Seguridad Industrial y Preparación del Puesto de Trabajo",
+        maxPoints: 15,
+        items: [
+          {
+            code: "1.1",
+            desc: "Verifica ausencia de tensión eléctrica (24 V DC y 230 V AC) antes de realizar conexiones o llenar los depósitos.",
+            points: 3
+          },
+          {
+            code: "1.2",
+            desc: "Asegura alimentación eléctrica dentro de parámetros nominales (24 V DC / máx. 4,5 A) y protección diferencial (FI) en red de 230 V AC.",
+            points: 3
+          },
+          {
+            code: "1.3",
+            desc: "Regula la presión neumática sin superar el máximo admisible de 800 kPa (8 bar) y asegura los tubos flexibles antes de presurizar.",
+            points: 3
+          },
+          {
+            code: "1.4",
+            desc: "Respeta límites de proceso: agua potable limpia, temperatura del depósito ≤ 65 °C y presión máxima en tuberías de líquido ≤ 0,5 bar (50 kPa).",
+            points: 3
+          },
+          {
+            code: "1.5",
+            desc: "Comprueba la operación de la PARADA DE EMERGENCIA verificando la desconexión inmediata de bombas (P201/P202) y válvulas de bola (V201–V203).",
+            points: 3
+          }
+        ]
+      },
+      {
+        id: "sec2",
+        title: "2. Inspección Mecánica, Hidráulica y Neumática",
+        maxPoints: 15,
+        items: [
+          {
+            code: "2.1",
+            desc: "Verifica montaje firme de todos los componentes sobre la placa perfilada (700×700×32 mm) y ausencia de fisuras o conexiones sueltas.",
+            points: 3
+          },
+          {
+            code: "2.2",
+            desc: "Comprueba el tendido, fijación y estanqueidad de tuberías DN15 (Ø 15 mm) y racores rápidos, sin fugas tras el llenado.",
+            points: 3
+          },
+          {
+            code: "2.3",
+            desc: "Verifica el accionamiento neumático correcto de las 3 válvulas de bola de 2 vías (V201, V202, V203) y sus electroválvulas NAMUR (2M3, 2M4, 2M5).",
+            points: 3
+          },
+          {
+            code: "2.4",
+            desc: "Ejecuta la purga de aire del circuito hidráulico (ciclos de bombeo 5 s ON / 5 s OFF hasta eliminar burbujas y lograr ~3,3 l/min) sin operar bombas en seco.",
+            points: 3
+          },
+          {
+            code: "2.5",
+            desc: "Configura correctamente las válvulas manuales según el modo de operación (estación individual con válvula de salida cerrada y tapón ciego, o acoplada a estación PA).",
+            points: 3
+          }
+        ]
+      },
+      {
+        id: "sec3",
+        title: "3. Instrumentación, Sensores y Cableado Eléctrico",
+        maxPoints: 20,
+        items: [
+          {
+            code: "3.1",
+            desc: "Realiza el cableado correcto en el Panel de Conexiones: Terminal E/S (Syslink), Terminal Analógico (0...10 V) y convertidor frecuencia/tensión (Hz→V).",
+            points: 4
+          },
+          {
+            code: "3.2",
+            desc: "Verifica la posición del puente (jumper) de accionamiento del motor en modo analógico (0...10 V → 0...24 V para bomba mixta P201 / 2M1) o digital según diseño.",
+            points: 3
+          },
+          {
+            code: "3.3",
+            desc: "Calibra los 6 detectores capacitivos a 5 mm de la pared (sin detectar pared vacía): B201 (1,6 l inf. / 2,7 l sup.), B202 (0,5 l), B203 (0,5 l) y B204 (0 l inf. / 6 l sup.).",
+            points: 5
+          },
+          {
+            code: "3.4",
+            desc: "Comprueba los 4 interruptores con flotador (2B10–2B13) en los depósitos B201–B204: libre movimiento y activación del relé antirebose (2K10) que corta las bombas.",
+            points: 4
+          },
+          {
+            code: "3.5",
+            desc: "Valida la medición del sensor de caudal de aletas optoelectrónico (2B1: 0,3...9 l/min, 40...1200 Hz → 0...10 V en 2PV1) contrastada con el rotámetro mecánico (20–250 l/h).",
+            points: 4
+          }
+        ]
+      },
+      {
+        id: "sec4",
+        title: "4. Programación PLC, Control de Caudal (PID) e Interfaz HMI",
+        maxPoints: 30,
+        items: [
+          {
+            code: "4.1",
+            desc: "Carga correctamente la configuración de hardware y el programa en el PLC, estableciendo comunicación estable con la pantalla táctil (sin error 'No station recognized').",
+            points: 5
+          },
+          {
+            code: "4.2",
+            desc: "Opera en Modo Manual desde la HMI: activa individualmente actuadores (2M1–2M5), ajusta consigna analógica (0...100%), verifica estados (verde/rojo/gris) y señal 2PA_BUSY.",
+            points: 5
+          },
+          {
+            code: "4.3",
+            desc: "Ejecuta el Modo Automático verificando condiciones iniciales (depósitos de dosificación llenos y B204 vacío) y secuencia de recetas A (80/10/10%), B (75/10/15%) y C (75/15/10%).",
+            points: 8
+          },
+          {
+            code: "4.4",
+            desc: "Configura y sintoniza el regulador PID de caudal (parámetros KP, TI, TV) manteniendo el caudal real estable frente al valor nominal (1...5 l/min) ante perturbaciones.",
+            points: 7
+          },
+          {
+            code: "4.5",
+            desc: "Supervisa la gráfica de Tendencias (valor de referencia, valor real y magnitud de ajuste 0...100%) y comprueba la detención segura con el botón STOP en cualquier instante.",
+            points: 5
+          }
+        ]
+      },
+      {
+        id: "sec5",
+        title: "5. Documentación, Diagnóstico de Fallos y Mantenimiento",
+        maxPoints: 20,
+        items: [
+          {
+            code: "5.1",
+            desc: "Entrega e interpreta la documentación técnica del proyecto: diagrama de flujo / P&ID, esquema eléctrico, esquema neumático y tabla de símbolos/variables del PLC.",
+            points: 6
+          },
+          {
+            code: "5.2",
+            desc: "Demuestra localización sistemática de fallos y valida mensajes de estado/alarma en HMI (depósitos vacíos, rebose, disponibilidad de estación PA siguiente 2PA_FREE).",
+            points: 5
+          },
+          {
+            code: "5.3",
+            desc: "Realiza limpieza preventiva de la estación y de la superficie activa de los sensores capacitivos con paño suave sin pelusa (sin detergentes agresivos ni abrasivos).",
+            points: 4
+          },
+          {
+            code: "5.4",
+            desc: "Efectúa el vaciado completo de los depósitos al finalizar la jornada, desconecta de forma segura la energía eléctrica y el aire comprimido, y entrega el puesto ordenado.",
+            points: 5
+          }
+        ]
+      }
+    ];
+
+    const PASS_SCORE = 85;
+    let totalItemCount = 0;
+
+    function renderChecklist() {
+      const container = document.getElementById("checklist-container");
+      container.innerHTML = "";
+      totalItemCount = 0;
+
+      checklistData.forEach((section) => {
+        const block = document.createElement("div");
+        block.className = "section-block";
+
+        let rowsHtml = "";
+        section.items.forEach((item) => {
+          totalItemCount++;
+          const inputName = `item_${item.code.replace(".", "_")}`;
+          rowsHtml += `
+            <tr>
+              <td class="col-id">${item.code}</td>
+              <td>${item.desc}</td>
+              <td class="col-pts">${item.points}</td>
+              <td class="col-eval">
+                <div class="radio-group">
+                  <label class="radio-option opt-si">
+                    <input type="radio" name="${inputName}" value="${item.points}" data-section="${section.id}" onchange="updateScores()" />
+                    Sí
+                  </label>
+                  <label class="radio-option opt-parcial">
+                    <input type="radio" name="${inputName}" value="${item.points / 2}" data-section="${section.id}" onchange="updateScores()" />
+                    Parcial
+                  </label>
+                  <label class="radio-option opt-no">
+                    <input type="radio" name="${inputName}" value="0" data-section="${section.id}" onchange="updateScores()" />
+                    No
+                  </label>
+                </div>
+              </td>
+              <td class="col-obs">
+                <input type="text" class="obs-input" placeholder="Observaciones..." />
+              </td>
+            </tr>
+          `;
+        });
+
+        block.innerHTML = `
+          <div class="section-title">
+            <span>${section.title}</span>
+            <span class="section-subtotal" id="sub_${section.id}">0.0 / ${section.maxPoints} pts</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th class="col-id">Ítem</th>
+                <th>Criterio de Evaluación</th>
+                <th class="col-pts">Valor</th>
+                <th class="col-eval">Cumplimiento</th>
+                <th class="col-obs">Observaciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+        `;
+
+        container.appendChild(block);
+      });
+
+      document.getElementById("total-items").textContent = totalItemCount;
+      document.getElementById("fecha").valueAsDate = new Date();
+      updateScores();
+    }
+
+    function updateScores() {
+      let grandTotal = 0;
+      let evaluated = 0;
+
+      checklistData.forEach((section) => {
+        let sectionScore = 0;
+        section.items.forEach((item) => {
+          const inputName = `item_${item.code.replace(".", "_")}`;
+          const checked = document.querySelector(`input[name="${inputName}"]:checked`);
+          if (checked) {
+            sectionScore += parseFloat(checked.value);
+            evaluated++;
+          }
+        });
+
+        grandTotal += sectionScore;
+        document.getElementById(`sub_${section.id}`).textContent =
+          `${sectionScore.toFixed(1)} / ${section.maxPoints} pts`;
+      });
+
+      document.getElementById("total-score").textContent = grandTotal.toFixed(1);
+      document.getElementById("evaluated-count").textContent = evaluated;
+
+      const progressFill = document.getElementById("progress-fill");
+      progressFill.style.width = `${Math.min(grandTotal, 100)}%`;
+
+      const badge = document.getElementById("status-badge");
+      badge.classList.remove("approved", "failed");
+
+      if (evaluated === 0) {
+        badge.textContent = "Pendiente";
+        progressFill.style.backgroundColor = "#39A900";
+      } else if (grandTotal >= PASS_SCORE) {
+        badge.textContent = "Aprobado";
+        badge.classList.add("approved");
+        progressFill.style.backgroundColor = "#39A900";
+      } else {
+        badge.textContent = "No Aprobado";
+        badge.classList.add("failed");
+        progressFill.style.backgroundColor = "#e53935";
+      }
+    }
+
+    function resetChecklist() {
+      if (!confirm("¿Desea reiniciar todas las calificaciones y observaciones?")) return;
+      document.querySelectorAll('input[type="radio"]').forEach((r) => (r.checked = false));
+      document.querySelectorAll(".obs-input").forEach((i) => (i.value = ""));
+      document.getElementById("obs-generales").value = "";
+      updateScores();
+    }
+
+    renderChecklist();
+  </script>
+</body>
+</html>

@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Chequeo - Evaluación Proyecto Estación de Filtración MPS® PA | SENA</title>
+  <style>
+    :root {
+      --sena-green: #39A900;
+      --sena-dark: #00324D;
+      --sena-light: #F4F9F0;
+      --border-color: #CBD5E1;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --success-bg: #ECFDF5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #F1F5F9;
+      color: var(--text-main);
+      line-height: 1.45;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    /* Encabezado Institucional */
+    .header {
+      display: grid;
+      grid-template-columns: 120px 1fr 180px;
+      align-items: center;
+      border-bottom: 4px solid var(--sena-green);
+      padding: 18px 24px;
+      gap: 16px;
+      background: #FFFFFF;
+    }
+
+    .header-logo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .header-logo img {
+      max-width: 95px;
+      height: auto;
+    }
+
+    .header-title {
+      text-align: center;
+    }
+
+    .header-title h1 {
+      font-size: 1.35rem;
+      color: var(--sena-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .header-title p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .header-meta {
+      font-size: 0.8rem;
+      border-left: 2px solid var(--border-color);
+      padding-left: 14px;
+      color: var(--text-muted);
+    }
+
+    .header-meta div {
+      margin-bottom: 3px;
+    }
+
+    /* Datos del Aprendiz y Proyecto */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px 18px;
+      padding: 18px 24px;
+      background-color: #F8FAFC;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .info-field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info-field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--sena-dark);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .info-field input {
+      padding: 7px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      font-size: 0.9rem;
+      background: #FFFFFF;
+    }
+
+    /* Barra de Resumen en Tiempo Real */
+    .score-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 14px 24px;
+      background: var(--sena-dark);
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--sena-green);
+    }
+
+    .score-stats {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .progress-wrapper {
+      flex: 1;
+      min-width: 180px;
+      max-width: 300px;
+    }
+
+    .progress-bg {
+      height: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--sena-green);
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+
+    .status-badge {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: #475569;
+      color: #FFFFFF;
+    }
+
+    .status-aprobado {
+      background: var(--sena-green);
+      color: #FFFFFF;
+    }
+
+    .status-no-aprobado {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    /* Secciones y Tablas */
+    .content {
+      padding: 20px 24px;
+    }
+
+    .section-block {
+      margin-bottom: 26px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--sena-light);
+      padding: 11px 16px;
+      border-bottom: 2px solid var(--sena-green);
+    }
+
+    .section-header h2 {
+      font-size: 1rem;
+      color: var(--sena-dark);
+    }
+
+    .section-subtotal {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--sena-dark);
+      background: #FFFFFF;
+      padding: 3px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--sena-green);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    thead th {
+      background: #F8FAFC;
+      color: var(--sena-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-color);
+      font-weight: 700;
+    }
+
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #E2E8F0;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: #FAFCFF;
+    }
+
+    .col-id { width: 45px; text-align: center; font-weight: 700; color: var(--text-muted); }
+    .col-pts { width: 70px; text-align: center; font-weight: 700; color: var(--sena-dark); }
+    .col-eval { width: 145px; text-align: center; }
+    .col-obs { width: 220px; }
+
+    .radio-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .radio-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .radio-label.cumple { color: #15803D; }
+    .radio-label.no-cumple { color: var(--danger); }
+
+    .obs-input {
+      width: 100%;
+      padding: 5px 8px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      font-size: 0.82rem;
+    }
+
+    /* Observaciones y Firmas */
+    .footer-section {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 2px solid var(--border-color);
+    }
+
+    .footer-section label {
+      display: block;
+      font-weight: 700;
+      color: var(--sena-dark);
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .footer-section textarea {
+      width: 100%;
+      min-height: 80px;
+      padding: 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      resize: vertical;
+    }
+
+    .signatures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 40px;
+      padding-bottom: 10px;
+    }
+
+    .sig-box {
+      text-align: center;
+    }
+
+    .sig-line {
+      border-top: 1px solid var(--text-main);
+      margin-bottom: 6px;
+      padding-top: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--sena-dark);
+    }
+
+    .sig-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Botones de Acción */
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      padding: 16px 24px;
+      background: #F8FAFC;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: var(--sena-green); color: #FFFFFF; }
+    .btn-secondary { background: var(--sena-dark); color: #FFFFFF; }
+    .btn-outline { background: #FFFFFF; color: var(--text-main); border: 1px solid var(--border-color); }
+
+    /* Estilos de Impresión */
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .container { box-shadow: none; border: none; max-width: 100%; }
+      .actions { display: none; }
+      .score-bar { position: static; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .section-header, .status-badge, .progress-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .section-block { break-inside: avoid; }
+      .info-field input, .obs-input, textarea { border: none; border-bottom: 1px solid #94A3B8; border-radius: 0; }
+    }
+
+    @media (max-width: 768px) {
+      .header { grid-template-columns: 1fr; text-align: center; }
+      .header-meta { border-left: none; border-top: 1px solid var(--border-color); padding: 10px 0 0; }
+      .signatures { grid-template-columns: 1fr; gap: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- ENCABEZADO -->
+  <header class="header">
+    <div class="header-logo">
+      <img src="https://bogota.gov.co/sites/default/files/inline-images/logosena.png" alt="Logo SENA" />
+    </div>
+    <div class="header-title">
+      <h1>Lista de Chequeo – Evaluación de Proyecto</h1>
+      <p>Planta de Automatización de Procesos: Estación de Filtración (Festo MPS® PA)</p>
+    </div>
+    <div class="header-meta">
+      <div><strong>Código:</strong> F-EVA-MPS-PA-01</div>
+      <div><strong>Versión:</strong> 1.0</div>
+      <div><strong>Puntaje Máx.:</strong> 100 pts</div>
+      <div><strong>Aprobación:</strong> ≥ 85 pts</div>
+    </div>
+  </header>
+
+  <!-- DATOS GENERALES -->
+  <section class="info-grid">
+    <div class="info-field">
+      <label for="programa">Programa de Formación</label>
+      <input type="text" id="programa" placeholder="Ej. Automatización Industrial" />
+    </div>
+    <div class="info-field">
+      <label for="ficha">Número de Ficha</label>
+      <input type="text" id="ficha" placeholder="Ej. 2854321" />
+    </div>
+    <div class="info-field">
+      <label for="aprendiz">Aprendiz / Equipo de Trabajo</label>
+      <input type="text" id="aprendiz" placeholder="Nombre(s) completo(s)" />
+    </div>
+    <div class="info-field">
+      <label for="instructor">Instructor Evaluador</label>
+      <input type="text" id="instructor" placeholder="Nombre del instructor" />
+    </div>
+    <div class="info-field">
+      <label for="fecha">Fecha de Evaluación</label>
+      <input type="date" id="fecha" />
+    </div>
+  </section>
+
+  <!-- BARRA DE RESULTADOS -->
+  <div class="score-bar">
+    <div class="score-stats">
+      <div class="stat-box">
+        <span class="stat-label">Puntaje Obtenido</span>
+        <span class="stat-value"><span id="total-score">0</span> / 100</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Ítems Evaluados</span>
+        <span class="stat-value"><span id="evaluated-count">0</span> / 23</span>
+      </div>
+      <div class="progress-wrapper">
+        <span class="stat-label">Avance hacia aprobación (85 pts)</span>
+        <div class="progress-bg">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+    <div id="status-badge" class="status-badge">Pendiente de Evaluación</div>
+  </div>
+
+  <!-- CONTENIDO DE LA LISTA DE CHEQUEO -->
+  <main class="content" id="checklist-form">
+
+    <!-- SECCIÓN 1: 15 PUNTOS -->
+    <section class="section-block" data-section="1" data-max="15">
+      <div class="section-header">
+        <h2>1. Seguridad Industrial y Preparación del Puesto de Trabajo</h2>
+        <span class="section-subtotal">Subtotal: <span class="sec-score">0</span> / 15 pts</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-id">#</th>
+            <th>Criterio de Evaluación</th>
+            <th class="col-pts">Pts</th>
+            <th class="col-eval">Valoración</th>
+            <th class="col-obs">Observaciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-id">1.1</td>
+            <td>Realiza todas las conexiones eléctricas y el llenado de depósitos con la alimentación (24 V DC y 230 V AC) completamente desconectada.</td>
+            <td class="col-pts">3</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q1_1" value="3" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q1_1" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+          <tr>
+            <td class="col-id">1.2</td>
+            <td>Verifica la alimentación eléctrica de 24 V DC (máx. 4,5 A) y la protección de red (230 V AC) mediante interruptor diferencial (FI).</td>
+            <td class="col-pts">3</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q1_2" value="3" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q1_2" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+          <tr>
+            <td class="col-id">1.3</td>
+            <td>Controla que la presión neumática no supere los 8 bar (800 kPa) y que la presión de líquido en las tuberías se mantenga ≤ 0,5 bar (50 kPa).</td>
+            <td class="col-pts">3</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q1_3" value="3" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q1_3" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+          <tr>
+            <td class="col-id">1.4</td>
+            <td>Prueba el pulsador de <strong>PARADA DE EMERGENCIA</strong> comprobando la desconexión inmediata de todas las salidas del PLC (bombas, agitador, corredera y compuerta) manteniendo activas las entradas.</td>
+            <td class="col-pts">3</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q1_4" value="3" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q1_4" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+          <tr>
+            <td class="col-id">1.5</td>
+            <td>Ejecuta el control visual previo: estanquidad de tuberías DN15, válvula de bloqueo del filtro en posición «ON», válvula manual de vaciado cerrada y uso de agua potable limpia (sin bombas en seco).</td>
+            <td class="col-pts">3</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q1_5" value="3" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q1_5" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECCIÓN 2: 20 PUNTOS -->
+    <section class="section-block" data-section="2" data-max="20">
+      <div class="section-header">
+        <h2>2. Montaje Mecánico, Hidráulico y Neumático</h2>
+        <span class="section-subtotal">Subtotal: <span class="sec-score">0</span> / 20 pts</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-id">#</th>
+            <th>Criterio de Evaluación</th>
+            <th class="col-pts">Pts</th>
+            <th class="col-eval">Valoración</th>
+            <th class="col-obs">Observaciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-id">2.1</td>
+            <td>Monta de forma firme y alineada los componentes sobre el panel perfilado (700×700×32 mm): depósitos B101 y B102 (10 L máx.), filtro de 3 etapas (F101) y tuberías PE DN15 (15 mm).</td>
+            <td class="col-pts">4</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q2_1" value="4" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q2_1" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+          <tr>
+            <td class="col-id">2.2</td>
+            <td>Instala y verifica las dos bombas centrífugas de 24 V DC (P101 agua sucia y P102 estación posterior) con polaridad correcta, salida orientada hacia arriba (sin burbujas) y tuberías cebadas.</td>
+            <td class="col-pts">4</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q2_2" value="4" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q2_2" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+          <tr>
+            <td class="col-id">2.3</td>
+            <td>Conecta neumáticamente y comprueba la conmutación sin fugas de la válvula de corredera (entrada filtro) y la compuerta (paso a depósito limpio B102) mediante electroválvulas 5/2 (CPE10).</td>
+            <td class="col-pts">4</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q2_3" value="4" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q2_3" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+          <tr>
+            <td class="col-id">2.4</td>
+            <td>Verifica el accionamiento de la válvula de bola de 3 vías (actuador giratorio neumático, válvula NAMUR y caja de detectores) conmutando correctamente entre enjuague y estación siguiente.</td>
+            <td class="col-pts">4</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q2_4" value="4" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q2_4" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+          <tr>
+            <td class="col-id">2.5</td>
+            <td>Integra correctamente la unidad de mantenimiento, la válvula proporcional reguladora de presión (VPPE, 0–10 V), el sensor de presión analógico (SDE1, 0–10 bar / 0–10 V) y el manómetro mecánico.</td>
+            <td class="col-pts">4</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q2_5" value="4" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q2_5" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECCIÓN 3: 20 PUNTOS -->
+    <section class="section-block" data-section="3" data-max="20">
+      <div class="section-header">
+        <h2>3. Cableado Eléctrico, Sensores y Panel de Conexiones</h2>
+        <span class="section-subtotal">Subtotal: <span class="sec-score">0</span> / 20 pts</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-id">#</th>
+            <th>Criterio de Evaluación</th>
+            <th class="col-pts">Pts</th>
+            <th class="col-eval">Valoración</th>
+            <th class="col-obs">Observaciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-id">3.1</td>
+            <td>Cablea correctamente el panel de conexiones: Terminal E/S digital (Syslink: 8 entradas / 6 salidas), Terminal analógico (0–10 V), convertidor de medición y limitador de corriente de arranque.</td>
+            <td class="col-pts">5</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q3_1" value="5" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q3_1" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+          <tr>
+            <td class="col-id">3.2</td>
+            <td>Ajusta y calibra los 4 detectores de posición capacitivos (1B2, 1B3 en B101; 1B4, 1B5 en B102) a 5 mm de la pared sin falsos disparos, respondiendo con precisión en nivel mínimo (0 L) y máximo (6 L).</td>
+            <td class="col-pts">5</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q3_2" value="5" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q3_2" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+          <tr>
+            <td class="col-id">3.3</td>
+            <td>Instala y prueba los 2 interruptores con flotador (1B10 y 1B11) en posición horizontal sobre el contacto Reed, validando que el relé de protección contra rebose (1K10) detenga las bombas al superar el nivel máximo.</td>
+            <td class="col-pts">5</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q3_3" value="5" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q3_3" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+          <tr>
+            <td class="col-id">3.4</td>
+            <td>Verifica el funcionamiento del agitador/mezclador (1M7, 24 V DC) y la configuración adecuada del puente selector (modo digital o analógico 0–10 V) en el panel de conexiones.</td>
+            <td class="col-pts">5</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q3_4" value="5" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q3_4" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECCIÓN 4: 25 PUNTOS -->
+    <section class="section-block" data-section="4" data-max="25">
+      <div class="section-header">
+        <h2>4. Programación PLC, Pantalla Táctil (HMI) y Regulación de Presión (PID)</h2>
+        <span class="section-subtotal">Subtotal: <span class="sec-score">0</span> / 25 pts</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-id">#</th>
+            <th>Criterio de Evaluación</th>
+            <th class="col-pts">Pts</th>
+            <th class="col-eval">Valoración</th>
+            <th class="col-obs">Observaciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-id">4.1</td>
+            <td>Compila, descarga y ejecuta sin errores el proyecto en la unidad de control PLC (Siemens S7-31xC, Festo FEC, Allen Bradley o Mitsubishi) en modo RUN, con comunicación estable hacia el HMI.</td>
+            <td class="col-pts">5</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q4_1" value="5" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q4_1" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+          <tr>
+            <td class="col-id">4.2</td>
+            <td>Opera el <strong>Modo Manual</strong> desde la pantalla táctil: verifica la indicación de estado de sensores (verde/rojo) y acciona individualmente los actuadores digitales y la presión manual (0,0–100,0%).</td>
+            <td class="col-pts">5</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q4_2" value="5" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q4_2" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+          <tr>
+            <td class="col-id">4.3</td>
+            <td>Ejecuta la secuencia de <strong>Filtración Automática</strong> (estación individual o en cadena): valida condiciones iniciales (B101 con ≤ 6 L, B102 no lleno), abre compuerta, cierra corredera y bombea hasta vaciar B101 o llenar B102 (incluyendo señales <code>1PA_FREE</code> / <code>1PA_BUSY</code> si aplica).</td>
+            <td class="col-pts">5</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q4_3" value="5" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q4_3" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+          <tr>
+            <td class="col-id">4.4</td>
+            <td>Ejecuta la secuencia de <strong>Enjuague (Retrolavado) Automático</strong>: cierra compuerta, abre corredera, posiciona válvula de 3 vías en «Enjuague», activa bomba P102, aplica aire a baja presión (500 mbar por 10 s tras retardo de 3 s) y posteriormente a mayor presión según receta.</td>
+            <td class="col-pts">5</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q4_4" value="5" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q4_4" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+          <tr>
+            <td class="col-id">4.5</td>
+            <td>Sintoniza y valida el <strong>Lazo de Regulación de Presión (PID)</strong>: ajusta parámetros (K<sub>P</sub>, T<sub>I</sub>, T<sub>V</sub>) en «Configuración del Controlador» y analiza en «Tendencia» el valor nominal, valor real (0–3 bar) y magnitud de ajuste (0–100%).</td>
+            <td class="col-pts">5</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q4_5" value="5" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q4_5" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECCIÓN 5: 20 PUNTOS -->
+    <section class="section-block" data-section="5" data-max="20">
+      <div class="section-header">
+        <h2>5. Diagnóstico de Fallos, Documentación y Mantenimiento Preventivo</h2>
+        <span class="section-subtotal">Subtotal: <span class="sec-score">0</span> / 20 pts</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-id">#</th>
+            <th>Criterio de Evaluación</th>
+            <th class="col-pts">Pts</th>
+            <th class="col-eval">Valoración</th>
+            <th class="col-obs">Observaciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-id">5.1</td>
+            <td>Aplica una metodología sistemática de localización y corrección de fallos en sensores de nivel, presión, actuadores neumáticos o señales eléctricas/analógicas.</td>
+            <td class="col-pts">5</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q5_1" value="5" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q5_1" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+          <tr>
+            <td class="col-id">5.2</td>
+            <td>Comprueba la correcta visualización de mensajes de estado y alarmas en pantalla táctil («Llenar depósito B101», «Estación no preparada (N 1B4)», «Filtración finalizada», «Enjuague listo»).</td>
+            <td class="col-pts">5</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q5_2" value="5" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q5_2" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+          <tr>
+            <td class="col-id">5.3</td>
+            <td>Entrega la documentación técnica completa: diagrama P&amp;ID (RI-Fließbild), esquemas eléctrico y neumático, tabla de símbolos/variables del PLC e informe de pruebas del controlador PID.</td>
+            <td class="col-pts">5</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q5_3" value="5" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q5_3" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+          <tr>
+            <td class="col-id">5.4</td>
+            <td>Ejecuta el protocolo de cierre y mantenimiento: vaciado total de depósitos por la válvula manual de salida, limpieza de detectores y estación con paño suave sin pelusa (sin detergentes abrasivos) y orden del área.</td>
+            <td class="col-pts">5</td>
+            <td class="col-eval">
+              <div class="radio-group">
+                <label class="radio-label cumple"><input type="radio" name="q5_4" value="5" onchange="recalculate()"> Sí</label>
+                <label class="radio-label no-cumple"><input type="radio" name="q5_4" value="0" onchange="recalculate()"> No</label>
+              </div>
+            </td>
+            <td class="col-obs"><input type="text" class="obs-input" placeholder="Notas..." /></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- OBSERVACIONES GENERALES Y FIRMAS -->
+    <div class="footer-section">
+      <label for="obs-generales">Observaciones Generales / Plan de Mejoramiento (si puntaje &lt; 85 puntos):</label>
+      <textarea id="obs-generales" placeholder="Registre aquí recomendaciones técnicas, hallazgos relevantes o acciones de mejora requeridas..."></textarea>
+
+      <div class="signatures">
+        <div class="sig-box">
+          <div class="sig-line">Firma del Instructor Evaluador</div>
+          <div class="sig-sub">C.C. / Registro SENA</div>
+        </div>
+        <div class="sig-box">
+          <div class="sig-line">Firma del Aprendiz / Líder de Proyecto</div>
+          <div class="sig-sub">C.C. / T.I.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- BOTONES DE ACCIÓN -->
+  <div class="actions">
+    <button type="button" class="btn btn-outline" onclick="resetForm()">Limpiar Evaluación</button>
+    <button type="button" class="btn btn-secondary" onclick="window.print()">Imprimir / Guardar PDF</button>
+  </div>
+</div>
+
+<script>
+  const PASSING_SCORE = 85;
+  const TOTAL_QUESTIONS = 23;
+
+  // Establecer fecha actual por defecto
+  document.getElementById('fecha').valueAsDate = new Date();
+
+  function recalculate() {
+    let totalScore = 0;
+    let evaluatedCount = 0;
+
+    const sections = document.querySelectorAll('.section-block');
+    sections.forEach(section => {
+      let sectionScore = 0;
+      const checkedRadios = section.querySelectorAll('input[type="radio"]:checked');
+      checkedRadios.forEach(radio => {
+        sectionScore += parseInt(radio.value, 10);
+        evaluatedCount++;
+      });
+      section.querySelector('.sec-score').textContent = sectionScore;
+      totalScore += sectionScore;
+    });
+
+    // Actualizar indicadores
+    document.getElementById('total-score').textContent = totalScore;
+    document.getElementById('evaluated-count').textContent = evaluatedCount;
+
+    const progressFill = document.getElementById('progress-fill');
+    progressFill.style.width = `${totalScore}%`;
+
+    const badge = document.getElementById('status-badge');
+    badge.className = 'status-badge';
+
+    if (evaluatedCount === 0) {
+      badge.textContent = 'Pendiente de Evaluación';
+      progressFill.style.backgroundColor = '#39A900';
+    } else if (totalScore >= PASSING_SCORE) {
+      badge.textContent = `APROBADO (${totalScore}/100)`;
+      badge.classList.add('status-aprobado');
+      progressFill.style.backgroundColor = '#39A900';
+    } else {
+      badge.textContent = `NO APROBADO (${totalScore}/100)`;
+      badge.classList.add('status-no-aprobado');
+      progressFill.style.backgroundColor = '#DC2626';
+    }
+  }
+
+  function resetForm() {
+    if (!confirm('¿Desea reiniciar todas las valoraciones y observaciones de la lista de chequeo?')) return;
+    document.querySelectorAll('#checklist-form input[type="radio"]').forEach(r => r.checked = false);
+    document.querySelectorAll('#checklist-form input[type="text"], #obs-generales').forEach(i => i.value = '');
+    recalculate();
+  }
+</script>
+
+</body>
+</html>

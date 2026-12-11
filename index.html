@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Listas de Chequeo | Planta Festo MPS® PA — SENA C.E.A.I.</title>
+  <meta name="description" content="Portada interactiva de listas de chequeo y manuales técnicos para las estaciones Filtración, Mezcla, Reactor y Llenado de la Planta Festo MPS® PA — SENA C.E.A.I. Autor: Ing. Brayan Camilo Noreña Agudelo." />
+  <style>
+    :root {
+      --sena-green: #39A900;
+      --sena-green-dark: #287A00;
+      --sena-green-soft: #ECF7E6;
+      --sena-navy: #00324D;
+      --sena-navy-dark: #001E30;
+      --sena-navy-soft: #EAF2F7;
+      --accent-orange: #FF6A00;
+      --drive-blue: #1A73E8;
+      --drive-blue-dark: #1557B0;
+      --danger: #DC2626;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border: #CBD5E1;
+      --bg-body: #F4F7FA;
+      --bg-card: #FFFFFF;
+      --shadow-sm: 0 2px 8px rgba(0, 50, 77, 0.06);
+      --shadow-md: 0 10px 28px rgba(0, 50, 77, 0.12);
+      --shadow-lg: 0 20px 48px rgba(0, 30, 48, 0.24);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    /* ==================== NAVBAR ==================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid var(--sena-green);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand img {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-text .org {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--sena-green-dark);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .brand-text .title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--sena-navy);
+      line-height: 1.2;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--sena-green-soft);
+      color: var(--sena-green-dark);
+    }
+
+    .nav-links a.cta-nav {
+      background: var(--sena-green);
+      color: #FFFFFF;
+    }
+
+    .nav-links a.cta-nav:hover {
+      background: var(--sena-green-dark);
+      color: #FFFFFF;
+    }
+
+    /* ==================== HERO PORTADA ==================== */
+    .hero {
+      position: relative;
+      background: linear-gradient(125deg, rgba(0, 30, 48, 0.93) 0%, rgba(0, 50, 77, 0.87) 55%, rgba(40, 122, 0, 0.82) 100%),
+                  url("portada.jpg") center/cover no-repeat;
+      color: #FFFFFF;
+      padding: 54px 20px 68px;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(57, 169, 0, 0.22);
+      border: 1px solid rgba(114, 224, 58, 0.65);
+      color: #DCFCE7;
+      font-size: 0.77rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #65E828;
+      box-shadow: 0 0 8px #65E828;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: #7BE842;
+    }
+
+    .hero-lead {
+      font-size: 1rem;
+      color: #E2E8F0;
+      margin-bottom: 18px;
+      max-width: 600px;
+    }
+
+    .author-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border-left: 4px solid #7BE842;
+      padding: 9px 14px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      color: #F8FAFC;
+    }
+
+    .author-banner strong {
+      color: #7BE842;
+      font-weight: 800;
+    }
+
+    /* Accesos rápidos a las 4 listas desde la portada */
+    .quick-launch {
+      margin-bottom: 20px;
+    }
+
+    .quick-launch-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #CBD5E1;
+      margin-bottom: 8px;
+    }
+
+    .quick-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 540px;
+    }
+
+    .btn-quick {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: var(--sena-green);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-quick:hover {
+      background: var(--sena-green-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-quick span.tag-mini {
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(0, 30, 48, 0.35);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Tarjeta visual de fotos reales del laboratorio */
+    .hero-gallery {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 14px;
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .gallery-stage {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0B1925;
+      aspect-ratio: 4 / 3;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .gallery-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 24px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at top right, #0A4D73, #041D2E);
+      color: #E2E8F0;
+      gap: 10px;
+    }
+
+    .gallery-fallback strong {
+      color: #7BE842;
+      font-size: 0.95rem;
+    }
+
+    .gallery-fallback code {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 0.84rem;
+      color: #FFFFFF;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 10px 14px;
+      background: linear-gradient(transparent, rgba(0, 18, 30, 0.92));
+      font-size: 0.8rem;
+      color: #F8FAFC;
+    }
+
+    .gallery-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .photo-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .photo-tab {
+      background: rgba(255, 255, 255, 0.12);
+      color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .photo-tab.active,
+    .photo-tab:hover {
+      background: var(--sena-green);
+      border-color: var(--sena-green);
+      color: #FFFFFF;
+    }
+
+    .gallery-tag {
+      font-size: 0.74rem;
+      color: #CBD5E1;
+      font-weight: 600;
+    }
+
+    /* ==================== KPI STRIP ==================== */
+    .kpi-strip {
+      max-width: 1220px;
+      margin: -30px auto 36px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--sena-green);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .kpi-value {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--sena-navy);
+      margin: 4px 0 2px;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ==================== SECCIONES GENERALES ==================== */
+    .section {
+      max-width: 1220px;
+      margin: 0 auto 48px;
+      padding: 0 20px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #E2E8F0;
+    }
+
+    .section-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--sena-green-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 4px;
+    }
+
+    .section-head h2 {
+      font-size: 1.55rem;
+      color: var(--sena-navy);
+      font-weight: 800;
+    }
+
+    .section-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin-top: 4px;
+    }
+
+    /* ==================== TARJETAS DE LAS 4 ESTACIONES ==================== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .station-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .station-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--sena-green);
+    }
+
+    .card-top {
+      background: linear-gradient(135deg, var(--sena-navy) 0%, #064E75 100%);
+      color: #FFFFFF;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .station-code {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .card-top h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .pid-badge {
+      background: var(--sena-green);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .pid-badge.orange {
+      background: var(--accent-orange);
+    }
+
+    .card-body {
+      padding: 18px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-summary {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+
+    .spec-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      background: var(--sena-navy-soft);
+      color: var(--sena-navy);
+      border: 1px solid #C8DCE9;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .chip.green {
+      background: var(--sena-green-soft);
+      color: var(--sena-green-dark);
+      border-color: #B9E2A4;
+    }
+
+    .card-list {
+      list-style: none;
+      font-size: 0.83rem;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .card-list li::before {
+      content: "▸ ";
+      color: var(--sena-green);
+      font-weight: 900;
+    }
+
+    .card-footer {
+      padding: 14px 20px 18px;
+      border-top: 1px solid #E2E8F0;
+      background: #FAFBFD;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr auto;
+      gap: 8px;
+    }
+
+    .btn-card {
+      padding: 10px 12px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-open {
+      background: var(--sena-green);
+      color: #FFFFFF;
+    }
+
+    .btn-open:hover {
+      background: var(--sena-green-dark);
+    }
+
+    .btn-drive {
+      background: var(--drive-blue);
+      color: #FFFFFF;
+    }
+
+    .btn-drive:hover {
+      background: var(--drive-blue-dark);
+    }
+
+    .btn-spec {
+      background: #FFFFFF;
+      color: var(--sena-navy);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+    }
+
+    .btn-spec:hover {
+      border-color: var(--sena-navy);
+      background: var(--sena-navy-soft);
+    }
+
+    /* ==================== FLUJO DE PROCESO MPS PA ==================== */
+    .flow-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .flow-step {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--sena-green);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .flow-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--sena-green-dark);
+      text-transform: uppercase;
+    }
+
+    .flow-step h4 {
+      font-size: 1rem;
+      color: var(--sena-navy);
+      margin: 2px 0 6px;
+    }
+
+    .flow-step p {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+    }
+
+    .flow-meta {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--sena-navy);
+    }
+
+    .comm-bar {
+      margin-top: 18px;
+      background: var(--sena-navy);
+      color: #FFFFFF;
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+    }
+
+    .comm-bar strong {
+      color: #7BE842;
+    }
+
+    /* ==================== TABLA COMPARATIVA ==================== */
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table.specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 780px;
+    }
+
+    table.specs-table thead th {
+      background: var(--sena-navy);
+      color: #FFFFFF;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    table.specs-table tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #E2E8F0;
+      vertical-align: top;
+    }
+
+    table.specs-table tbody tr:nth-child(even) {
+      background: #F8FAFC;
+    }
+
+    table.specs-table tbody tr:hover {
+      background: var(--sena-green-soft);
+    }
+
+    /* ==================== SEGURIDAD Y MANUALES ==================== */
+    .safety-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .safety-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent-orange);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .safety-card.danger {
+      border-top-color: var(--danger);
+    }
+
+    .safety-card h4 {
+      font-size: 0.94rem;
+      color: var(--sena-navy);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .safety-card ul {
+      padding-left: 16px;
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .manuals-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .manual-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--drive-blue);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .manual-ref {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--sena-green-dark);
+      text-transform: uppercase;
+    }
+
+    .manual-card h4 {
+      font-size: 1rem;
+      color: var(--sena-navy);
+      margin-top: 3px;
+    }
+
+    .manual-card p {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .manual-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 12px;
+      background: var(--sena-navy);
+      color: #FFFFFF;
+      border-radius: 7px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .manual-link:hover {
+      background: var(--drive-blue);
+    }
+
+    /* ==================== MODAL FICHA TÉCNICA ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 22, 36, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 14px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      border-top: 5px solid var(--sena-green);
+    }
+
+    .modal-head {
+      padding: 18px 22px;
+      background: var(--sena-navy);
+      color: #FFFFFF;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-head h3 {
+      font-size: 1.15rem;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: var(--danger);
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      font-size: 0.88rem;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .modal-panel {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .modal-panel h5 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--sena-green-dark);
+      margin-bottom: 6px;
+    }
+
+    .modal-panel ul {
+      padding-left: 16px;
+      font-size: 0.82rem;
+      color: var(--text-main);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #E2E8F0;
+    }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+      background: var(--sena-navy-dark);
+      color: #CBD5E1;
+      padding: 32px 20px;
+      margin-top: 40px;
+      border-top: 4px solid var(--sena-green);
+    }
+
+    .footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.84rem;
+    }
+
+    .footer-brand strong {
+      color: #FFFFFF;
+      display: block;
+      font-size: 0.96rem;
+      margin-bottom: 3px;
+    }
+
+    .footer-meta {
+      text-align: right;
+    }
+
+    .footer-meta span {
+      color: #7BE842;
+      font-weight: 700;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 980px) {
+      .hero-inner,
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid,
+      .flow-steps,
+      .safety-grid,
+      .manuals-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .quick-buttons,
+      .kpi-grid,
+      .flow-steps,
+      .safety-grid,
+      .manuals-grid,
+      .modal-grid,
+      .card-footer {
+        grid-template-columns: 1fr;
+      }
+      .footer-meta {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#inicio">
+        <img
+          src="https://www.camaraocana.com/wp-content/uploads/2025/10/logo-sena-verde-complementario-png-2022.png"
+          alt="Logo SENA"
+          onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/8/89/Logosimbolo_SENA_2022.svg';"
+        />
+        <div class="brand-text">
+          <div class="org">SENA · Regional Valle del Cauca · C.E.A.I.</div>
+          <div class="title">Planta Festo MPS® PA — Listas de Chequeo</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#listas">Listas de Chequeo</a>
+        <a href="#arquitectura">Proceso MPS® PA</a>
+        <a href="#especificaciones">Especificaciones</a>
+        <a href="#seguridad">Seguridad</a>
+        <a href="#manuales" class="cta-nav">Manuales Drive</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PORTADA / HERO -->
+  <section id="inicio" class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Ambiente de Instrumentación, Control y Automatización · C.E.A.I.
+        </div>
+        <h1>
+          Evaluación de Proyectos en la Planta <span>Festo MPS® PA</span>
+        </h1>
+        <p class="hero-lead">
+          Portal de acceso directo a las listas de chequeo interactivas y carpetas de manuales técnicos para el montaje, comisionamiento, programación PLC y sintonización PID de las estaciones de <strong>Filtración, Mezcla, Reactor y Llenado</strong>.
+        </p>
+
+        <div class="author-banner">
+          <span>👨‍🏫 Instructor Responsable: <strong>Ing. Brayan Camilo Noreña Agudelo</strong></span>
+        </div>
+
+        <!-- BOTONES DE REDIRECCIÓN DIRECTA A LAS 4 LISTAS EN MAIN -->
+        <div class="quick-launch">
+          <div class="quick-launch-label">Acceso rápido a listas de chequeo (rama main):</div>
+          <div class="quick-buttons">
+            <a href="FILTRACIÓN.html" class="btn-quick">
+              <span>01. Filtración</span>
+              <span class="tag-mini">PID Presión</span>
+            </a>
+            <a href="MEZCLA.html" class="btn-quick">
+              <span>02. Mezcla</span>
+              <span class="tag-mini">PID Caudal</span>
+            </a>
+            <a href="REACTOR.html" class="btn-quick">
+              <span>03. Reactor</span>
+              <span class="tag-mini">PID Temp.</span>
+            </a>
+            <a href="LLENADO.html" class="btn-quick">
+              <span>04. Llenado</span>
+              <span class="tag-mini">PID Nivel</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#listas" class="btn btn-ghost">📋 Ver Detalle de Estaciones</a>
+          <a href="#manuales" class="btn btn-ghost">📁 Carpetas de Manuales (Drive)</a>
+        </div>
+      </div>
+
+      <!-- GALERÍA CON LAS FOTOS REALES DEL LABORATORIO -->
+      <div class="hero-gallery">
+        <div class="gallery-stage">
+          <img
+            id="heroPhoto"
+            src="portada.jpg"
+            alt="Planta Festo MPS PA en el laboratorio SENA C.E.A.I."
+            onerror="handleImgError()"
+          />
+          <div id="photoFallback" class="gallery-fallback">
+            <strong>📷 Fotografía de Portada del Laboratorio</strong>
+            <p style="font-size:0.82rem; max-width:360px;">
+              Sube tu foto principal en la raíz de la rama <code>main</code> (junto a <code>index.html</code>) con el nombre exacto:
+            </p>
+            <code>portada.jpg</code>
+            <p style="font-size:0.78rem; opacity:0.85;">
+              (Opcional para la segunda pestaña de la galería: <code>perspectiva.jpg</code>)
+            </p>
+          </div>
+          <div class="gallery-caption">
+            <span id="photoCaption">Vista frontal: 4 estaciones Festo MPS® PA con tableros PLC Siemens en el C.E.A.I.</span>
+          </div>
+        </div>
+        <div class="gallery-controls">
+          <div class="photo-tabs">
+            <button type="button" class="photo-tab active" onclick="switchPhoto(0, this)">Vista Frontal (portada.jpg)</button>
+            <button type="button" class="photo-tab" onclick="switchPhoto(1, this)">Perspectiva + Cobot</button>
+          </div>
+          <span class="gallery-tag">Festo Didactic · MPS® PA</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDICADORES TÉCNICOS CLAVE -->
+  <div class="kpi-strip">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Planta Modular</div>
+        <div class="kpi-value">4 Estaciones</div>
+        <div class="kpi-sub">Filtración · Mezcla · Reactor · Llenado</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Lazos de Regulación</div>
+        <div class="kpi-value">4 Lazos PID</div>
+        <div class="kpi-sub">Presión · Caudal · Temperatura · Nivel</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Interfaz Eléctrica</div>
+        <div class="kpi-value">24 V DC · 0–10 V</div>
+        <div class="kpi-sub">Syslink E/S Digitales y Analógicas (máx. 4,5 A)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Criterio de Aprobación</div>
+        <div class="kpi-value">&ge; 85 / 100 pts</div>
+        <div class="kpi-sub">Calificación en vivo y exportación a PDF</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 1: ACCESO A LAS 4 LISTAS DE CHEQUEO -->
+  <section id="listas" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Instrumentos de Evaluación Interactivos · Rama Main</div>
+        <h2>Listas de Chequeo por Estación</h2>
+        <p class="section-desc">
+          Selecciona la estación asignada para abrir directamente su lista de chequeo interactiva, acceder a su carpeta oficial de manuales en Google Drive o revisar su ficha técnica rápida.
+        </p>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- TARJETA 1: FILTRACIÓN -->
+      <article class="station-card">
+        <div class="card-top">
+          <div>
+            <span class="station-code">Estación 01 · F-EVA-MPS-PA-01 · Ref. 696685</span>
+            <h3>Estación de Filtración</h3>
+          </div>
+          <span class="pid-badge">PID Presión</span>
+        </div>
+        <div class="card-body">
+          <p class="card-summary">
+            Filtrado de líquido en 3 fases (B101 → F101 → B102) y ciclo automático de retrolavado con aire comprimido regulado mediante válvula proporcional y recetas A/B/C.
+          </p>
+          <div class="spec-chips">
+            <span class="chip green">23 ítems · 5 secciones</span>
+            <span class="chip">8 DI / 6 DO · 1 AI / 1(2) AO</span>
+            <span class="chip">0–10 bar → 0–10 V</span>
+          </div>
+          <ul class="card-list">
+            <li>2 depósitos (10 L máx.), filtro 13,04 l/min, 2 bombas 24 V DC y mezclador.</li>
+            <li>Válvula de bola de 3 vías, válvula de corredera y compuerta neumáticas.</li>
+            <li>4 detectores capacitivos (0 L / 6 L) y 2 interruptores con flotador antirebose.</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <a href="FILTRACIÓN.html" class="btn-card btn-open">📋 Abrir Lista</a>
+          <a href="https://drive.google.com/drive/folders/1pGpSaa8FrNCks5yXgWowk0V74aDFNteC?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-card btn-drive">📁 Manuales</a>
+          <button type="button" class="btn-card btn-spec" onclick="openModal('filtracion')">Ficha</button>
+        </div>
+      </article>
+
+      <!-- TARJETA 2: MEZCLA -->
+      <article class="station-card">
+        <div class="card-top">
+          <div>
+            <span class="station-code">Estación 02 · MPS® PA · Ref. 696687</span>
+            <h3>Estación de Mezcla</h3>
+          </div>
+          <span class="pid-badge">PID Caudal</span>
+        </div>
+        <div class="card-body">
+          <p class="card-summary">
+            Dosificación proporcional desde tres depósitos de ingredientes (B201–B203) hacia el depósito principal (B204) con regulación PID de caudal mediante bomba mixta.
+          </p>
+          <div class="spec-chips">
+            <span class="chip green">24 ítems · Sí / Parcial / No</span>
+            <span class="chip">8 DI / 6 DO · 1 AI / 1 AO</span>
+            <span class="chip">0,3–9 l/min (0–10 V)</span>
+          </div>
+          <ul class="card-list">
+            <li>3 depósitos dosificadores (3 L máx.) + 1 depósito principal (10 L máx.).</li>
+            <li>3 válvulas de bola de 2 vías neumáticas (V201–V203) con electroválvulas NAMUR.</li>
+            <li>Sensor de caudal de aletas (40–1200 Hz → 0–10 V), rotámetro y 6 capacitivos.</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <a href="MEZCLA.html" class="btn-card btn-open">📋 Abrir Lista</a>
+          <a href="https://drive.google.com/drive/folders/1PV-w6LyaXqI4uh8XOgte6QmyWfOsqTNu?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-card btn-drive">📁 Manuales</a>
+          <button type="button" class="btn-card btn-spec" onclick="openModal('mezcla')">Ficha</button>
+        </div>
+      </article>
+
+      <!-- TARJETA 3: REACTOR -->
+      <article class="station-card">
+        <div class="card-top">
+          <div>
+            <span class="station-code">Estación 03 · F-EVAL-MPS-PA-03 · Ref. 696689</span>
+            <h3>Estación Reactor</h3>
+          </div>
+          <span class="pid-badge orange">PID Temp.</span>
+        </div>
+        <div class="card-body">
+          <p class="card-summary">
+            Control térmico con elevada constante de tiempo mediante calentador sumergible PWM, agitación secuencial por recetas (A/B/C) y circuito de refrigeración.
+          </p>
+          <div class="spec-chips">
+            <span class="chip green">25 ítems · 6 secciones</span>
+            <span class="chip">4 DI / 5 DO · 1 AI / 1(2) AO</span>
+            <span class="chip">PT100 · 0–60 °C</span>
+          </div>
+          <ul class="card-list">
+            <li>Calentador sumergible 0–1000 W (230 V AC con FI, mando PWM 0–10 V).</li>
+            <li>Sensor PT100 (-50 a +150 °C → 0–10 V) y comparador analógico (12 °C/marca).</li>
+            <li>Módulo agitador 24 V DC, bomba de refrigeración y nivel mínimo obligatorio 3 L.</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <a href="REACTOR.html" class="btn-card btn-open">📋 Abrir Lista</a>
+          <a href="https://drive.google.com/drive/folders/11WGEcmUds1yOVRCK5DTjFUAOMpLBxNQr?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-card btn-drive">📁 Manuales</a>
+          <button type="button" class="btn-card btn-spec" onclick="openModal('reactor')">Ficha</button>
+        </div>
+      </article>
+
+      <!-- TARJETA 4: LLENADO -->
+      <article class="station-card">
+        <div class="card-top">
+          <div>
+            <span class="station-code">Estación 04 · F-EVAL-PA04 · Ref. 696691</span>
+            <h3>Estación de Llenado</h3>
+          </div>
+          <span class="pid-badge">PID Nivel</span>
+        </div>
+        <div class="card-body">
+          <p class="card-summary">
+            Envasado automático por lotes (Carga) o modo continuo con sensor ultrasónico de nivel en B402, válvula dosificadora 2/2, cinta en 90° y clasificador neumático.
+          </p>
+          <div class="spec-chips">
+            <span class="chip green">20 ítems · 6 módulos</span>
+            <span class="chip">8 DI / 6 DO · 1 AI / 1(2) AO</span>
+            <span class="chip">Ultrasonido 0–10 V</span>
+          </div>
+          <ul class="card-list">
+            <li>Depósito principal B401 (10 L) y depósito dosificador B402 (3 L) con ultrasonido.</li>
+            <li>Cinta transportadora en 90° con 3 barreras fotoeléctricas y clasificador neumático.</li>
+            <li>Recetas por lotes (20–60 envases) y modo continuo (25 ml / 50 ml).</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <a href="LLENADO.html" class="btn-card btn-open">📋 Abrir Lista</a>
+          <a href="https://drive.google.com/drive/folders/19odCulMBMH9QpFru10MVq8jh2Xtb51p8?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-card btn-drive">📁 Manuales</a>
+          <button type="button" class="btn-card btn-spec" onclick="openModal('llenado')">Ficha</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: ARQUITECTURA EN CADENA MPS PA -->
+  <section id="arquitectura" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Integración de Procesos Continuos</div>
+        <h2>Arquitectura en Cadena de la Planta MPS® PA</h2>
+        <p class="section-desc">
+          Cada estación puede evaluarse de forma <strong>individual</strong> o interconectada en línea mediante tuberías DN15 (Ø 15 mm), comunicación <strong>StationLink</strong> y enlace al tablero de <strong>PLC Siemens S7</strong> con pantalla táctil <strong>FED 120 COL</strong>.
+        </p>
+      </div>
+    </div>
+
+    <div class="flow-wrapper">
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-num">Estación 01 · Filtración</div>
+          <h4>Clarificación y Retrolavado</h4>
+          <p>Bombea fluido desde B101 a través del filtro de 3 etapas hacia B102 y ejecuta enjuague con aire comprimido regulado.</p>
+          <div class="flow-meta">Variable PID: Presión (mbar)</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">Estación 02 · Mezcla</div>
+          <h4>Formulación por Recetas</h4>
+          <p>Combina proporciones exactas desde B201–B203 en el depósito principal B204 manteniendo el caudal estable.</p>
+          <div class="flow-meta">Variable PID: Caudal (l/min)</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">Estación 03 · Reactor</div>
+          <h4>Reacción Térmica y Agitación</h4>
+          <p>Ejecuta perfiles escalonados de agitación y calentamiento (Temp. 1–3) con PT100, calentador PWM y refrigeración.</p>
+          <div class="flow-meta">Variable PID: Temperatura (°C)</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">Estación 04 · Llenado</div>
+          <h4>Dosificación y Envasado</h4>
+          <p>Controla el nivel del dosificador por ultrasonido y llena envases sobre cinta a 90° con clasificador neumático.</p>
+          <div class="flow-meta">Variable PID: Nivel (ml / mm)</div>
+        </div>
+      </div>
+
+      <div class="comm-bar">
+        <div><strong>Panel de Conexiones (Syslink):</strong> Entradas/salidas binarias 24 V DC + señales analógicas normalizadas 0–10 V + comparador + limitador de arranque + protección antirebose por flotador.</div>
+        <div><strong>Controladores:</strong> Siemens S7 · Festo FEC · Allen-Bradley · Mitsubishi</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: MATRIZ COMPARATIVA -->
+  <section id="especificaciones" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Resumen Técnico de los Manuales Festo Didactic</div>
+        <h2>Matriz Comparativa de Hardware y Señales</h2>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-scroll">
+        <table class="specs-table">
+          <thead>
+            <tr>
+              <th>Estación (Ref.)</th>
+              <th>Lazo PID Principal</th>
+              <th>E/S Digitales y Analógicas</th>
+              <th>Depósitos y Capacidad</th>
+              <th>Sensores Clave</th>
+              <th>Actuadores Principales</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01. Filtración</strong><br><small>Ref. 696685</small></td>
+              <td>Presión<br><small>(Enjuague 500–1000 mbar)</small></td>
+              <td>8 DI · 6 DO<br>1 AI · 1(2) AO</td>
+              <td>Agua sucia B101 (10 L)<br>Agua limpia B102 (10 L)</td>
+              <td>Sensor presión 0–10 bar (0–10 V), manómetro, 4 capacitivos (0/6 L), 2 flotadores</td>
+              <td>2 bombas 24 V DC, agitador, válvula bola 3 vías, corredera, compuerta, válvula prop. presión</td>
+            </tr>
+            <tr>
+              <td><strong>02. Mezcla</strong><br><small>Ref. 696687</small></td>
+              <td>Caudal<br><small>(1–5 l/min · Recetas A/B/C)</small></td>
+              <td>8 DI · 6 DO<br>1 AI · 1 AO</td>
+              <td>3 Dosificadores (3 L c/u)<br>1 Principal B204 (10 L)</td>
+              <td>Sensor caudal aletas (0,3–9 l/min, 40–1200 Hz → 0–10 V), rotámetro, 6 capacitivos, 4 flotadores</td>
+              <td>Bomba mixta (0–10 V / On-Off), bomba PA posterior, 3 válvulas bola 2 vías neumáticas</td>
+            </tr>
+            <tr>
+              <td><strong>03. Reactor</strong><br><small>Ref. 696689</small></td>
+              <td>Temperatura<br><small>(0–60 °C · Máx. 65 °C)</small></td>
+              <td>4 DI · 5 DO<br>1 AI · 1(2) AO</td>
+              <td>1 Depósito Reactor (10 L)<br><small>Nivel mín. calentador: 3 L</small></td>
+              <td>Sensor PT100 (-50 a +150 °C → 0–10 V), 2 capacitivos (0 L / 3 L), 1 flotador</td>
+              <td>Calentador sumergible 1000 W (230 V AC, PWM 0–10 V), agitador 24 V DC, bomba refrigeración y transferencia</td>
+            </tr>
+            <tr>
+              <td><strong>04. Llenado</strong><br><small>Ref. 696691</small></td>
+              <td>Nivel<br><small>(Depósito dosificación B402)</small></td>
+              <td>8 DI · 6 DO<br>1 AI · 1(2) AO</td>
+              <td>1 Principal B401 (10 L)<br>1 Dosificación B402 (3 L)</td>
+              <td>Ultrasonido analógico (500–150 mm, 0–10 V), 2 capacitivos (2 L / 6 L), 2 flotadores, 3 barreras ópticas</td>
+              <td>Bomba 24 V DC, válvula dosificadora 2/2, clasificador neumático (2 cilindros), cinta 90° (2 tramos)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4: SEGURIDAD -->
+  <section id="seguridad" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Normativa de Operación en Ambiente de Aprendizaje</div>
+        <h2>Condiciones Críticas de Seguridad (Antes de Energizar)</h2>
+      </div>
+    </div>
+
+    <div class="safety-grid">
+      <div class="safety-card danger">
+        <h4>⚡ Seguridad Eléctrica</h4>
+        <ul>
+          <li>Realizar conexiones eléctricas únicamente sin tensión (24 V DC y 230 V AC desconectados).</li>
+          <li>Llenar o vaciar depósitos siempre con la alimentación desconectada.</li>
+          <li>El calentador del Reactor opera a <strong>230 V AC</strong> y exige interruptor diferencial (FI).</li>
+        </ul>
+      </div>
+      <div class="safety-card">
+        <h4>💨 Neumática y Presión</h4>
+        <ul>
+          <li>Presión máxima de aire comprimido: <strong>800 kPa (8 bar)</strong>.</li>
+          <li>Presión máxima del líquido en tuberías DN15: <strong>50 kPa (0,5 bar)</strong>.</li>
+          <li>Nunca desconectar tubos neumáticos ni abrir el filtro bajo presión.</li>
+        </ul>
+      </div>
+      <div class="safety-card danger">
+        <h4>🔥 Proceso y Bombas</h4>
+        <ul>
+          <li><strong>Nunca operar las bombas en seco</strong>; purgar tuberías y usar solo agua potable limpia.</li>
+          <li>En Reactor: no activar calefacción si el nivel está por debajo de <strong>3 litros</strong>.</li>
+          <li>No superar <strong>+65 °C</strong> (riesgo de escaldadura y daño en el depósito).</li>
+        </ul>
+      </div>
+      <div class="safety-card">
+        <h4>🛑 Parada de Emergencia</h4>
+        <ul>
+          <li>Comprobar el circuito/puente de PARADA DE EMERGENCIA antes de iniciar.</li>
+          <li>Desconecta de inmediato todas las salidas (bombas, válvulas, agitador, calentador).</li>
+          <li>Verificar libre movimiento del flotador antirebose (contacto Reed).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 5: CARPETAS DE MANUALES EN GOOGLE DRIVE -->
+  <section id="manuales" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Documentación Técnica Oficial en Google Drive</div>
+        <h2>Carpetas de Manuales, Planos y Hojas de Datos</h2>
+        <p class="section-desc">
+          Accede directamente a la carpeta en Google Drive de cada estación para descargar el manual de instrucciones Festo Didactic, esquemas eléctricos y neumáticos, diagramas P&amp;ID y datasheets de sensores/actuadores.
+        </p>
+      </div>
+    </div>
+
+    <div class="manuals-grid">
+      <div class="manual-card">
+        <div>
+          <span class="manual-ref">Carpeta 01 · Ref. 696685</span>
+          <h4>Manuales — Filtración</h4>
+          <p>Manual de instrucciones, proceso de filtración/enjuague, recetas A–C, esquemas y datasheets.</p>
+        </div>
+        <a class="manual-link" href="https://drive.google.com/drive/folders/1pGpSaa8FrNCks5yXgWowk0V74aDFNteC?usp=sharing" target="_blank" rel="noopener noreferrer">📂 Abrir Carpeta Drive</a>
+      </div>
+
+      <div class="manual-card">
+        <div>
+          <span class="manual-ref">Carpeta 02 · Ref. 696687</span>
+          <h4>Manuales — Mezcla</h4>
+          <p>Manual de instrucciones, purga hidráulica, recetas B201–B203, lazo de caudal y planos técnicos.</p>
+        </div>
+        <a class="manual-link" href="https://drive.google.com/drive/folders/1PV-w6LyaXqI4uh8XOgte6QmyWfOsqTNu?usp=sharing" target="_blank" rel="noopener noreferrer">📂 Abrir Carpeta Drive</a>
+      </div>
+
+      <div class="manual-card">
+        <div>
+          <span class="manual-ref">Carpeta 03 · Ref. 696689</span>
+          <h4>Manuales — Reactor</h4>
+          <p>Manual de instrucciones, control PWM de calefacción, PT100, comparador térmico y planos eléctricos.</p>
+        </div>
+        <a class="manual-link" href="https://drive.google.com/drive/folders/11WGEcmUds1yOVRCK5DTjFUAOMpLBxNQr?usp=sharing" target="_blank" rel="noopener noreferrer">📂 Abrir Carpeta Drive</a>
+      </div>
+
+      <div class="manual-card">
+        <div>
+          <span class="manual-ref">Carpeta 04 · Ref. 696691</span>
+          <h4>Manuales — Llenado</h4>
+          <p>Manual de instrucciones, sensor ultrasónico, clasificador neumático, cinta 90° y recetas de envasado.</p>
+        </div>
+        <a class="manual-link" href="https://drive.google.com/drive/folders/19odCulMBMH9QpFru10MVq8jh2Xtb51p8?usp=sharing" target="_blank" rel="noopener noreferrer">📂 Abrir Carpeta Drive</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>Servicio Nacional de Aprendizaje — SENA</strong>
+        Regional Valle del Cauca · Centro de Electricidad y Automatización Industrial (C.E.A.I.)<br />
+        Área de Instrumentación, Control de Procesos y Automatización Industrial
+      </div>
+      <div class="footer-meta">
+        Elaborado por: <span>Ing. Brayan Camilo Noreña Agudelo</span><br />
+        Instructor Técnico · Planta Festo MPS® PA · GitHub Pages (main)
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE FICHA TÉCNICA RÁPIDA -->
+  <div id="specModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeModalOutside(event)">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div id="modalRef" style="font-size:0.74rem; color:#7BE842; font-weight:800; text-transform:uppercase;"></div>
+          <h3 id="modalTitle">Ficha Técnica</h3>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModal()" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    /* Fotos ubicadas en la raíz de la rama main junto a index.html */
+    const LAB_PHOTOS = [
+      {
+        src: "portada.jpg",
+        caption: "Vista frontal: 4 estaciones Festo MPS® PA (Filtración, Reactor, Mezcla y Llenado) con PLC Siemens"
+      },
+      {
+        src: "perspectiva.jpg",
+        caption: "Vista en perspectiva: Línea MPS® PA integrada con estación de llenado (cinta 90°) y brazo robótico colaborativo"
+      }
+    ];
+
+    function switchPhoto(index, btn) {
+      const img = document.getElementById("heroPhoto");
+      const fallback = document.getElementById("photoFallback");
+      const caption = document.getElementById("photoCaption");
+
+      document.querySelectorAll(".photo-tab").forEach(t => t.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      img.style.display = "block";
+      fallback.style.display = "none";
+      img.src = LAB_PHOTOS[index].src;
+      caption.textContent = LAB_PHOTOS[index].caption;
+    }
+
+    function handleImgError() {
+      document.getElementById("heroPhoto").style.display = "none";
+      document.getElementById("photoFallback").style.display = "flex";
+    }
+
+    /* Fichas técnicas rápidas basadas en los manuales Festo */
+    const SPECS = {
+      filtracion: {
+        ref: "Festo Didactic MPS® PA · Ref. 696685",
+        title: "Estación 01: Filtración — Lazo PID de Presión",
+        desc: "Filtra agua desde el depósito de agua sucia (B101) hacia el depósito de agua limpia (B102) mediante cartucho de 3 fases (caudal máx. 13,04 l/min) y ejecuta retrolavado automático con aire comprimido regulado.",
+        checklistUrl: "FILTRACIÓN.html",
+        driveUrl: "https://drive.google.com/drive/folders/1pGpSaa8FrNCks5yXgWowk0V74aDFNteC?usp=sharing",
+        leftTitle: "Sensores y Ajuste",
+        leftItems: [
+          "4 detectores capacitivos a 5 mm de la pared: inferior 0 L, superior 6 L.",
+          "2 flotadores con contacto Reed (relé 1K10 contra rebose).",
+          "Sensor analógico de presión 0–10 bar (0–10 V DC) + manómetro mecánico."
+        ],
+        rightTitle: "Recetas de Enjuague y Actuadores",
+        rightItems: [
+          "Pre-soplado inicial: 500 mbar durante 10 s (tras retardo de 3 s).",
+          "Mezcla A: 600 mbar / 30 s · Mezcla B: 800 mbar / 50 s · Mezcla C: 1000 mbar / 90 s.",
+          "2 bombas 24 V DC, válvula bola 3 vías, corredera, compuerta y válvula prop. VPPE."
+        ]
+      },
+      mezcla: {
+        ref: "Festo Didactic MPS® PA · Ref. 696687",
+        title: "Estación 02: Mezcla — Lazo PID de Caudal",
+        desc: "Dosifica tres componentes desde depósitos independientes (B201, B202, B203) hacia el tanque principal (B204) regulando el caudal de bombeo entre 1 y 5 l/min.",
+        checklistUrl: "MEZCLA.html",
+        driveUrl: "https://drive.google.com/drive/folders/1PV-w6LyaXqI4uh8XOgte6QmyWfOsqTNu?usp=sharing",
+        leftTitle: "Sensores y Calibración de Nivel",
+        leftItems: [
+          "Sensor de caudal de aletas (0,3–9 l/min; 40–1200 Hz → 0–10 V) + rotámetro mecánico.",
+          "B201: capacitivos en 1,6 L (inf.) y 2,7 L (sup.); B202 y B203: 0,5 L (inf.).",
+          "Depósito principal B204: 0 L (inf.) y 6 L (sup.) + 4 flotadores antirebose."
+        ],
+        rightTitle: "Recetas de Mezcla (B201 / B202 / B203)",
+        rightItems: [
+          "Receta A: 80% / 10% / 10% (cantidad seleccionable 1–2 L).",
+          "Receta B: 75% / 10% / 15%.",
+          "Receta C: 75% / 15% / 10%. Purgar aire (5 s ON / 5 s OFF) hasta ~3,3 l/min."
+        ]
+      },
+      reactor: {
+        ref: "Festo Didactic MPS® PA · Ref. 696689",
+        title: "Estación 03: Reactor — Lazo PID de Temperatura",
+        desc: "Sistema térmico con elevada constante de tiempo. Combina calentamiento sumergible PWM (0–1000 W), agitación secuencial y circuito externo de refrigeración.",
+        checklistUrl: "REACTOR.html",
+        driveUrl: "https://drive.google.com/drive/folders/11WGEcmUds1yOVRCK5DTjFUAOMpLBxNQr?usp=sharing",
+        leftTitle: "Sensores y Seguridad Térmica",
+        leftItems: [
+          "Sensor PT100 (-50 a +150 °C → 0–10 V); rango operativo 0–60 °C.",
+          "Capacitivo superior ajustado a 3 L (nivel mínimo obligatorio para sumergir el calentador).",
+          "Temperatura máxima estricta: +65 °C (peligro de escaldadura)."
+        ],
+        rightTitle: "Recetas de Reacción (Agitación + Temperatura)",
+        rightItems: [
+          "Secuencia: Agitación T1 → Temp. 1 → Agitación T2 → Temp. 2 → Agitación + Temp. 3.",
+          "Receta A: T1 20 s, T2 30 s · 30 °C / 32 °C / 34 °C.",
+          "Receta C: T1 5 s, T2 20 s · 30 °C / 35 °C / 30 °C. Comparador: 12 °C por marca."
+        ]
+      },
+      llenado: {
+        ref: "Festo Didactic MPS® PA · Ref. 696691",
+        title: "Estación 04: Llenado — Lazo PID de Nivel y Transporte",
+        desc: "Transfiere líquido del depósito principal (B401) al dosificador (B402) con nivel regulado por sensor ultrasónico, dosificando envases sobre una cinta en ángulo de 90°.",
+        checklistUrl: "LLENADO.html",
+        driveUrl: "https://drive.google.com/drive/folders/19odCulMBMH9QpFru10MVq8jh2Xtb51p8?usp=sharing",
+        leftTitle: "Sensores y Transporte",
+        leftItems: [
+          "Sensor ultrasónico analógico (500–150 mm, 0–10 V característica invertida).",
+          "2 capacitivos en B401 (2–3 L / 6 L) + 2 flotadores antirebose (relé 4K10).",
+          "3 barreras de luz (inicio cinta, clasificador y fin de cinta) + clasificador de 2 cilindros."
+        ],
+        rightTitle: "Modos de Operación y Recetas",
+        rightItems: [
+          "Modo Lotes (Carga): A (30×50 ml), B (20×50 ml), C (40×25 ml), D (60×25 ml).",
+          "Modo Continuo: nivel constante (1 L) en B402 — A (~600 ms / 25 ml), B (~2000 ms / 50 ml).",
+          "Atención: dosis de 50 ml no aptas para envases pequeños."
+        ]
+      }
+    };
+
+    function openModal(key) {
+      const data = SPECS[key];
+      if (!data) return;
+      document.getElementById("modalRef").textContent = data.ref;
+      document.getElementById("modalTitle").textContent = data.title;
+      document.getElementById("modalBody").innerHTML = `
+        <p style="color:#334155;">${data.desc}</p>
+        <div class="modal-grid">
+          <div class="modal-panel">
+            <h5>${data.leftTitle}</h5>
+            <ul>${data.leftItems.map(i => `<li>${i}</li>`).join("")}</ul>
+          </div>
+          <div class="modal-panel">
+            <h5>${data.rightTitle}</h5>
+            <ul>${data.rightItems.map(i => `<li>${i}</li>`).join("")}</ul>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <a href="${data.checklistUrl}" class="btn-card btn-open" style="flex:1;">📋 Abrir Lista de Chequeo</a>
+          <a href="${data.driveUrl}" target="_blank" rel="noopener noreferrer" class="btn-card btn-drive" style="flex:1;">📁 Abrir Carpeta de Manuales (Drive)</a>
+        </div>
+      `;
+      document.getElementById("specModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("specModal").classList.remove("open");
+    }
+
+    function closeModalOutside(e) {
+      if (e.target.id === "specModal") closeModal();
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal();
+    });
+  </script>
+</body>
+</html>

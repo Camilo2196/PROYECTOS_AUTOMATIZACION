@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Chequeo - Proyecto Sistema BATCH (Bacheo) | SENA</title>
+  <style>
+    :root {
+      --sena-green: #39A900;
+      --sena-dark: #007832;
+      --sena-navy: #00324D;
+      --sena-light: #eef8e8;
+      --danger: #d93025;
+      --danger-bg: #fdecea;
+      --warning: #f29900;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --border: #d1d5db;
+      --bg-page: #f3f4f6;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+      padding: 18px;
+    }
+
+    .top-nav-strip {
+      max-width: 1120px;
+      margin: 0 auto 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      background: var(--white);
+      color: var(--sena-navy);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .nav-pill-btn:hover {
+      background: var(--sena-light);
+      border-color: var(--sena-green);
+      color: var(--sena-dark);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    /* Encabezado Institucional */
+    .doc-header {
+      display: grid;
+      grid-template-columns: 140px 1fr 195px;
+      align-items: center;
+      border-bottom: 4px solid var(--sena-green);
+      padding: 16px 24px;
+      background: var(--white);
+      gap: 16px;
+    }
+
+    .logo-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .logo-box img {
+      max-width: 105px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .header-title {
+      text-align: center;
+    }
+
+    .header-title h1 {
+      font-size: 1.14rem;
+      color: var(--sena-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .header-title h2 {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-top: 4px;
+      font-weight: 700;
+    }
+
+    .header-title p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-meta {
+      font-size: 0.78rem;
+      border-left: 2px solid var(--border);
+      padding-left: 14px;
+      color: var(--text-muted);
+    }
+
+    .header-meta div {
+      margin-bottom: 4px;
+    }
+
+    .header-meta strong {
+      color: var(--text-main);
+    }
+
+    /* Datos del Proyecto y Aprendiz */
+    .info-section {
+      padding: 18px 24px;
+      background-color: #fafafa;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px 20px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .project-grid span.label {
+      font-weight: 700;
+      color: var(--sena-dark);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .form-group input {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 0.87rem;
+      font-family: inherit;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--sena-green);
+      box-shadow: 0 0 0 2px rgba(57, 169, 0, 0.15);
+    }
+
+    /* Barra de Estado y Controles */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #1f2937;
+      color: var(--white);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .score-summary {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .score-box {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .score-box span {
+      font-size: 1.32rem;
+      color: #a3e635;
+    }
+
+    .status-badge {
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .status-approved {
+      background-color: var(--sena-green);
+      color: var(--white);
+    }
+
+    .status-failed {
+      background-color: var(--danger);
+      color: var(--white);
+    }
+
+    .progress-wrap {
+      width: 170px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--danger);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 7px 13px;
+      border-radius: 6px;
+      border: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-green { background: var(--sena-green); color: var(--white); }
+    .btn-green:hover { background: var(--sena-dark); }
+    .btn-light { background: #e5e7eb; color: var(--text-main); }
+    .btn-light:hover { background: #d1d5db; }
+    .btn-blue { background: #2563eb; color: var(--white); }
+    .btn-blue:hover { background: #1d4ed8; }
+
+    /* Contenido Principal */
+    main {
+      padding: 20px 24px 28px;
+    }
+
+    .section-block {
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .section-header {
+      background: linear-gradient(90deg, var(--sena-navy), #07537A);
+      color: var(--white);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .sec-badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    thead th {
+      background: #f3f4f6;
+      color: var(--text-main);
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    tbody td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f9fafb;
+    }
+
+    .col-num, .col-pts, .col-chk, .col-score {
+      text-align: center;
+    }
+
+    .col-num { font-weight: 700; color: var(--sena-dark); }
+    .col-pts { font-weight: 700; color: var(--sena-navy); }
+
+    .chk-cumple {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--sena-green);
+      cursor: pointer;
+    }
+
+    .score-input {
+      width: 64px;
+      padding: 5px 6px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    .obs-input {
+      width: 100%;
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-family: inherit;
+    }
+
+    /* Observaciones generales y Veredicto */
+    .final-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 18px;
+      margin-top: 22px;
+      align-items: stretch;
+    }
+
+    .obs-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .obs-box label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--sena-navy);
+      text-transform: uppercase;
+    }
+
+    .obs-box textarea {
+      width: 100%;
+      min-height: 105px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      resize: vertical;
+    }
+
+    .verdict-card {
+      border-radius: 8px;
+      padding: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .verdict-card.approved {
+      border-color: var(--sena-green);
+      background: var(--sena-light);
+    }
+
+    .verdict-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .verdict-score {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--sena-navy);
+    }
+
+    .verdict-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Firmas */
+    .signatures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 38px;
+      padding-top: 14px;
+    }
+
+    .sig-line {
+      border-top: 1.5px solid #374151;
+      padding-top: 8px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .sig-line strong {
+      display: block;
+      color: var(--text-main);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 820px) {
+      .doc-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .header-meta {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding-left: 0;
+        padding-top: 10px;
+      }
+      .final-grid, .signatures {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .top-nav-strip, .sticky-bar .actions {
+        display: none !important;
+      }
+      .sticky-bar {
+        position: static;
+        background: #ffffff;
+        color: #000000;
+        border-bottom: 2px solid var(--sena-green);
+      }
+      .score-box span { color: var(--sena-dark); }
+      .container {
+        box-shadow: none;
+        border: none;
+      }
+      .section-block {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-nav-strip">
+  <a href="index_BATCH.html" class="nav-pill-btn">← Volver al Portal BATCH</a>
+  <a href="index.html" class="nav-pill-btn">🏠 Suite Proyectos de Automatización</a>
+</div>
+
+<div class="container">
+  <!-- ENCABEZADO INSTITUCIONAL -->
+  <header class="doc-header">
+    <div class="logo-box">
+      <img
+        src="https://www.camaraocana.com/wp-content/uploads/2025/10/logo-sena-verde-complementario-png-2022.png"
+        alt="Logo SENA"
+        onerror="this.src='https://bogota.gov.co/sites/default/files/inline-images/logosena.png';"
+      />
+    </div>
+    <div class="header-title">
+      <h1>Servicio Nacional de Aprendizaje — SENA</h1>
+      <h2>Lista de Chequeo: Sistema de Mezclas Tipo BATCH (Bacheo)</h2>
+      <p>Regional Valle del Cauca · Centro de Electricidad y Automatización Industrial (C.E.A.I.)</p>
+    </div>
+    <div class="header-meta">
+      <div><strong>Programa:</strong> ASM (Cód. 224312)</div>
+      <div><strong>Fase:</strong> Fase 5 · Control Programable</div>
+      <div><strong>RAE:</strong> RAE22 (88 Horas)</div>
+      <div><strong>Aprobación:</strong> &ge; 85 / 100 pts</div>
+    </div>
+  </header>
+
+  <!-- DATOS DEL PROYECTO Y APRENDIZ -->
+  <section class="info-section">
+    <div class="project-grid">
+      <div><span class="label">Actividad de Proyecto:</span> Diseño y control de un sistema de mezclas tipo BATCH (Bacheo) en TIA Portal (Ladder / GRAFCET), EPLAN P8 / ProPanel y HMI ISA 101.</div>
+      <div><span class="label">Competencia:</span> Programar equipo de control de acuerdo con diseño de automatización.</div>
+      <div><span class="label">Modos Evaluados:</span> Ciclo Único y Ciclo Continuo (5 ciclos) · Fases: Llenado, Tratamiento (60 °C / Inversión) y Evacuación (Y–Δ).</div>
+      <div><span class="label">Instructor Evaluador:</span> Ing. Brayan Camilo Noreña Agudelo</div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="aprendiz">Nombre del Aprendiz / Equipo</label>
+        <input type="text" id="aprendiz" placeholder="Nombre completo del aprendiz" />
+      </div>
+      <div class="form-group">
+        <label for="documento">Documento de Identidad</label>
+        <input type="text" id="documento" placeholder="CC / TI" />
+      </div>
+      <div class="form-group">
+        <label for="grupo">Grupo (ASM)</label>
+        <input type="text" id="grupo" placeholder="Ej. ASM-20" />
+      </div>
+      <div class="form-group">
+        <label for="ficha">Número de Ficha</label>
+        <input type="text" id="ficha" placeholder="Ej. 2999999" />
+      </div>
+      <div class="form-group">
+        <label for="fecha">Fecha de Evaluación</label>
+        <input type="date" id="fecha" />
+      </div>
+    </div>
+  </section>
+
+  <!-- BARRA FLOTANTE DE PUNTAJE Y ACCIONES -->
+  <div class="sticky-bar">
+    <div class="score-summary">
+      <div class="score-box">Puntaje Total: <span id="topScore">0</span> / 100</div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="status-badge status-failed" id="topBadge">NO APROBADO</div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-green" onclick="marcarTodo()">✓ Marcar Todo</button>
+      <button type="button" class="btn btn-light" onclick="limpiarTodo()">↺ Reiniciar</button>
+      <button type="button" class="btn btn-blue" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+    </div>
+  </div>
+
+  <!-- CRITERIOS DE EVALUACIÓN -->
+  <main>
+    
+    <section class="section-block">
+      <div class="section-header">
+        <span>Sección 1. Documentación Técnica, Mapeo I/O y Sustentación</span>
+        <span class="sec-badge">Subtotal: <strong class="sec-score">0</strong> / 15 pts</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:44px;">#</th>
+              <th>Criterio de Evaluación (Producto y Desempeño)</th>
+              <th style="width:68px;">Máx.</th>
+              <th style="width:70px;">Cumple</th>
+              <th style="width:86px;">Puntaje</th>
+              <th style="width:210px;">Observaciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr data-max="4">
+            <td class="col-num">1</td>
+            <td class="col-desc">
+              <strong>Informe técnico en Word (Norma APA):</strong> Incluye portada institucional SENA, introducción, justificación, objetivos (RAE22), función global, análisis estructural, conclusiones y referencias bibliográficas.
+            </td>
+            <td class="col-pts">4</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 1" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="4" step="0.5" value="0" aria-label="Puntaje ítem 1" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 1" />
+            </td>
+          </tr>
+          <tr data-max="4">
+            <td class="col-num">2</td>
+            <td class="col-desc">
+              <strong>Mapeo de Entradas y Salidas (Digital y Analógico):</strong> Define operandos simbólicos y absolutos (S7-1200) para pulsadores, selectores (Ciclo Único/Continuo), sensores HIGH/LOW-LEVEL, termostato T1 (60 °C / %IW64), bombas 1–3, mezclador, calentador y pilotos.
+            </td>
+            <td class="col-pts">4</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 2" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="4" step="0.5" value="0" aria-label="Puntaje ítem 2" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 2" />
+            </td>
+          </tr>
+          <tr data-max="3">
+            <td class="col-num">3</td>
+            <td class="col-desc">
+              <strong>Evolución temporal y Matriz de Estados (GEMMA):</strong> Detalla paso a paso las fases de Llenado, Tratamiento y Evacuación, tiempos de retardo (5 s), estados de paro, marcha, ciclo y fallo sin inconsistencias.
+            </td>
+            <td class="col-pts">3</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 3" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="3" step="0.5" value="0" aria-label="Puntaje ítem 3" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 3" />
+            </td>
+          </tr>
+          <tr data-max="4">
+            <td class="col-num">4</td>
+            <td class="col-desc">
+              <strong>Sustentación y presentación en PowerPoint:</strong> Expone con solvencia técnica el diseño del sistema BATCH, la lógica GRAFCET/Ladder y la aplicación de las normas IEC 61131-3, IEC 60204-1, ISA 5.1, ISA 101 y RETIE.
+            </td>
+            <td class="col-pts">4</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 4" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="4" step="0.5" value="0" aria-label="Puntaje ítem 4" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 4" />
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section-block">
+      <div class="section-header">
+        <span>Sección 2. Diseño Eléctrico (EPLAN Electric P8) y Gemelo 3D (ProPanel P8)</span>
+        <span class="sec-badge">Subtotal: <strong class="sec-score">0</strong> / 25 pts</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:44px;">#</th>
+              <th>Criterio de Evaluación (Producto y Desempeño)</th>
+              <th style="width:68px;">Máx.</th>
+              <th style="width:70px;">Cumple</th>
+              <th style="width:86px;">Puntaje</th>
+              <th style="width:210px;">Observaciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr data-max="5">
+            <td class="col-num">5</td>
+            <td class="col-desc">
+              <strong>Alimentación, protecciones y sectorización DC:</strong> Integra protección termomagnética AC, fuente 24 VDC (SITOP), relés térmicos para motores y protecciones separadas para PLC, sensores y actuadores bajo IEC 60204-1 y RETIE.
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 5" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 5" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 5" />
+            </td>
+          </tr>
+          <tr data-max="5">
+            <td class="col-num">6</td>
+            <td class="col-desc">
+              <strong>Circuito de potencia: Inversión de giro (MIXER):</strong> Diseña el arranque inversor del mezclador (derecha/izquierda) con doble enclavamiento (eléctrico por contactos NC y mecánico) y protección contra sobrecarga.
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 6" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 6" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 6" />
+            </td>
+          </tr>
+          <tr data-max="5">
+            <td class="col-num">7</td>
+            <td class="col-desc">
+              <strong>Circuito de potencia: Arranque Estrella–Triángulo (PUMP 3):</strong> Diseña el esquema normalizado de potencia y mando para la Bomba #3 (contactores Línea, Estrella y Triángulo) con enclavamiento seguro entre Y y Δ.
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 7" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 7" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 7" />
+            </td>
+          </tr>
+          <tr data-max="5">
+            <td class="col-num">8</td>
+            <td class="col-desc">
+              <strong>Esquemático de entradas/salidas PLC y aislamiento:</strong> Conecta sensores y mando por bornera de campo, aísla salidas digitales hacia bobinas de potencia mediante relés de interfaz y aplica simbología IEC sin errores.
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 8" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 8" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 8" />
+            </td>
+          </tr>
+          <tr data-max="5">
+            <td class="col-num">9</td>
+            <td class="col-desc">
+              <strong>Diseño 3D en ProPanel P8 y entregables nativos:</strong> Presenta tablero 3D con zonificación térmica/EMC, elementos en puerta (START, STOP, selector, pilotos STOP/RUN/IDLE), ruteo 3D, lista de materiales (BOM), Smart PDF y backup *.zw1.
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 9" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 9" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 9" />
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section-block">
+      <div class="section-header">
+        <span>Sección 3. Programación del PLC y Secuencia BATCH (TIA Portal)</span>
+        <span class="sec-badge">Subtotal: <strong class="sec-score">0</strong> / 40 pts</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:44px;">#</th>
+              <th>Criterio de Evaluación (Producto y Desempeño)</th>
+              <th style="width:68px;">Máx.</th>
+              <th style="width:70px;">Cumple</th>
+              <th style="width:86px;">Puntaje</th>
+              <th style="width:210px;">Observaciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr data-max="5">
+            <td class="col-num">10</td>
+            <td class="col-desc">
+              <strong>Arquitectura estructurada (GRAFCET y Ladder — IEC 61131-3):</strong> Implementa la lógica en GRAFCET y Ladder basado en GRAFCET con bloques organizados (OB1, FC/FB, DB), comentarios claros y etiquetas normalizadas.
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 10" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 10" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 10" />
+            </td>
+          </tr>
+          <tr data-max="6">
+            <td class="col-num">11</td>
+            <td class="col-desc">
+              <strong>Fase 1 — Llenado y dosificación secuencial:</strong> Al energizar enciende piloto STOP; al iniciar activa PUMP 1 y RUN (apaga STOP); tras 5 s apaga PUMP 1, enciende PUMP 2 e IDLE; al activar HIGH-LEVEL apaga PUMP 2.
+            </td>
+            <td class="col-pts">6</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 11" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="6" step="0.5" value="0" aria-label="Puntaje ítem 11" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 11" />
+            </td>
+          </tr>
+          <tr data-max="7">
+            <td class="col-num">12</td>
+            <td class="col-desc">
+              <strong>Fase 2 — Tratamiento: Calentamiento y Mezclador reversible:</strong> Ejecuta pausa de 5 s tras llenado; activa simultáneamente HEATER y MIXER en ciclo reversible continuo (5 s derecha, 5 s pausa de seguridad, 5 s izquierda).
+            </td>
+            <td class="col-pts">7</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 12" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="7" step="0.5" value="0" aria-label="Puntaje ítem 12" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 12" />
+            </td>
+          </tr>
+          <tr data-max="6">
+            <td class="col-num">13</td>
+            <td class="col-desc">
+              <strong>Control de temperatura objetivo (T1 = 60 °C / Escalado Analógico):</strong> Procesa la señal de temperatura (termostato T1 o escalado NORM_X / SCALE_X de PT100 en %IW64) y apaga simultáneamente HEATER y MIXER al alcanzar 60 °C.
+            </td>
+            <td class="col-pts">6</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 13" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="6" step="0.5" value="0" aria-label="Puntaje ítem 13" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 13" />
+            </td>
+          </tr>
+          <tr data-max="6">
+            <td class="col-num">14</td>
+            <td class="col-desc">
+              <strong>Fase 3 — Evacuación con Arranque Estrella–Triángulo (PUMP 3):</strong> Activa PUMP 3 mediante secuencia Y–Δ temporizada (TON) con tiempo de conmutación seguro y la detiene automáticamente al activarse el sensor LOW-LEVEL.
+            </td>
+            <td class="col-pts">6</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 14" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="6" step="0.5" value="0" aria-label="Puntaje ítem 14" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 14" />
+            </td>
+          </tr>
+          <tr data-max="6">
+            <td class="col-num">15</td>
+            <td class="col-desc">
+              <strong>Divergencia excluyente: Ciclo Único vs. Ciclo Continuo (5 lotes):</strong> En Ciclo Único apaga RUN y enciende STOP al terminar; en Ciclo Continuo ejecuta 5 ciclos automáticos mediante contador (CTU, PV=5) manteniendo RUN encendido hasta completar el lote.
+            </td>
+            <td class="col-pts">6</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 15" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="6" step="0.5" value="0" aria-label="Puntaje ítem 15" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 15" />
+            </td>
+          </tr>
+          <tr data-max="4">
+            <td class="col-num">16</td>
+            <td class="col-desc">
+              <strong>Seguridad operativa, Paro (STOP) y gestión de fallos:</strong> Implementa parada segura (desenergiza bombas, mezclador y calentador), evita activación simultánea de giros o Y/Δ, y previene rebosamiento o arranque en fallo térmico.
+            </td>
+            <td class="col-pts">4</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 16" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="4" step="0.5" value="0" aria-label="Puntaje ítem 16" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 16" />
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section-block">
+      <div class="section-header">
+        <span>Sección 4. Interfaz HMI (ISA 101) y Comisionamiento / Integración</span>
+        <span class="sec-badge">Subtotal: <strong class="sec-score">0</strong> / 20 pts</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:44px;">#</th>
+              <th>Criterio de Evaluación (Producto y Desempeño)</th>
+              <th style="width:68px;">Máx.</th>
+              <th style="width:70px;">Cumple</th>
+              <th style="width:86px;">Puntaje</th>
+              <th style="width:210px;">Observaciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr data-max="5">
+            <td class="col-num">17</td>
+            <td class="col-desc">
+              <strong>Diseño de pantalla HMI bajo norma ISA 101:</strong> Aplica fondos neutros de alto desempeño, jerarquía visual clara, codificación cromática para estados (STOP, RUN, IDLE, Alarma) y tipografía legible.
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 17" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 17" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 17" />
+            </td>
+          </tr>
+          <tr data-max="5">
+            <td class="col-num">18</td>
+            <td class="col-desc">
+              <strong>Sinóptico dinámico del proceso BATCH:</strong> Visualiza en tiempo real nivel del tanque, bombas 1–3 (indicando estado Y–Δ en PUMP 3), sentido de giro del mezclador, calentador, temperatura (°C) y contador de ciclos (0–5).
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 18" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 18" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 18" />
+            </td>
+          </tr>
+          <tr data-max="5">
+            <td class="col-num">19</td>
+            <td class="col-desc">
+              <strong>Operación HMI, alarmas y diagnósticos:</strong> Permite seleccionar Ciclo Único/Continuo, comandar START/STOP, restablecer contador/fallos y muestra historial de alarmas (sobretemperatura, sobrecarga térmica, nivel).
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 19" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 19" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 19" />
+            </td>
+          </tr>
+          <tr data-max="5">
+            <td class="col-num">20</td>
+            <td class="col-desc">
+              <strong>Validación funcional y articulación BATCH → SILO:</strong> Demuestra la operación sin errores en PLCSIM / banco físico cumpliendo los tiempos de ciclo y valida la señal de evacuación hacia la tolva del Sistema SILO.
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 20" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 20" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 20" />
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RESULTADO Y RETROALIMENTACIÓN -->
+    <section class="final-grid">
+      <div class="obs-box">
+        <label for="obsGenerales">Comentarios, Retroalimentación Técnica y Plan de Mejoramiento</label>
+        <textarea id="obsGenerales" placeholder="Registre fortalezas técnicas, hallazgos en GRAFCET/Ladder, enclavamientos del mezclador, conmutación Y–Δ de Bomba #3, escalado PT100 (60 °C) o diseño HMI ISA 101..."></textarea>
+      </div>
+
+      <div class="verdict-card failed" id="verdictCard">
+        <div class="verdict-title">Resultado Final de Evaluación</div>
+        <div class="verdict-score"><span id="finalScore">0</span> / 100</div>
+        <div class="status-badge status-failed" id="finalBadge">NO APROBADO</div>
+        <div class="verdict-note">Puntaje mínimo requerido para aprobar: <strong>85 puntos</strong></div>
+      </div>
+    </section>
+
+    <!-- FIRMAS -->
+    <section class="signatures">
+      <div class="sig-line">
+        <strong>Ing. Brayan Camilo Noreña Agudelo</strong>
+        Firma del Instructor Evaluador · C.E.A.I. – Regional Valle del Cauca
+      </div>
+      <div class="sig-line">
+        <strong>Firma del Aprendiz</strong>
+        Recibido y socializado el resultado de evaluación
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const PASSING_SCORE = 85;
+  document.getElementById('fecha').valueAsDate = new Date();
+
+  const rows = document.querySelectorAll('tbody tr');
+
+  rows.forEach(row => {
+    const maxVal = parseFloat(row.dataset.max);
+    const checkbox = row.querySelector('.chk-cumple');
+    const scoreInput = row.querySelector('.score-input');
+
+    checkbox.addEventListener('change', () => {
+      scoreInput.value = checkbox.checked ? maxVal : 0;
+      actualizarTotales();
+    });
+
+    scoreInput.addEventListener('input', () => {
+      let val = parseFloat(scoreInput.value);
+      if (isNaN(val) || val < 0) val = 0;
+      if (val > maxVal) {
+        val = maxVal;
+        scoreInput.value = maxVal;
+      }
+      checkbox.checked = (val === maxVal);
+      actualizarTotales();
+    });
+  });
+
+  function actualizarTotales() {
+    let grandTotal = 0;
+
+    document.querySelectorAll('.section-block').forEach(section => {
+      let secTotal = 0;
+      section.querySelectorAll('.score-input').forEach(input => {
+        const val = parseFloat(input.value);
+        if (!isNaN(val)) secTotal += val;
+      });
+      section.querySelector('.sec-score').textContent = formatearNumero(secTotal);
+      grandTotal += secTotal;
+    });
+
+    const formattedTotal = formatearNumero(grandTotal);
+    const approved = grandTotal >= PASSING_SCORE;
+
+    document.getElementById('topScore').textContent = formattedTotal;
+    document.getElementById('finalScore').textContent = formattedTotal;
+
+    const progressBar = document.getElementById('progressBar');
+    progressBar.style.width = Math.min(grandTotal, 100) + '%';
+    progressBar.style.backgroundColor = approved ? '#39A900' : (grandTotal >= 60 ? '#f29900' : '#d93025');
+
+    const topBadge = document.getElementById('topBadge');
+    const finalBadge = document.getElementById('finalBadge');
+    const verdictCard = document.getElementById('verdictCard');
+
+    if (approved) {
+      topBadge.textContent = 'APROBADO';
+      topBadge.className = 'status-badge status-approved';
+      finalBadge.textContent = 'APROBADO';
+      finalBadge.className = 'status-badge status-approved';
+      verdictCard.className = 'verdict-card approved';
+    } else {
+      topBadge.textContent = 'NO APROBADO';
+      topBadge.className = 'status-badge status-failed';
+      finalBadge.textContent = 'NO APROBADO';
+      finalBadge.className = 'status-badge status-failed';
+      verdictCard.className = 'verdict-card failed';
+    }
+  }
+
+  function formatearNumero(num) {
+    return Number.isInteger(num) ? num.toString() : num.toFixed(1);
+  }
+
+  function marcarTodo() {
+    rows.forEach(row => {
+      const maxVal = parseFloat(row.dataset.max);
+      row.querySelector('.chk-cumple').checked = true;
+      row.querySelector('.score-input').value = maxVal;
+    });
+    actualizarTotales();
+  }
+
+  function limpiarTodo() {
+    rows.forEach(row => {
+      row.querySelector('.chk-cumple').checked = false;
+      row.querySelector('.score-input').value = 0;
+      row.querySelector('.obs-input').value = '';
+    });
+    document.getElementById('obsGenerales').value = '';
+    actualizarTotales();
+  }
+
+  actualizarTotales();
+</script>
+</body>
+</html>
