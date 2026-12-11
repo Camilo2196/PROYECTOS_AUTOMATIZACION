@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Listas de Chequeo PLC - SICPI | SENA</title>
+ <style>
+ :root {
+ --sena-green: #39A900;
+ --sena-green-dark: #2c8200;
+ --sena-green-soft: #eef8e8;
+ --sena-navy: #00324D;
+ --sena-navy-soft: #eaf1f6;
+ --danger: #c62828;
+ --danger-soft: #fdecea;
+ --warning: #b26a00;
+ --warning-soft: #fff4e5;
+ --border: #d0d7de;
+ --bg: #f4f6f8;
+ --text: #1f2937;
+ --muted: #52606d;
+ }
+
+ * {
+ box-sizing: border-box;
+ margin: 0;
+ padding: 0;
+ }
+
+ body {
+ font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+ background-color: var(--bg);
+ color: var(--text);
+ line-height: 1.45;
+ padding-bottom: 40px;
+ }
+
+ /* Barra superior de navegación (no se imprime) */
+ .toolbar {
+ position: sticky;
+ top: 0;
+ z-index: 100;
+ background: var(--sena-navy);
+ color: #fff;
+ padding: 12px 20px;
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+ box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+ }
+
+ .nav-back-btn {
+ background: rgba(255, 255, 255, 0.14);
+ color: #fff;
+ border: 1px solid rgba(255, 255, 255, 0.28);
+ padding: 8px 12px;
+ border-radius: 6px;
+ font-size: 13px;
+ font-weight: 700;
+ text-decoration: none;
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ transition: all 0.2s ease;
+ }
+ .nav-back-btn:hover {
+ background: rgba(255, 255, 255, 0.26);
+ }
+
+ .toolbar-tabs {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 8px;
+ }
+
+ .tab-btn {
+ background: rgba(255, 255, 255, 0.12);
+ color: #fff;
+ border: 1px solid rgba(255, 255, 255, 0.25);
+ padding: 8px 14px;
+ border-radius: 6px;
+ font-size: 13px;
+ font-weight: 600;
+ cursor: pointer;
+ transition: all 0.2s ease;
+ }
+
+ .tab-btn:hover {
+ background: rgba(255, 255, 255, 0.22);
+ }
+
+ .tab-btn.active {
+ background: var(--sena-green);
+ border-color: var(--sena-green);
+ color: #fff;
+ }
+
+ .toolbar-actions {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 8px;
+ }
+
+ .action-btn {
+ border: none;
+ padding: 8px 14px;
+ border-radius: 6px;
+ font-size: 13px;
+ font-weight: 600;
+ cursor: pointer;
+ transition: opacity 0.2s ease;
+ }
+
+ .action-btn:hover {
+ opacity: 0.9;
+ }
+
+ .btn-print {
+ background: var(--sena-green);
+ color: #fff;
+ }
+
+ .btn-reset {
+ background: #e5e7eb;
+ color: #1f2937;
+ }
+
+ /* Contenedor principal */
+ .container {
+ max-width: 1080px;
+ margin: 24px auto;
+ padding: 0 16px;
+ }
+
+ .checklist-sheet {
+ background: #fff;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 26px 30px;
+ margin-bottom: 30px;
+ box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+ }
+
+ .checklist-sheet.hidden {
+ display: none;
+ }
+
+ /* Encabezado institucional SENA */
+ .doc-header {
+ display: grid;
+ grid-template-columns: 110px 1fr 170px;
+ border: 2px solid var(--sena-navy);
+ border-radius: 6px;
+ overflow: hidden;
+ margin-bottom: 18px;
+ }
+
+ .header-logo {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ padding: 10px;
+ background: #fff;
+ border-right: 1px solid var(--border);
+ }
+
+ .header-logo img {
+ max-width: 82px;
+ max-height: 82px;
+ object-fit: contain;
+ }
+
+ .header-title {
+ padding: 10px 16px;
+ text-align: center;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ border-right: 1px solid var(--border);
+ }
+
+ .header-title .entity {
+ font-size: 11px;
+ font-weight: 700;
+ letter-spacing: 0.6px;
+ color: var(--sena-green-dark);
+ text-transform: uppercase;
+ }
+
+ .header-title h1 {
+ font-size: 17px;
+ color: var(--sena-navy);
+ margin: 3px 0;
+ text-transform: uppercase;
+ }
+
+ .header-title .subtitle {
+ font-size: 12.5px;
+ font-weight: 600;
+ color: var(--text);
+ }
+
+ .header-meta {
+ background: var(--sena-navy-soft);
+ padding: 10px 12px;
+ font-size: 11.5px;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ gap: 4px;
+ }
+
+ .header-meta div {
+ display: flex;
+ justify-content: space-between;
+ gap: 6px;
+ }
+
+ .header-meta strong {
+ color: var(--sena-navy);
+ }
+
+ /* Datos del Programa y Aprendiz */
+ .info-grid {
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ gap: 10px;
+ margin-bottom: 16px;
+ background: #fafbfc;
+ border: 1px solid var(--border);
+ border-radius: 6px;
+ padding: 12px 14px;
+ }
+
+ .info-item {
+ display: flex;
+ flex-direction: column;
+ gap: 3px;
+ }
+
+ .info-item.span-4 { grid-column: span 4; }
+ .info-item.span-2 { grid-column: span 2; }
+
+ .info-item label {
+ font-size: 11px;
+ font-weight: 700;
+ color: var(--sena-navy);
+ text-transform: uppercase;
+ }
+
+ .program-name {
+ font-size: 13px;
+ font-weight: 700;
+ color: var(--text);
+ background: var(--sena-green-soft);
+ border: 1px solid #c5e3b5;
+ border-radius: 4px;
+ padding: 6px 10px;
+ }
+
+ .info-item input,
+ .info-item select {
+ width: 100%;
+ padding: 6px 8px;
+ border: 1px solid #cbd5e1;
+ border-radius: 4px;
+ font-size: 13px;
+ font-family: inherit;
+ background: #fff;
+ color: var(--text);
+ }
+
+ .info-item input:focus,
+ .info-item select:focus,
+ .obs-input:focus,
+ textarea:focus {
+ outline: 2px solid var(--sena-green);
+ border-color: var(--sena-green);
+ }
+
+ /* Ficha técnica de referencia del plano */
+ .ref-strip {
+ background: var(--sena-navy-soft);
+ border-left: 4px solid var(--sena-navy);
+ padding: 10px 14px;
+ border-radius: 4px;
+ margin-bottom: 16px;
+ font-size: 12px;
+ color: #1e293b;
+ }
+
+ .ref-strip strong {
+ color: var(--sena-navy);
+ }
+
+ .ref-tags {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+ margin-top: 6px;
+ }
+
+ .tag {
+ background: #fff;
+ border: 1px solid #bfd3e2;
+ border-radius: 4px;
+ padding: 2px 7px;
+ font-size: 11px;
+ font-weight: 600;
+ color: var(--sena-navy);
+ }
+
+ /* Panel de calificación en tiempo real */
+ .score-panel {
+ display: grid;
+ grid-template-columns: 1fr auto;
+ gap: 16px;
+ align-items: center;
+ background: #fff;
+ border: 1px solid var(--border);
+ border-left: 5px solid var(--sena-green);
+ border-radius: 6px;
+ padding: 12px 16px;
+ margin-bottom: 18px;
+ }
+
+ .score-stats {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 14px;
+ font-size: 12.5px;
+ margin-bottom: 8px;
+ }
+
+ .score-stats span strong {
+ color: var(--sena-navy);
+ }
+
+ .progress-wrap {
+ position: relative;
+ height: 14px;
+ background: #e5e7eb;
+ border-radius: 999px;
+ overflow: hidden;
+ }
+
+ .progress-bar {
+ height: 100%;
+ width: 0%;
+ background: var(--sena-green);
+ transition: width 0.25s ease, background-color 0.25s ease;
+ }
+
+ .progress-threshold {
+ position: absolute;
+ left: 85%;
+ top: 0;
+ bottom: 0;
+ width: 2px;
+ background: var(--sena-navy);
+ }
+
+ .threshold-label {
+ font-size: 10.5px;
+ color: var(--muted);
+ margin-top: 4px;
+ display: flex;
+ justify-content: space-between;
+ }
+
+ .verdict-box {
+ min-width: 175px;
+ text-align: center;
+ padding: 10px 14px;
+ border-radius: 6px;
+ border: 1px solid var(--border);
+ background: #f8fafc;
+ }
+
+ .verdict-score {
+ font-size: 22px;
+ font-weight: 800;
+ color: var(--sena-navy);
+ line-height: 1.1;
+ }
+
+ .verdict-badge {
+ display: inline-block;
+ margin-top: 5px;
+ padding: 3px 10px;
+ border-radius: 999px;
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ background: #e2e8f0;
+ color: #475569;
+ }
+
+ .verdict-badge.aprobado {
+ background: var(--sena-green);
+ color: #fff;
+ }
+
+ .verdict-badge.no-aprobado {
+ background: var(--danger);
+ color: #fff;
+ }
+
+ /* Tablas de criterios */
+ .section-title {
+ background: var(--sena-navy);
+ color: #fff;
+ padding: 8px 12px;
+ font-size: 13px;
+ font-weight: 700;
+ border-radius: 5px 5px 0 0;
+ margin-top: 16px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ }
+
+ .section-title small {
+ font-weight: 500;
+ opacity: 0.9;
+ }
+
+ table.checklist-table {
+ width: 100%;
+ border-collapse: collapse;
+ margin-bottom: 14px;
+ font-size: 12.5px;
+ }
+
+ table.checklist-table th,
+ table.checklist-table td {
+ border: 1px solid var(--border);
+ padding: 8px 9px;
+ vertical-align: middle;
+ }
+
+ table.checklist-table th {
+ background: #f1f5f9;
+ color: var(--sena-navy);
+ font-weight: 700;
+ font-size: 11.5px;
+ text-transform: uppercase;
+ text-align: center;
+ }
+
+ table.checklist-table td.num {
+ width: 36px;
+ text-align: center;
+ font-weight: 700;
+ color: var(--sena-navy);
+ }
+
+ table.checklist-table td.crit {
+ width: 52%;
+ }
+
+ table.checklist-table td.pts {
+ width: 48px;
+ text-align: center;
+ font-weight: 600;
+ color: var(--muted);
+ }
+
+ table.checklist-table td.check-col {
+ width: 68px;
+ text-align: center;
+ }
+
+ table.checklist-table td.obs-col {
+ width: 24%;
+ }
+
+ table.checklist-table tbody tr:nth-child(even) {
+ background: #fafcfd;
+ }
+
+ .badge-critico {
+ display: inline-block;
+ background: var(--danger-soft);
+ color: var(--danger);
+ border: 1px solid #f5c2c0;
+ font-size: 10px;
+ font-weight: 700;
+ padding: 1px 6px;
+ border-radius: 4px;
+ margin-left: 5px;
+ vertical-align: middle;
+ text-transform: uppercase;
+ }
+
+ .radio-label {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ cursor: pointer;
+ width: 100%;
+ height: 100%;
+ }
+
+ .radio-label input[type="radio"] {
+ width: 17px;
+ height: 17px;
+ cursor: pointer;
+ accent-color: var(--sena-green);
+ }
+
+ .radio-label.no-cumple input[type="radio"] {
+ accent-color: var(--danger);
+ }
+
+ .obs-input {
+ width: 100%;
+ border: 1px solid #d1d5db;
+ border-radius: 4px;
+ padding: 5px 7px;
+ font-size: 12px;
+ font-family: inherit;
+ }
+
+ /* Cierre, observaciones y firmas */
+ .closing-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 14px;
+ margin-top: 16px;
+ }
+
+ .closing-box {
+ border: 1px solid var(--border);
+ border-radius: 6px;
+ padding: 10px 12px;
+ background: #fafbfc;
+ }
+
+ .closing-box label {
+ display: block;
+ font-size: 11.5px;
+ font-weight: 700;
+ color: var(--sena-navy);
+ margin-bottom: 6px;
+ text-transform: uppercase;
+ }
+
+ .closing-box textarea {
+ width: 100%;
+ min-height: 70px;
+ border: 1px solid #cbd5e1;
+ border-radius: 4px;
+ padding: 7px 9px;
+ font-family: inherit;
+ font-size: 12.5px;
+ resize: vertical;
+ }
+
+ .final-judgment {
+ margin-top: 16px;
+ border: 1.5px solid var(--sena-navy);
+ border-radius: 6px;
+ padding: 12px 16px;
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: center;
+ gap: 12px;
+ background: #f8fafc;
+ font-size: 13px;
+ }
+
+ .signatures {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 40px;
+ margin-top: 34px;
+ padding-top: 10px;
+ }
+
+ .sig-line {
+ text-align: center;
+ border-top: 1px solid #334155;
+ padding-top: 6px;
+ font-size: 12px;
+ color: var(--muted);
+ }
+
+ .sig-line strong {
+ display: block;
+ color: var(--sena-navy);
+ font-size: 12.5px;
+ }
+
+ .safety-alert {
+ display: none;
+ margin-top: 10px;
+ padding: 8px 12px;
+ border-radius: 5px;
+ background: var(--danger-soft);
+ border: 1px solid #f5c2c0;
+ color: var(--danger);
+ font-size: 12px;
+ font-weight: 600;
+ }
+
+ .safety-alert.visible {
+ display: block;
+ }
+
+ @media (max-width: 780px) {
+ .doc-header { grid-template-columns: 1fr; }
+ .header-logo, .header-title { border-right: none; border-bottom: 1px solid var(--border); }
+ .info-grid { grid-template-columns: 1fr 1fr; }
+ .info-item.span-4 { grid-column: span 2; }
+ .score-panel, .closing-grid, .signatures { grid-template-columns: 1fr; }
+ }
+
+ @media print {
+ body {
+ background: #fff;
+ padding: 0;
+ -webkit-print-color-adjust: exact;
+ print-color-adjust: exact;
+ }
+ .toolbar { display: none !important; }
+ .container { max-width: 100%; margin: 0; padding: 0; }
+ .checklist-sheet {
+ box-shadow: none;
+ border: none;
+ padding: 8px 10px;
+ margin: 0;
+ page-break-after: always;
+ }
+ .checklist-sheet:last-child {
+ page-break-after: auto;
+ }
+ .section-title,
+ table.checklist-table tr {
+ page-break-inside: avoid;
+ }
+ .info-item input,
+ .info-item select,
+ .obs-input,
+ .closing-box textarea {
+ border-color: #94a3b8;
+ }
+ }
+ </style>
+</head>
+<body>
+
+ <!-- Barra de navegación -->
+ <nav class="toolbar">
+ <div class="toolbar-tabs">
+ <a href="index_ARRANQUES.html" class="nav-back-btn">← Portal Arranques</a>
+ <a href="index.html" class="nav-back-btn">🏠 Suite</a>
+ <button id="btn-tab-act1" class="tab-btn active" onclick="switchView('act1', this)">1. Inversor de Giro (PLC)</button>
+ <button id="btn-tab-act2" class="tab-btn" onclick="switchView('act2', this)">2. Estrella–Triángulo (PLC)</button>
+ <button id="btn-tab-both" class="tab-btn" onclick="switchView('both', this)">Ver Ambas Listas</button>
+ </div>
+ <div class="toolbar-actions">
+ <button class="action-btn btn-reset" onclick="resetActive()">Limpiar Calificación</button>
+ <button class="action-btn btn-print" onclick="window.print()">Imprimir / Guardar PDF</button>
+ </div>
+ </nav>
+
+ <main class="container">
+
+ <!-- ===================================================================== -->
+ <!-- ACTIVIDAD 1: ARRANQUE CON INVERSOR DE GIRO DE MOTOR TRIFÁSICO CON PLC -->
+ <!-- ===================================================================== -->
+ <section id="sheet-act1" class="checklist-sheet" data-sheet="act1">
+ <header class="doc-header">
+ <div class="header-logo">
+ <img src="https://www.camaraocana.com/wp-content/uploads/2025/10/logo-sena-verde-complementario-png-2022.png" alt="Logo SENA" />
+ </div>
+ <div class="header-title">
+ <span class="entity">Servicio Nacional de Aprendizaje — SENA</span>
+ <h1>Lista de Chequeo — Programación de PLC</h1>
+ <div class="subtitle">Actividad 1: Arranque con Inversor de Giro de Motor Trifásico (CADe_SIMU &amp; TIA Portal - Ladder)</div>
+ </div>
+ <div class="header-meta">
+ <div><strong>Instrumento:</strong> <span>Lista de Chequeo</span></div>
+ <div><strong>Evidencia:</strong> <span>Producto / Desempeño</span></div>
+ <div><strong>Escala:</strong> <span>0 – 100 pts</span></div>
+ <div><strong>Aprobación:</strong> <span>≥ 85 pts</span></div>
+ </div>
+ </header>
+
+ <div class="info-grid">
+ <div class="info-item span-4">
+ <label>Programa de Formación (Tecnología)</label>
+ <div class="program-name">IMPLEMENTACIÓN Y MANTENIMIENTO DE SISTEMAS DE INSTRUMENTACIÓN Y CONTROL DE PROCESOS INDUSTRIALES - SICPI</div>
+ </div>
+ <div class="info-item">
+ <label>Grupo</label>
+ <input type="text" placeholder="Ej. SICPI-01" />
+ </div>
+ <div class="info-item">
+ <label>Ficha</label>
+ <input type="text" placeholder="Número de ficha" />
+ </div>
+ <div class="info-item">
+ <label>PLC Utilizado</label>
+ <select>
+ <option value="S7-1200">SIEMENS S7-1200</option>
+ <option value="S7-1500">SIEMENS S7-1500</option>
+ </select>
+ </div>
+ <div class="info-item">
+ <label>Fecha de Revisión</label>
+ <input type="date" class="auto-date" />
+ </div>
+ <div class="info-item span-2">
+ <label>Aprendiz(ces) / Equipo</label>
+ <input type="text" placeholder="Nombre(s) completo(s)" />
+ </div>
+ <div class="info-item span-2">
+ <label>Instructor Evaluador</label>
+ <input type="text" value="Ing. Brayan Camilo Noreña Agudelo" placeholder="Nombre del instructor" />
+ </div>
+ </div>
+
+ <div class="ref-strip">
+ <strong>Referencia del Diagrama Base (Lógica Cableada → PLC):</strong> Inversor de giro para motor trifásico <code>-M1</code> con protecciones <code>-Q1/-Q2</code> y relé térmico <code>-F1</code>.
+ <div class="ref-tags">
+ <span class="tag">Entradas: -F1 (95-96 / 97-98), -S0 (Emergencia), -S1 (Paro), -S2 (Giro 1), -S3 (Giro 2)</span>
+ <span class="tag">Salidas Fuerza: -KM1 (Giro 1), -KM2 (Giro 2)</span>
+ <span class="tag">Señalización: -H1 (P_RUN), -H2 (P_STOP), -H3 (P_KM1), -H4 (P_KM2), -H5 (P_D), -H6 + Alarma (FALLA)</span>
+ </div>
+ </div>
+
+ <div class="score-panel">
+ <div>
+ <div class="score-stats">
+ <span>Cumple: <strong id="act1-pass">0</strong>/20</span>
+ <span>No Cumple: <strong id="act1-fail">0</strong>/20</span>
+ <span>Pendientes: <strong id="act1-pend">20</strong></span>
+ </div>
+ <div class="progress-wrap">
+ <div class="progress-bar" id="act1-bar"></div>
+ <div class="progress-threshold" title="Corte de aprobación: 85 pts"></div>
+ </div>
+ <div class="threshold-label">
+ <span>0 pts</span>
+ <span>Corte mínimo: 85 pts</span>
+ <span>100 pts</span>
+ </div>
+ <div class="safety-alert" id="act1-safety">
+ ⚠ Alerta de seguridad crítica: Se detectó incumplimiento en enclavamiento eléctrico/lógico o parada de emergencia. Revisar obligatoriamente antes de aprobar.
+ </div>
+ </div>
+ <div class="verdict-box">
+ <div class="verdict-score"><span id="act1-score">0</span> / 100</div>
+ <div class="verdict-badge" id="act1-badge">Pendiente</div>
+ </div>
+ </div>
+
+ <!-- SECCIÓN 1: CADe_SIMU -->
+ <div class="section-title">
+ <span>1. Diagrama Eléctrico y Simulación en CADe_SIMU</span>
+ <small>5 ítems · 25 puntos</small>
+ </div>
+ <table class="checklist-table">
+ <thead>
+ <tr>
+ <th>#</th>
+ <th>Criterio de Revisión</th>
+ <th>Pts</th>
+ <th>Cumple</th>
+ <th>No Cumple</th>
+ <th>Observaciones</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td class="num">1</td>
+ <td class="crit"><strong>Circuito de potencia normalizado:</strong> Incluye disyuntor <code>-Q1</code>, contactores <code>-KM1</code> y <code>-KM2</code> con inversión correcta de dos fases (ej. L1 y L3), relé térmico <code>-F1</code> y motor trifásico <code>-M1</code> con conexión a tierra <code>PE</code>.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act1_q1" value="1" onchange="updateScore('act1')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act1_q1" value="0" onchange="updateScore('act1')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">2</td>
+ <td class="crit"><strong>Cableado de alimentación y entradas del PLC:</strong> Conecta correctamente el módulo PLC (S7-1200/S7-1500), disyuntor de control <code>-Q2</code> y entradas físicas: térmico <code>-F1</code>, seta <code>-S0</code>, paro <code>-S1</code> y pulsadores de marcha <code>-S2</code> / <code>-S3</code>.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act1_q2" value="1" onchange="updateScore('act1')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act1_q2" value="0" onchange="updateScore('act1')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr data-critical="true">
+ <td class="num">3</td>
+ <td class="crit"><strong>Salidas del PLC y enclavamiento eléctrico hardware:</strong> Cablea bobinas <code>-KM1</code> y <code>-KM2</code> incorporando contactos NC cruzados (<code>-KM2</code> 11-12 y <code>-KM1</code> 11-12) como protección física adicional, junto con los pilotos <code>-H1</code> a <code>-H6</code> y alarma. <span class="badge-critico">Crítico</span></td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act1_q3" value="1" onchange="updateScore('act1')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act1_q3" value="0" onchange="updateScore('act1')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">4</td>
+ <td class="crit"><strong>Simbología IEC y rotulado técnico:</strong> Usa nomenclatura consistente con el plano base, etiquetas visibles en bornes/conductores y cajetín debidamente diligenciado.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act1_q4" value="1" onchange="updateScore('act1')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act1_q4" value="0" onchange="updateScore('act1')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">5</td>
+ <td class="crit"><strong>Simulación integrada en CADe_SIMU (Eléctrico + Ladder):</strong> El circuito eléctrico responde correctamente al programa Ladder dentro de CADe_SIMU sin errores de conexión ni cortocircuitos al invertir el giro.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act1_q5" value="1" onchange="updateScore('act1')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act1_q5" value="0" onchange="updateScore('act1')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ </tbody>
+ </table>
+
+ <!-- SECCIÓN 2: TIA PORTAL -->
+ <div class="section-title">
+ <span>2. Configuración y Programación en TIA Portal (Lenguaje Ladder)</span>
+ <small>7 ítems · 35 puntos</small>
+ </div>
+ <table class="checklist-table">
+ <thead>
+ <tr>
+ <th>#</th>
+ <th>Criterio de Revisión</th>
+ <th>Pts</th>
+ <th>Cumple</th>
+ <th>No Cumple</th>
+ <th>Observaciones</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td class="num">6</td>
+ <td class="crit"><strong>Configuración de hardware en TIA Portal:</strong> Selecciona y configura correctamente la CPU SIEMENS (S7-1200 o S7-1500) y las direcciones de módulos de entradas/salidas digitales requeridas.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act1_q6" value="1" onchange="updateScore('act1')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act1_q6" value="0" onchange="updateScore('act1')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">7</td>
+ <td class="crit"><strong>Tabla de Variables (PLC Tags):</strong> Define direcciones simbólicas claras y comentadas (<code>%I</code>, <code>%Q</code>, <code>%M</code>) para todas las entradas, salidas de contactores y pilotos (sin usar direcciones absolutas sin nombrar).</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act1_q7" value="1" onchange="updateScore('act1')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act1_q7" value="0" onchange="updateScore('act1')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">8</td>
+ <td class="crit"><strong>Lógica de seguridad positiva (contactos NC físicos):</strong> Evalúa correctamente en Ladder las señales físicas normalmente cerradas (<code>-F1</code> 95-96, <code>-S0</code> 11-12 y <code>-S1</code> 11-12) garantizando disparo ante rotura de hilo o activación.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act1_q8" value="1" onchange="updateScore('act1')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act1_q8" value="0" onchange="updateScore('act1')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">9</td>
+ <td class="crit"><strong>Lógica de marcha y enclavamiento (retención):</strong> Programa adecuadamente el arranque y autoenclavamiento independiente para Giro 1 (<code>-S2</code> → <code>-KM1</code>) y Giro 2 (<code>-S3</code> → <code>-KM2</code>).</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act1_q9" value="1" onchange="updateScore('act1')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act1_q9" value="0" onchange="updateScore('act1')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr data-critical="true">
+ <td class="num">10</td>
+ <td class="crit"><strong>Enclavamiento lógico cruzado (Software Interlock):</strong> Incorpora contactos NC de <code>-KM2</code> en la rama de <code>-KM1</code> y de <code>-KM1</code> en la rama de <code>-KM2</code>, impidiendo que ambas bobinas puedan energizarse simultáneamente. <span class="badge-critico">Crítico</span></td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act1_q10" value="1" onchange="updateScore('act1')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act1_q10" value="0" onchange="updateScore('act1')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">11</td>
+ <td class="crit"><strong>Programación completa de señalización:</strong> Implementa en Ladder los pilotos según el plano base: <code>-H1</code> (P_RUN: KM1 OR KM2), <code>-H2</code> (P_STOP: detenido sin falla), <code>-H3</code> (P_KM1), <code>-H4</code> (P_KM2), <code>-H5</code> (P_D Emergencia) y <code>-H6</code> + alarma acústica (FALLA térmica).</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act1_q11" value="1" onchange="updateScore('act1')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act1_q11" value="0" onchange="updateScore('act1')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">12</td>
+ <td class="crit"><strong>Estructura, comentarios y compilación:</strong> Segmentos (Networks) ordenados con título y comentario explicativo; el proyecto compila en TIA Portal con <strong>0 errores</strong> y sin doble asignación de bobinas.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act1_q12" value="1" onchange="updateScore('act1')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act1_q12" value="0" onchange="updateScore('act1')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ </tbody>
+ </table>
+
+ <!-- SECCIÓN 3: PRUEBAS FUNCIONALES -->
+ <div class="section-title">
+ <span>3. Pruebas Funcionales, Seguridad y Sustentación</span>
+ <small>8 ítems · 40 puntos</small>
+ </div>
+ <table class="checklist-table">
+ <thead>
+ <tr>
+ <th>#</th>
+ <th>Criterio de Revisión</th>
+ <th>Pts</th>
+ <th>Cumple</th>
+ <th>No Cumple</th>
+ <th>Observaciones</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td class="num">13</td>
+ <td class="crit"><strong>Prueba de Giro 1 (Sentido horario):</strong> Al pulsar <code>-S2</code>, se energiza <code>-KM1</code>, el motor gira en sentido 1, se encienden <code>-H1</code> (P_RUN) y <code>-H3</code> (P_KM1) y se apaga <code>-H2</code> (P_STOP).</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act1_q13" value="1" onchange="updateScore('act1')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act1_q13" value="0" onchange="updateScore('act1')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr data-critical="true">
+ <td class="num">14</td>
+ <td class="crit"><strong>Bloqueo de inversión directa (paso por paro):</strong> Estando activo <code>-KM1</code>, al presionar <code>-S3</code> (y viceversa), el sistema ignora la orden y mantiene el giro actual sin provocar cortocircuito. <span class="badge-critico">Crítico</span></td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act1_q14" value="1" onchange="updateScore('act1')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act1_q14" value="0" onchange="updateScore('act1')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">15</td>
+ <td class="crit"><strong>Parada normal (<code>-S1</code>):</strong> Al pulsar <code>-S1</code>, se desenergiza el contactor activo, se detiene el motor, se apagan <code>-H1</code>/<code>-H3</code>/<code>-H4</code> y enciende <code>-H2</code> (P_STOP).</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act1_q15" value="1" onchange="updateScore('act1')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act1_q15" value="0" onchange="updateScore('act1')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">16</td>
+ <td class="crit"><strong>Prueba de Giro 2 (Sentido antihorario):</strong> Con el motor detenido, al pulsar <code>-S3</code> se energiza <code>-KM2</code>, invierte el sentido de giro del motor y se encienden <code>-H1</code> (P_RUN) y <code>-H4</code> (P_KM2).</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act1_q16" value="1" onchange="updateScore('act1')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act1_q16" value="0" onchange="updateScore('act1')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr data-critical="true">
+ <td class="num">17</td>
+ <td class="crit"><strong>Parada de emergencia (<code>-S0</code>):</strong> Al accionar la seta <code>-S0</code> en cualquier giro, se desactivan de inmediato <code>-KM1</code>/<code>-KM2</code>, se enciende <code>-H5</code> (P_D) y queda bloqueado cualquier arranque. <span class="badge-critico">Crítico</span></td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act1_q17" value="1" onchange="updateScore('act1')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act1_q17" value="0" onchange="updateScore('act1')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">18</td>
+ <td class="crit"><strong>Disparo por sobrecarga térmica (<code>-F1</code>):</strong> Al simular disparo del relé térmico, se detiene el motor, se activa el piloto <code>-H6</code> (FALLA) y la señal acústica/intermitente, bloqueando el sistema.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act1_q18" value="1" onchange="updateScore('act1')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act1_q18" value="0" onchange="updateScore('act1')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr data-critical="true">
+ <td class="num">19</td>
+ <td class="crit"><strong>Reinicio seguro (sin autoarranque):</strong> Al liberar <code>-S0</code> o rearmar <code>-F1</code>, el motor permanece detenido en estado seguro (<code>-H2</code> encendido) y exige nueva pulsación de <code>-S2</code> o <code>-S3</code>. <span class="badge-critico">Crítico</span></td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act1_q19" value="1" onchange="updateScore('act1')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act1_q19" value="0" onchange="updateScore('act1')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">20</td>
+ <td class="crit"><strong>Monitoreo en línea y sustentación técnica:</strong> Demuestra simulación funcional en PLCSIM/TIA Portal (Watch Table u Online) y en CADe_SIMU, explicando la equivalencia entre la lógica cableada y la lógica programada.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act1_q20" value="1" onchange="updateScore('act1')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act1_q20" value="0" onchange="updateScore('act1')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ </tbody>
+ </table>
+
+ <div class="closing-grid">
+ <div class="closing-box">
+ <label>Fortalezas / Retroalimentación Técnica</label>
+ <textarea placeholder="Registre observaciones técnicas sobre el diseño eléctrico, la programación Ladder y el desempeño..."></textarea>
+ </div>
+ <div class="closing-box">
+ <label>Plan de Mejora / Compromisos (si aplica)</label>
+ <textarea placeholder="Indique correcciones requeridas y fecha de nueva revisión en caso de no aprobar..."></textarea>
+ </div>
+ </div>
+
+ <div class="final-judgment">
+ <div><strong>JUICIO DE EVALUACIÓN (ACTIVIDAD 1 — INVERSOR DE GIRO):</strong></div>
+ <div>Puntaje obtenido: <strong id="act1-final-score">0 / 100</strong> &nbsp;|&nbsp; Resultado: <strong id="act1-final-status">PENDIENTE</strong></div>
+ </div>
+
+ <div class="signatures">
+ <div class="sig-line">
+ <strong>Ing. Brayan Camilo Noreña Agudelo</strong>
+ <span>Firma del Instructor Evaluador · C.E.A.I.</span>
+ </div>
+ <div class="sig-line">
+ <strong>Firma del Aprendiz / Representante</strong>
+ <span>Nombre y Documento</span>
+ </div>
+ </div>
+ </section>
+
+ <!-- ===================================================================== -->
+ <!-- ACTIVIDAD 2: ARRANQUE POR CONMUTACIÓN ESTRELLA-TRIÁNGULO CON PLC -->
+ <!-- ===================================================================== -->
+ <section id="sheet-act2" class="checklist-sheet hidden" data-sheet="act2">
+ <header class="doc-header">
+ <div class="header-logo">
+ <img src="https://www.camaraocana.com/wp-content/uploads/2025/10/logo-sena-verde-complementario-png-2022.png" alt="Logo SENA" />
+ </div>
+ <div class="header-title">
+ <span class="entity">Servicio Nacional de Aprendizaje — SENA</span>
+ <h1>Lista de Chequeo — Programación de PLC</h1>
+ <div class="subtitle">Actividad 2: Arranque por Conmutación Estrella–Triángulo (Y–Δ) de Motor Trifásico (CADe_SIMU &amp; TIA Portal - Ladder)</div>
+ </div>
+ <div class="header-meta">
+ <div><strong>Instrumento:</strong> <span>Lista de Chequeo</span></div>
+ <div><strong>Evidencia:</strong> <span>Producto / Desempeño</span></div>
+ <div><strong>Escala:</strong> <span>0 – 100 pts</span></div>
+ <div><strong>Aprobación:</strong> <span>≥ 85 pts</span></div>
+ </div>
+ </header>
+
+ <div class="info-grid">
+ <div class="info-item span-4">
+ <label>Programa de Formación (Tecnología)</label>
+ <div class="program-name">IMPLEMENTACIÓN Y MANTENIMIENTO DE SISTEMAS DE INSTRUMENTACIÓN Y CONTROL DE PROCESOS INDUSTRIALES - SICPI</div>
+ </div>
+ <div class="info-item">
+ <label>Grupo</label>
+ <input type="text" placeholder="Ej. SICPI-01" />
+ </div>
+ <div class="info-item">
+ <label>Ficha</label>
+ <input type="text" placeholder="Número de ficha" />
+ </div>
+ <div class="info-item">
+ <label>PLC Utilizado</label>
+ <select>
+ <option value="S7-1200">SIEMENS S7-1200</option>
+ <option value="S7-1500">SIEMENS S7-1500</option>
+ </select>
+ </div>
+ <div class="info-item">
+ <label>Fecha de Revisión</label>
+ <input type="date" class="auto-date" />
+ </div>
+ <div class="info-item span-2">
+ <label>Aprendiz(ces) / Equipo</label>
+ <input type="text" placeholder="Nombre(s) completo(s)" />
+ </div>
+ <div class="info-item span-2">
+ <label>Instructor Evaluador</label>
+ <input type="text" value="Ing. Brayan Camilo Noreña Agudelo" placeholder="Nombre del instructor" />
+ </div>
+ </div>
+
+ <div class="ref-strip">
+ <strong>Referencia del Diagrama Base (Lógica Cableada → PLC):</strong> Conmutación Estrella–Triángulo para motor trifásico de 6 bornes <code>-M1</code> (<code>U1,V1,W1 / W2,U2,V2</code>) con <code>-Q0/-Q1</code> y relé térmico <code>-F0</code>.
+ <div class="ref-tags">
+ <span class="tag">Entradas: -F0 (95-96 / 97-98), -S0 (Emergencia), -S1 (Paro), -S2 (Marcha)</span>
+ <span class="tag">Salidas Fuerza: -KM1 (Línea), -KM3 (Estrella Y), -KM2 (Triángulo Δ) + TON</span>
+ <span class="tag">Señalización: -H1 (Línea/Run), -H2 (Δ), -H3 (Y), -H4 (Paro), -H5 (Emergencia), -H6 + Alarma (Falla)</span>
+ </div>
+ </div>
+
+ <div class="score-panel">
+ <div>
+ <div class="score-stats">
+ <span>Cumple: <strong id="act2-pass">0</strong>/20</span>
+ <span>No Cumple: <strong id="act2-fail">0</strong>/20</span>
+ <span>Pendientes: <strong id="act2-pend">20</strong></span>
+ </div>
+ <div class="progress-wrap">
+ <div class="progress-bar" id="act2-bar"></div>
+ <div class="progress-threshold" title="Corte de aprobación: 85 pts"></div>
+ </div>
+ <div class="threshold-label">
+ <span>0 pts</span>
+ <span>Corte mínimo: 85 pts</span>
+ <span>100 pts</span>
+ </div>
+ <div class="safety-alert" id="act2-safety">
+ ⚠ Alerta de seguridad crítica: Se detectó incumplimiento en enclavamiento Y–Δ, prevención de cortocircuito o parada de emergencia. Corregir antes de aprobar.
+ </div>
+ </div>
+ <div class="verdict-box">
+ <div class="verdict-score"><span id="act2-score">0</span> / 100</div>
+ <div class="verdict-badge" id="act2-badge">Pendiente</div>
+ </div>
+ </div>
+
+ <!-- SECCIÓN 1: CADe_SIMU -->
+ <div class="section-title">
+ <span>1. Diagrama Eléctrico y Simulación en CADe_SIMU</span>
+ <small>5 ítems · 25 puntos</small>
+ </div>
+ <table class="checklist-table">
+ <thead>
+ <tr>
+ <th>#</th>
+ <th>Criterio de Revisión</th>
+ <th>Pts</th>
+ <th>Cumple</th>
+ <th>No Cumple</th>
+ <th>Observaciones</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td class="num">1</td>
+ <td class="crit"><strong>Circuito de potencia Estrella–Triángulo:</strong> Incluye disyuntor <code>-Q0</code>, contactores <code>-KM1</code> (Línea), <code>-KM2</code> (Triángulo), <code>-KM3</code> (Estrella con puente superior 1-3-5), relé térmico <code>-F0</code> y motor de 6 bornes <code>-M1</code> (<code>U1,V1,W1 / W2,U2,V2</code> + <code>PE</code>) correctamente faseado.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act2_q1" value="1" onchange="updateScore('act2')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act2_q1" value="0" onchange="updateScore('act2')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">2</td>
+ <td class="crit"><strong>Cableado de alimentación y entradas del PLC:</strong> Conecta correctamente el módulo PLC (S7-1200/S7-1500), disyuntor de control <code>-Q1</code> y entradas digitales: relé térmico <code>-F0</code>, seta <code>-S0</code>, paro <code>-S1</code> y marcha <code>-S2</code>.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act2_q2" value="1" onchange="updateScore('act2')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act2_q2" value="0" onchange="updateScore('act2')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr data-critical="true">
+ <td class="num">3</td>
+ <td class="crit"><strong>Salidas del PLC y enclavamiento eléctrico hardware (Y–Δ):</strong> Cablea bobinas <code>-KM1</code>, <code>-KM3</code> y <code>-KM2</code> incorporando contactos NC cruzados (<code>-KM2</code> 61-62 en serie con <code>-KM3</code> y <code>-KM3</code> 61-62 en serie con <code>-KM2</code>), además de pilotos <code>-H1</code> a <code>-H6</code> y alarma. <span class="badge-critico">Crítico</span></td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act2_q3" value="1" onchange="updateScore('act2')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act2_q3" value="0" onchange="updateScore('act2')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">4</td>
+ <td class="crit"><strong>Simbología IEC y rotulado técnico:</strong> Cumple con la simbología normalizada, correspondencia exacta de etiquetas respecto al diagrama cableado base y cajetín completo.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act2_q4" value="1" onchange="updateScore('act2')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act2_q4" value="0" onchange="updateScore('act2')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">5</td>
+ <td class="crit"><strong>Simulación integrada en CADe_SIMU (Eléctrico + Ladder):</strong> El esquema eléctrico y la programación Ladder operan de forma sincronizada en CADe_SIMU ejecutando la transición Y → Δ sin cortocircuitos.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act2_q5" value="1" onchange="updateScore('act2')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act2_q5" value="0" onchange="updateScore('act2')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ </tbody>
+ </table>
+
+ <!-- SECCIÓN 2: TIA PORTAL -->
+ <div class="section-title">
+ <span>2. Configuración y Programación en TIA Portal (Lenguaje Ladder)</span>
+ <small>7 ítems · 35 puntos</small>
+ </div>
+ <table class="checklist-table">
+ <thead>
+ <tr>
+ <th>#</th>
+ <th>Criterio de Revisión</th>
+ <th>Pts</th>
+ <th>Cumple</th>
+ <th>No Cumple</th>
+ <th>Observaciones</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td class="num">6</td>
+ <td class="crit"><strong>Configuración de hardware en TIA Portal:</strong> Selección y configuración adecuada de la CPU SIEMENS (S7-1200 o S7-1500) y direccionamiento de sus entradas/salidas digitales.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act2_q6" value="1" onchange="updateScore('act2')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act2_q6" value="0" onchange="updateScore('act2')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">7</td>
+ <td class="crit"><strong>Tabla de Variables (PLC Tags):</strong> Direccionamiento simbólico completo (<code>%I</code>, <code>%Q</code>, <code>%M</code> y DB de instancia del temporizador) con nombres técnicos claros y comentarios.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act2_q7" value="1" onchange="updateScore('act2')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act2_q7" value="0" onchange="updateScore('act2')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">8</td>
+ <td class="crit"><strong>Lógica de seguridad positiva (contactos NC físicos):</strong> Evalúa correctamente en Ladder los elementos normalmente cerrados (<code>-F0</code> 95-96, <code>-S0</code> 11-12 y <code>-S1</code> 11-12) asegurando desconexión inmediata ante fallo o paro.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act2_q8" value="1" onchange="updateScore('act2')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act2_q8" value="0" onchange="updateScore('act2')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">9</td>
+ <td class="crit"><strong>Arranque principal y temporizador <code>TON</code>:</strong> Programa la retención de <code>-KM1</code> con <code>-S2</code> y activa un temporizador a la conexión (<code>TON</code>) con tiempo de conmutación parametrizado (ej. 5 s – 10 s) en reemplazo de la cámara temporizada de <code>-KM1</code> (55-56 / 57-58).</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act2_q9" value="1" onchange="updateScore('act2')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act2_q9" value="0" onchange="updateScore('act2')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr data-critical="true">
+ <td class="num">10</td>
+ <td class="crit"><strong>Secuencia Y–Δ y enclavamiento por software:</strong> Activa <code>-KM3</code> (Estrella) mientras transcurre el <code>TON</code>; al finalizar, desconecta <code>-KM3</code> y activa <code>-KM2</code> (Triángulo) con contactos NC cruzados (y preferiblemente breve tiempo muerto de conmutación). <span class="badge-critico">Crítico</span></td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act2_q10" value="1" onchange="updateScore('act2')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act2_q10" value="0" onchange="updateScore('act2')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">11</td>
+ <td class="crit"><strong>Programación completa de señalización:</strong> Implementa en Ladder los pilotos según el plano base: <code>-H1</code> (Run/Línea <code>-KM1</code>), <code>-H2</code> (Triángulo <code>-KM2</code>), <code>-H3</code> (Estrella <code>-KM3</code>), <code>-H4</code> (Paro: <code>-KM2</code> NC AND <code>-KM3</code> NC sin falla), <code>-H5</code> (Emergencia <code>-S0</code>) y <code>-H6</code> + alarma acústica (Falla <code>-F0</code>).</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act2_q11" value="1" onchange="updateScore('act2')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act2_q11" value="0" onchange="updateScore('act2')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">12</td>
+ <td class="crit"><strong>Estructura, comentarios y compilación:</strong> Segmentos (Networks) organizados por función (Marcha, Temporización, Conmutación Y–Δ, Señalización), documentados y compilando con <strong>0 errores</strong>.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act2_q12" value="1" onchange="updateScore('act2')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act2_q12" value="0" onchange="updateScore('act2')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ </tbody>
+ </table>
+
+ <!-- SECCIÓN 3: PRUEBAS FUNCIONALES -->
+ <div class="section-title">
+ <span>3. Pruebas Funcionales, Seguridad y Sustentación</span>
+ <small>8 ítems · 40 puntos</small>
+ </div>
+ <table class="checklist-table">
+ <thead>
+ <tr>
+ <th>#</th>
+ <th>Criterio de Revisión</th>
+ <th>Pts</th>
+ <th>Cumple</th>
+ <th>No Cumple</th>
+ <th>Observaciones</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td class="num">13</td>
+ <td class="crit"><strong>Estado inicial (reposo):</strong> Con el sistema energizado y sin fallas activas, todos los contactores permanecen en <code>OFF</code> y se mantiene encendido únicamente el piloto <code>-H4</code> (Paro/Detenido).</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act2_q13" value="1" onchange="updateScore('act2')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act2_q13" value="0" onchange="updateScore('act2')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">14</td>
+ <td class="crit"><strong>Fase de arranque en Estrella (Y):</strong> Al pulsar <code>-S2</code>, se energizan inmediatamente <code>-KM1</code> (Línea) y <code>-KM3</code> (Estrella), encienden los pilotos <code>-H1</code> y <code>-H3</code>, se apaga <code>-H4</code> y comienza el conteo del <code>TON</code>.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act2_q14" value="1" onchange="updateScore('act2')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act2_q14" value="0" onchange="updateScore('act2')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">15</td>
+ <td class="crit"><strong>Conmutación automática a Triángulo (Δ):</strong> Al cumplirse el tiempo del <code>TON</code>, se desenergiza <code>-KM3</code> (se apaga <code>-H3</code>) y se energiza <code>-KM2</code> (enciende <code>-H2</code>), permaneciendo <code>-KM1</code> y <code>-H1</code> activos en régimen permanente.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act2_q15" value="1" onchange="updateScore('act2')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act2_q15" value="0" onchange="updateScore('act2')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr data-critical="true">
+ <td class="num">16</td>
+ <td class="crit"><strong>Prevención de cortocircuito en conmutación Y–Δ:</strong> Se verifica en simulación y monitoreo que <code>-KM3</code> (Estrella) y <code>-KM2</code> (Triángulo) nunca quedan activos de manera simultánea bajo ninguna condición. <span class="badge-critico">Crítico</span></td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act2_q16" value="1" onchange="updateScore('act2')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act2_q16" value="0" onchange="updateScore('act2')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">17</td>
+ <td class="crit"><strong>Parada normal (<code>-S1</code>):</strong> Al pulsar <code>-S1</code> (tanto en Estrella como en Triángulo), se desenergizan todos los contactores, se reinicia el temporizador <code>TON</code> y enciende el piloto <code>-H4</code>.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act2_q17" value="1" onchange="updateScore('act2')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act2_q17" value="0" onchange="updateScore('act2')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr data-critical="true">
+ <td class="num">18</td>
+ <td class="crit"><strong>Parada de emergencia (<code>-S0</code>):</strong> Al accionar la seta <code>-S0</code>, caen inmediatamente <code>-KM1</code>, <code>-KM2</code> y <code>-KM3</code>, se resetea el <code>TON</code>, enciende <code>-H5</code> y bloquea el sistema. <span class="badge-critico">Crítico</span></td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act2_q18" value="1" onchange="updateScore('act2')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act2_q18" value="0" onchange="updateScore('act2')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr data-critical="true">
+ <td class="num">19</td>
+ <td class="crit"><strong>Disparo térmico (<code>-F0</code>) y reinicio seguro:</strong> Al activar <code>-F0</code>, desenergiza el motor, activa <code>-H6</code> y la alarma acústica; al restablecer <code>-F0</code> o liberar <code>-S0</code>, el sistema <strong>no autoarranca</strong> y exige nueva pulsación de <code>-S2</code>. <span class="badge-critico">Crítico</span></td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act2_q19" value="1" onchange="updateScore('act2')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act2_q19" value="0" onchange="updateScore('act2')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ <tr>
+ <td class="num">20</td>
+ <td class="crit"><strong>Monitoreo en línea y sustentación técnica:</strong> Demuestra la ejecución en PLCSIM/TIA Portal y CADe_SIMU, explicando el funcionamiento del temporizador <code>TON</code> y el propósito técnico de la reducción de corriente en el arranque Y–Δ.</td>
+ <td class="pts">5</td>
+ <td class="check-col"><label class="radio-label"><input type="radio" name="act2_q20" value="1" onchange="updateScore('act2')" /></label></td>
+ <td class="check-col"><label class="radio-label no-cumple"><input type="radio" name="act2_q20" value="0" onchange="updateScore('act2')" /></label></td>
+ <td class="obs-col"><input class="obs-input" type="text" /></td>
+ </tr>
+ </tbody>
+ </table>
+
+ <div class="closing-grid">
+ <div class="closing-box">
+ <label>Fortalezas / Retroalimentación Técnica</label>
+ <textarea placeholder="Registre observaciones técnicas sobre el esquema eléctrico Y-Δ, el uso del TON en Ladder y el desempeño..."></textarea>
+ </div>
+ <div class="closing-box">
+ <label>Plan de Mejora / Compromisos (si aplica)</label>
+ <textarea placeholder="Indique correcciones requeridas y fecha de nueva revisión en caso de no aprobar..."></textarea>
+ </div>
+ </div>
+
+ <div class="final-judgment">
+ <div><strong>JUICIO DE EVALUACIÓN (ACTIVIDAD 2 — ESTRELLA–TRIÁNGULO):</strong></div>
+ <div>Puntaje obtenido: <strong id="act2-final-score">0 / 100</strong> &nbsp;|&nbsp; Resultado: <strong id="act2-final-status">PENDIENTE</strong></div>
+ </div>
+
+ <div class="signatures">
+ <div class="sig-line">
+ <strong>Ing. Brayan Camilo Noreña Agudelo</strong>
+ <span>Firma del Instructor Evaluador · C.E.A.I.</span>
+ </div>
+ <div class="sig-line">
+ <strong>Firma del Aprendiz / Representante</strong>
+ <span>Nombre y Documento</span>
+ </div>
+ </div>
+ </section>
+
+ </main>
+
+ <script>
+ const TOTAL_ITEMS = 20;
+ const POINTS_PER_ITEM = 5;
+ const PASS_THRESHOLD = 85;
+ let currentView = 'act1';
+
+ // Fecha actual por defecto
+ (function setToday() {
+ const today = new Date().toISOString().split('T')[0];
+ document.querySelectorAll('.auto-date').forEach(input => {
+ if (!input.value) input.value = today;
+ });
+ })();
+
+ function switchView(view, btn) {
+ currentView = view;
+ document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+ if (btn) btn.classList.add('active');
+
+ const s1 = document.getElementById('sheet-act1');
+ const s2 = document.getElementById('sheet-act2');
+
+ if (view === 'act1') {
+ s1.classList.remove('hidden');
+ s2.classList.add('hidden');
+ } else if (view === 'act2') {
+ s1.classList.add('hidden');
+ s2.classList.remove('hidden');
+ } else {
+ s1.classList.remove('hidden');
+ s2.classList.remove('hidden');
+ }
+ }
+
+ function updateScore(prefix) {
+ const sheet = document.getElementById('sheet-' + prefix);
+ let pass = 0;
+ let fail = 0;
+ let criticalFailed = false;
+
+ for (let i = 1; i <= TOTAL_ITEMS; i++) {
+ const checked = sheet.querySelector(`input[name="${prefix}_q${i}"]:checked`);
+ if (checked) {
+ if (checked.value === '1') {
+ pass++;
+ } else {
+ fail++;
+ const row = checked.closest('tr');
+ if (row && row.dataset.critical === 'true') {
+ criticalFailed = true;
+ }
+ }
+ }
+ }
+
+ const pending = TOTAL_ITEMS - pass - fail;
+ const score = pass * POINTS_PER_ITEM;
+
+ document.getElementById(`${prefix}-pass`).textContent = pass;
+ document.getElementById(`${prefix}-fail`).textContent = fail;
+ document.getElementById(`${prefix}-pend`).textContent = pending;
+ document.getElementById(`${prefix}-score`).textContent = score;
+ document.getElementById(`${prefix}-final-score`).textContent = `${score} / 100`;
+
+ const bar = document.getElementById(`${prefix}-bar`);
+ bar.style.width = `${score}%`;
+
+ const badge = document.getElementById(`${prefix}-badge`);
+ const finalStatus = document.getElementById(`${prefix}-final-status`);
+ const safetyBox = document.getElementById(`${prefix}-safety`);
+
+ safetyBox.classList.toggle('visible', criticalFailed);
+
+ badge.classList.remove('aprobado', 'no-aprobado');
+
+ if (pending === TOTAL_ITEMS) {
+ bar.style.backgroundColor = '#39A900';
+ badge.textContent = 'Pendiente';
+ finalStatus.textContent = 'PENDIENTE';
+ finalStatus.style.color = '#475569';
+ } else if (score >= PASS_THRESHOLD && !criticalFailed && pending === 0) {
+ bar.style.backgroundColor = '#39A900';
+ badge.textContent = 'APRUEBA';
+ badge.classList.add('aprobado');
+ finalStatus.textContent = 'APRUEBA';
+ finalStatus.style.color = '#2c8200';
+ } else if (pending > 0) {
+ bar.style.backgroundColor = score >= PASS_THRESHOLD ? '#39A900' : '#d97706';
+ badge.textContent = 'En Revisión';
+ finalStatus.textContent = 'EN REVISIÓN';
+ finalStatus.style.color = '#b26a00';
+ } else {
+ bar.style.backgroundColor = '#c62828';
+ badge.textContent = criticalFailed ? 'NO APRUEBA (CRÍTICO)' : 'NO APRUEBA';
+ badge.classList.add('no-aprobado');
+ finalStatus.textContent = criticalFailed ? 'NO APRUEBA (FALLA CRÍTICA)' : 'NO APRUEBA';
+ finalStatus.style.color = '#c62828';
+ }
+ }
+
+ function resetActive() {
+ const targets = currentView === 'both' ? ['act1', 'act2'] : [currentView];
+ targets.forEach(prefix => {
+ const sheet = document.getElementById('sheet-' + prefix);
+ sheet.querySelectorAll('input[type="radio"]').forEach(r => (r.checked = false));
+ sheet.querySelectorAll('.obs-input, textarea').forEach(el => (el.value = ''));
+ updateScore(prefix);
+ });
+ }
+
+ // Soporte para abrir directamente una pestaña desde enlaces (?tab=act1, ?tab=act2 o ?tab=both)
+ (function initTabFromUrl() {
+   const params = new URLSearchParams(window.location.search);
+   const tab = params.get('tab');
+   if (tab === 'act1' || tab === 'act2' || tab === 'both') {
+     const btn = document.getElementById('btn-tab-' + tab);
+     switchView(tab, btn);
+   }
+ })();
+ </script>
+</body>
+</html>

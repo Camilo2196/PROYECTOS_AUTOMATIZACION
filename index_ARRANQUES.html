@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arranques de Motores con PLC: Inversor de Giro y Estrella–Triángulo | SICPI - SENA</title>
+  <meta name="description" content="Portal técnico de Arranques de Motores Trifásicos con PLC SIEMENS S7-1200 / S7-1500 (CADe_SIMU y TIA Portal en Ladder): Actividad 1 Inversor de Giro y Actividad 2 Conmutación Estrella–Triángulo (Y–Δ). SICPI - SENA C.E.A.I." />
+  <style>
+    :root {
+      --sena-green: #39A900;
+      --sena-green-dark: #287A00;
+      --sena-green-soft: #ECF7E6;
+      --sena-navy: #00324D;
+      --sena-navy-dark: #001B2B;
+      --sena-navy-soft: #EAF2F7;
+      --accent-orange: #FF6A00;
+      --accent-blue: #1A73E8;
+      --accent-amber: #D97706;
+      --danger: #DC2626;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border: #CBD5E1;
+      --bg-body: #F4F7FA;
+      --bg-card: #FFFFFF;
+      --shadow-sm: 0 2px 8px rgba(0, 50, 77, 0.06);
+      --shadow-md: 0 10px 28px rgba(0, 50, 77, 0.12);
+      --shadow-lg: 0 20px 48px rgba(0, 27, 43, 0.28);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    /* ==================== NAVBAR ==================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid var(--sena-green);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand img { height: 46px; width: auto; object-fit: contain; }
+    .brand-text .org {
+      font-size: 0.72rem; font-weight: 800; color: var(--sena-green-dark);
+      letter-spacing: 0.6px; text-transform: uppercase;
+    }
+    .brand-text .title { font-size: 1.03rem; font-weight: 800; color: var(--sena-navy); line-height: 1.2; }
+
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-main); font-size: 0.85rem;
+      font-weight: 600; padding: 7px 11px; border-radius: 6px; transition: all 0.2s ease;
+    }
+    .nav-links a:hover { background: var(--sena-green-soft); color: var(--sena-green-dark); }
+    .nav-links a.back-suite {
+      background: var(--sena-navy-soft); color: var(--sena-navy); border: 1px solid #C8DCE9;
+    }
+    .nav-links a.cta-nav { background: var(--sena-green); color: #FFFFFF; }
+    .nav-links a.cta-nav:hover { background: var(--sena-green-dark); color: #FFFFFF; }
+
+    /* ==================== HERO PORTADA ==================== */
+    .hero {
+      position: relative;
+      background: linear-gradient(125deg, rgba(0, 27, 43, 0.96) 0%, rgba(0, 50, 77, 0.92) 55%, rgba(40, 122, 0, 0.84) 100%);
+      color: #FFFFFF;
+      padding: 52px 20px 68px;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px; pointer-events: none;
+    }
+    .hero-inner {
+      position: relative; z-index: 2; max-width: 1240px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.08fr 0.98fr; gap: 34px; align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(57, 169, 0, 0.22); border: 1px solid rgba(123, 232, 66, 0.65);
+      color: #DCFCE7; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;
+      text-transform: uppercase; padding: 6px 14px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .hero-badge .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #65E828; box-shadow: 0 0 8px #65E828;
+    }
+    .hero h1 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); font-weight: 800; line-height: 1.13; margin-bottom: 14px; }
+    .hero h1 span { color: #7BE842; }
+    .hero-lead { font-size: 0.96rem; color: #E2E8F0; margin-bottom: 18px; max-width: 610px; }
+
+    .program-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .pill {
+      background: rgba(255, 255, 255, 0.11); border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 11px; border-radius: 6px; font-size: 0.76rem; font-weight: 600; color: #F1F5F9;
+    }
+    .author-banner {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255, 255, 255, 0.12); border-left: 4px solid #7BE842;
+      padding: 9px 14px; border-radius: 0 8px 8px 0; margin-bottom: 20px;
+      font-size: 0.87rem; color: #F8FAFC;
+    }
+    .author-banner strong { color: #7BE842; font-weight: 800; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 8px; font-size: 0.87rem; font-weight: 700;
+      text-decoration: none; border: none; cursor: pointer; transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--sena-green); color: #FFFFFF; box-shadow: 0 6px 18px rgba(57, 169, 0, 0.36); }
+    .btn-primary:hover { background: var(--sena-green-dark); transform: translateY(-2px); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.34); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* Visor de Imagen */
+    .hero-showcase {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px; padding: 14px; backdrop-filter: blur(8px); box-shadow: var(--shadow-lg);
+    }
+    .showcase-stage {
+      position: relative; border-radius: 10px; overflow: hidden; background: #0F2233;
+      aspect-ratio: 3 / 2; border: 1px solid rgba(255, 255, 255, 0.16);
+      cursor: zoom-in; display: flex; align-items: center; justify-content: center;
+    }
+    .showcase-stage img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+    .showcase-stage:hover img { transform: scale(1.02); }
+    .showcase-fallback { display: none; text-align: center; padding: 20px; color: #E2E8F0; }
+    .showcase-caption {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-top: 10px; font-size: 0.78rem; color: #E2E8F0; flex-wrap: wrap;
+    }
+    .zoom-btn {
+      background: rgba(255, 255, 255, 0.14); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 11px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+    }
+    .zoom-btn:hover { background: var(--sena-green); border-color: var(--sena-green); }
+
+    /* ==================== KPI STRIP ==================== */
+    .kpi-strip { max-width: 1240px; margin: -30px auto 40px; padding: 0 20px; position: relative; z-index: 5; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .kpi-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-top: 4px solid var(--sena-green); border-radius: var(--radius);
+      padding: 18px 20px; box-shadow: var(--shadow-md);
+    }
+    .kpi-label { font-size: 0.73rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-value { font-size: 1.36rem; font-weight: 800; color: var(--sena-navy); margin: 4px 0 2px; }
+    .kpi-sub { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ==================== SECCIONES ==================== */
+    .section { max-width: 1240px; margin: 0 auto 50px; padding: 0 20px; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+      flex-wrap: wrap; margin-bottom: 22px; padding-bottom: 12px; border-bottom: 2px solid #E2E8F0;
+    }
+    .section-eyebrow {
+      font-size: 0.76rem; font-weight: 800; color: var(--sena-green-dark);
+      text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 4px;
+    }
+    .section-head h2 { font-size: 1.56rem; color: var(--sena-navy); font-weight: 800; }
+    .section-desc { font-size: 0.92rem; color: var(--text-muted); max-width: 790px; margin-top: 4px; }
+
+    code {
+      background: #EEF2F6; color: var(--sena-navy); padding: 1px 5px; border-radius: 4px;
+      font-family: Consolas, Monaco, monospace; font-size: 0.82rem; font-weight: 700;
+    }
+
+    /* ==================== PESTAÑAS ==================== */
+    .tabs-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-switch {
+      padding: 9px 16px; border-radius: 8px; border: 1px solid var(--border);
+      background: #FFFFFF; color: var(--sena-navy); font-size: 0.86rem; font-weight: 800;
+      cursor: pointer; transition: all 0.2s ease; font-family: inherit;
+    }
+    .tab-switch:hover { background: var(--sena-green-soft); border-color: var(--sena-green); }
+    .tab-switch.active { background: var(--sena-navy); color: #FFFFFF; border-color: var(--sena-navy); }
+
+    /* ==================== SIMULADOR INTERACTIVO DUAL ==================== */
+    .sim-wrapper {
+      background: #0B1925; color: #F8FAFC; border-radius: 14px;
+      padding: 22px 24px; border: 2px solid var(--sena-green); box-shadow: var(--shadow-md);
+    }
+    .sim-panel { display: grid; grid-template-columns: 1.2fr 0.9fr; gap: 24px; align-items: center; }
+    .sim-panel.hidden { display: none; }
+
+    .sim-status-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 10px; background: rgba(255, 255, 255, 0.06); padding: 10px 14px;
+      border-radius: 8px; border-left: 4px solid #7BE842; margin-bottom: 14px;
+    }
+    .sim-status-text { font-size: 0.85rem; font-weight: 800; color: #7BE842; }
+    .sim-pill {
+      background: #172A3A; border: 1px solid #38BDF8; color: #38BDF8;
+      padding: 3px 10px; border-radius: 999px; font-family: Consolas, monospace;
+      font-size: 0.79rem; font-weight: 700;
+    }
+
+    .motor-visual-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;
+    }
+    .motor-box {
+      background: #132738; border: 2px solid #334155; border-radius: 10px;
+      padding: 16px; text-align: center; transition: all 0.25s ease;
+    }
+    .motor-box.cw { border-color: #22C55E; box-shadow: 0 0 18px rgba(34, 197, 94, 0.25); }
+    .motor-box.ccw { border-color: #38BDF8; box-shadow: 0 0 18px rgba(56, 189, 248, 0.25); }
+    .motor-box.star { border-color: #F59E0B; box-shadow: 0 0 18px rgba(245, 158, 11, 0.25); }
+    .motor-box.delta { border-color: #22C55E; box-shadow: 0 0 18px rgba(34, 197, 94, 0.25); }
+    .motor-box.fault { border-color: #EF4444; background: #2D1215; }
+
+    .rotor-svg { width: 82px; height: 82px; margin: 4px auto 8px; display: block; }
+    @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    .spin-cw { transform-origin: 50px 50px; animation: spinCW 0.75s linear infinite; }
+    .spin-ccw { transform-origin: 50px 50px; animation: spinCCW 0.75s linear infinite; }
+    .spin-slow { transform-origin: 50px 50px; animation: spinCW 1.35s linear infinite; }
+
+    .contactors-box {
+      background: #132738; border: 1px solid #29455D; border-radius: 10px;
+      padding: 14px; display: flex; flex-direction: column; justify-content: center; gap: 10px;
+    }
+    .km-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 10px; background: #0B1925; border-radius: 6px;
+      border: 1px solid #334155; font-size: 0.81rem;
+    }
+    .km-badge {
+      padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+      background: #334155; color: #CBD5E1;
+    }
+    .km-badge.on { background: #39A900; color: #FFFFFF; }
+    .km-badge.on-blue { background: #2563EB; color: #FFFFFF; }
+    .km-badge.on-amber { background: #D97706; color: #FFFFFF; }
+
+    .pilots-6 {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;
+      background: rgba(255, 255, 255, 0.05); padding: 10px; border-radius: 8px;
+    }
+    .pilot-item { text-align: center; font-size: 0.7rem; color: #CBD5E1; }
+    .pilot-lamp {
+      width: 20px; height: 20px; border-radius: 50%; margin: 0 auto 4px;
+      background: #334155; border: 2px solid #475569; transition: all 0.2s ease;
+    }
+    .pilot-lamp.green { background: #22C55E; border-color: #86EFAC; box-shadow: 0 0 11px #22C55E; }
+    .pilot-lamp.amber { background: #F59E0B; border-color: #FDE68A; box-shadow: 0 0 11px #F59E0B; }
+    .pilot-lamp.blue { background: #3B82F6; border-color: #93C5FD; box-shadow: 0 0 11px #3B82F6; }
+    .pilot-lamp.white { background: #F8FAFC; border-color: #FFFFFF; box-shadow: 0 0 11px #F8FAFC; }
+    .pilot-lamp.orange { background: #FF6A00; border-color: #FDBA74; box-shadow: 0 0 11px #FF6A00; }
+    .pilot-lamp.red { background: #EF4444; border-color: #FCA5A5; box-shadow: 0 0 11px #EF4444; }
+
+    .sim-controls {
+      background: #132738; border: 1px solid #29455D; border-radius: 10px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .sim-controls h4 {
+      font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px;
+      color: #7BE842; border-bottom: 1px solid rgba(255, 255, 255, 0.12); padding-bottom: 6px;
+    }
+    .ctrl-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .sbtn {
+      padding: 9px 10px; border-radius: 7px; border: none; font-family: inherit;
+      font-size: 0.8rem; font-weight: 800; cursor: pointer; transition: all 0.15s ease;
+    }
+    .sbtn-green { background: #39A900; color: #FFFFFF; }
+    .sbtn-green:hover { background: #287A00; }
+    .sbtn-blue { background: #2563EB; color: #FFFFFF; }
+    .sbtn-blue:hover { background: #1D4ED8; }
+    .sbtn-amber { background: #D97706; color: #FFFFFF; }
+    .sbtn-amber:hover { background: #B45309; }
+    .sbtn-red { background: #DC2626; color: #FFFFFF; border: 2px solid #FACC15; }
+    .sbtn-red.latched { background: #7F1D1D; box-shadow: 0 0 12px rgba(239, 68, 68, 0.7); }
+    .sbtn-th { background: #0B1925; color: #CBD5E1; border: 1px solid #475569; }
+    .sbtn-th.tripped { background: #DC2626; color: #FFFFFF; border-color: #FCA5A5; }
+    .ctrl-select {
+      width: 100%; background: #0B1925; color: #F8FAFC; border: 1px solid #475569;
+      border-radius: 6px; padding: 6px 8px; font-size: 0.79rem; font-weight: 700;
+    }
+
+    /* ==================== TARJETAS DE LAS 2 ACTIVIDADES ==================== */
+    .acts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .act-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-top: 5px solid var(--sena-navy); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+    }
+    .act-card.yd { border-top-color: var(--accent-orange); }
+    .act-head {
+      background: #F8FAFC; padding: 16px 20px; border-bottom: 1px solid #E2E8F0;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    }
+    .act-head h3 { font-size: 1.12rem; color: var(--sena-navy); font-weight: 800; }
+    .act-badge {
+      background: var(--sena-green); color: #FFFFFF; font-size: 0.75rem; font-weight: 800;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .act-badge.orange { background: var(--accent-orange); }
+    .act-body { padding: 16px 20px; flex: 1; display: flex; flex-direction: column; gap: 11px; font-size: 0.85rem; color: var(--text-muted); }
+    .act-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .act-body strong { color: var(--text-main); }
+    .act-foot {
+      padding: 13px 20px; background: #FAFBFD; border-top: 1px solid #E2E8F0;
+      display: flex; gap: 10px; flex-wrap: wrap;
+    }
+
+    /* ==================== TABLAS I/O Y LADDER ==================== */
+    .io-panel.hidden { display: none; }
+    .io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+    .table-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm);
+    }
+    .table-card-head { background: var(--sena-navy); color: #FFFFFF; padding: 11px 16px; font-size: 0.9rem; font-weight: 800; }
+    .table-card-head.green { background: var(--sena-green-dark); }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+    th, td { padding: 8px 11px; border-bottom: 1px solid #E2E8F0; text-align: left; }
+    th { background: #F8FAFC; color: var(--sena-navy); font-size: 0.74rem; text-transform: uppercase; }
+    tr:last-child td { border-bottom: none; }
+
+    .ladder-box {
+      background: #0F172A; color: #E2E8F0; border-radius: var(--radius);
+      border: 1px solid #334155; overflow: hidden; box-shadow: var(--shadow-md);
+    }
+    .ladder-head {
+      background: #1E293B; padding: 11px 18px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #334155;
+    }
+    .ladder-head strong { color: #7BE842; font-size: 0.88rem; }
+    .ladder-head span { font-size: 0.77rem; color: #94A3B8; }
+    .ladder-code {
+      padding: 16px 20px; font-family: Consolas, "Courier New", monospace;
+      font-size: 0.79rem; line-height: 1.55; overflow-x: auto; white-space: pre;
+    }
+    .ladder-code .cmt { color: #7BE842; font-weight: 700; }
+    .ladder-code .kw { color: #38BDF8; font-weight: 700; }
+    .ladder-code .warn { color: #FBBF24; }
+
+    /* ==================== BANNER EVALUACIÓN ==================== */
+    .eval-banner {
+      background: linear-gradient(120deg, var(--sena-navy) 0%, #074C70 100%);
+      color: #FFFFFF; border-radius: var(--radius); padding: 22px 26px;
+      display: flex; justify-content: space-between; align-items: center; gap: 18px;
+      flex-wrap: wrap; box-shadow: var(--shadow-md); border-left: 6px solid var(--sena-green);
+    }
+    .eval-banner h3 { font-size: 1.15rem; margin-bottom: 4px; }
+    .eval-banner p { font-size: 0.87rem; color: #DBEAFE; max-width: 630px; }
+
+    /* ==================== LIGHTBOX ==================== */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0, 18, 30, 0.88);
+      backdrop-filter: blur(4px); display: none; align-items: center;
+      justify-content: center; padding: 20px; z-index: 2000;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 1020px; width: 100%; background: #0B1925;
+      border-radius: 12px; padding: 14px; border: 2px solid var(--sena-green);
+    }
+    .lightbox-inner img { width: 100%; max-height: 78vh; object-fit: contain; border-radius: 8px; display: block; }
+    .lightbox-bar { display: flex; justify-content: space-between; align-items: center; color: #E2E8F0; font-size: 0.84rem; margin-top: 10px; }
+    .lightbox-close { background: var(--danger); color: #FFFFFF; border: none; padding: 6px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+      background: var(--sena-navy-dark); color: #CBD5E1; padding: 32px 20px;
+      margin-top: 36px; border-top: 4px solid var(--sena-green);
+    }
+    .footer-inner {
+      max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 18px; font-size: 0.84rem;
+    }
+    .footer-brand strong { color: #FFFFFF; display: block; font-size: 0.96rem; margin-bottom: 2px; }
+    .footer-meta { text-align: right; }
+    .footer-meta span { color: #7BE842; font-weight: 700; }
+
+    @media (max-width: 1020px) {
+      .hero-inner, .sim-panel, .acts-grid, .io-grid, .motor-visual-row { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .pilots-6 { grid-template-columns: repeat(3, 1fr); }
+      .footer-meta { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#inicio">
+        <img
+          src="https://www.camaraocana.com/wp-content/uploads/2025/10/logo-sena-verde-complementario-png-2022.png"
+          alt="Logo SENA"
+          onerror="this.src='https://bogota.gov.co/sites/default/files/inline-images/logosena.png';"
+        />
+        <div class="brand-text">
+          <div class="org">SENA · Regional Valle del Cauca · C.E.A.I. · SICPI (224313)</div>
+          <div class="title">Arranques de Motores con PLC: Inversor de Giro &amp; Estrella–Triángulo</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html" class="back-suite">← Suite</a>
+        <a href="#simulador">Simulador Dual</a>
+        <a href="#actividades">Actividades 1 &amp; 2</a>
+        <a href="#mapeo-ladder">Mapeo y Ladder</a>
+        <a href="listas_chequeo_plc_sicpi.html" class="cta-nav">📋 Listas de Chequeo</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PORTADA / HERO -->
+  <section id="inicio" class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Tecnólogo SICPI · Cód. 224313 · Lógica Cableada → PLC Ladder
+        </div>
+        <h1>
+          Inversor de Giro y <span>Estrella–Triángulo (Y–Δ)</span> en PLC
+        </h1>
+        <p class="hero-lead">
+          Migración completa desde los planos normalizados en lógica cableada hacia <strong>CADe_SIMU</strong> y <strong>TIA Portal (Lenguaje Ladder)</strong> en <strong>SIEMENS S7-1200 / S7-1500</strong>: doble enclavamiento (hardware y software), conmutación temporizada <code>TON</code> sin cortocircuito y señalización integral (<code>-H1</code> a <code>-H6</code> + alarma).
+        </p>
+
+        <div class="program-pills">
+          <span class="pill">SICPI · Instrumentación y Control</span>
+          <span class="pill">SIEMENS S7-1200 / S7-1500</span>
+          <span class="pill">CADe_SIMU + TIA Portal</span>
+          <span class="pill">2 Listas · 20 Ítems c/u</span>
+        </div>
+
+        <div class="author-banner">
+          <span>👨‍🏫 Instructor Evaluador: <strong>Ing. Brayan Camilo Noreña Agudelo</strong></span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="listas_chequeo_plc_sicpi.html?tab=act1" class="btn btn-primary">📋 Lista 1: Inversor de Giro</a>
+          <a href="listas_chequeo_plc_sicpi.html?tab=act2" class="btn btn-primary" style="background:#FF6A00; box-shadow:0 6px 18px rgba(255,106,0,0.34);">📋 Lista 2: Estrella–Triángulo</a>
+          <a href="#simulador" class="btn btn-ghost">▶ Probar Simulador</a>
+        </div>
+      </div>
+
+      <!-- IMAGEN DEL BANCO DE ARRANQUES DE MOTOR -->
+      <div class="hero-showcase">
+        <div class="showcase-stage" onclick="openLightbox()" title="Clic para ampliar">
+          <img
+            id="heroImg"
+            src="ARRANQUES.jpg"
+            alt="Banco de entrenamiento de motor trifásico de 6 bornes U1 V1 W1 / W2 U2 V2 con gabinete SIEMENS S7-1200, contactores KM1 KM2 KM3, relé térmico F1 y tablero de 6 pilotos H1-H6"
+            onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='block';"
+          />
+          <div id="heroFallback" class="showcase-fallback">
+            <div style="font-size:2.6rem; margin-bottom:6px;">⚡🔄</div>
+            <strong style="color:#7BE842; display:block; margin-bottom:4px;">Banco Motor 6 Bornes + PLC S7-1200 + Tablero H1–H6</strong>
+            <span style="font-size:0.78rem; color:#CBD5E1;">Guarda la imagen generada como <code>ARRANQUES.jpg</code> en la raíz de <code>main</code>.</span>
+          </div>
+        </div>
+        <div class="showcase-caption">
+          <span><strong>Banco SICPI:</strong> Motor 6 bornes (<code>U1–W2</code>), <code>KM1–KM3</code> enclavados, <code>F1</code>, <code>S7-1200</code> y pilotos <code>H1–H6</code>.</span>
+          <button type="button" class="zoom-btn" onclick="openLightbox()">🔍 Ampliar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDICADORES -->
+  <div class="kpi-strip">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Actividades Evaluadas</div>
+        <div class="kpi-value">2 Prácticas PLC</div>
+        <div class="kpi-sub">Inversor de Giro · Estrella–Triángulo</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Plataforma Control</div>
+        <div class="kpi-value">S7-1200 / S7-1500</div>
+        <div class="kpi-sub">CADe_SIMU + TIA Portal (Ladder)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Señalización Base</div>
+        <div class="kpi-value">6 Pilotos + Alarma</div>
+        <div class="kpi-sub">-H1 a -H6 fiel al plano cableado</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Juicio de Aprobación</div>
+        <div class="kpi-value">&ge; 85 / 100 pts</div>
+        <div class="kpi-sub">Alertas críticas de cortocircuito/E-STOP</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 1: SIMULADOR INTERACTIVO DUAL -->
+  <section id="simulador" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Laboratorio Virtual Interactivo · Lógica de Plano Base</div>
+        <h2>Simulador Dual: Inversor de Giro y Conmutación Estrella–Triángulo</h2>
+        <p class="section-desc">
+          Alterna entre ambos arranques para validar en tiempo real los enclavamientos, el bloqueo de inversión directa (<em>paso por paro</em>), el temporizador <code>TON</code> de conmutación <code>Y → Δ</code>, los 6 pilotos (<code>-H1</code> a <code>-H6</code>) y la respuesta ante <code>-S0</code> (Emergencia) y disparo térmico.
+        </p>
+      </div>
+    </div>
+
+    <div class="tabs-bar">
+      <button type="button" class="tab-switch active" onclick="switchSim('inv', this)">1. Simulador: Inversor de Giro (-KM1 / -KM2)</button>
+      <button type="button" class="tab-switch" onclick="switchSim('yd', this)">2. Simulador: Estrella–Triángulo (-KM1 / -KM3 / -KM2)</button>
+    </div>
+
+    <div class="sim-wrapper">
+
+      <!-- SIMULADOR 1: INVERSOR DE GIRO -->
+      <div id="sim-inv" class="sim-panel">
+        <div>
+          <div class="sim-status-bar">
+            <span id="invStatus" class="sim-status-text">ESTADO: DETENIDO (-H2 P_STOP ON)</span>
+            <span id="invPill" class="sim-pill">INTERLOCK: ACTIVO</span>
+          </div>
+
+          <div class="motor-visual-row">
+            <div id="invMotorBox" class="motor-box">
+              <svg class="rotor-svg" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="#0F2233" stroke="#38BDF8" stroke-width="5"/>
+                <g id="invBlades" stroke="#7BE842" stroke-width="5" stroke-linecap="round">
+                  <line x1="50" y1="15" x2="50" y2="85"/>
+                  <line x1="15" y1="50" x2="85" y2="50"/>
+                  <line x1="25" y1="25" x2="75" y2="75"/>
+                  <line x1="75" y1="25" x2="25" y2="75"/>
+                </g>
+                <circle cx="50" cy="50" r="13" fill="#1E293B" stroke="#E2E8F0" stroke-width="3"/>
+              </svg>
+              <strong style="display:block; font-size:0.98rem;">MOTOR TRIFÁSICO -M1</strong>
+              <span id="invDirText" style="font-size:0.78rem; color:#94A3B8;">Detenido (0 RPM)</span>
+            </div>
+
+            <div class="contactors-box">
+              <div class="km-row">
+                <span>Contactor <strong>-KM1</strong> (Giro 1 · L1-L2-L3)</span>
+                <span id="invKM1" class="km-badge">OFF</span>
+              </div>
+              <div class="km-row">
+                <span>Contactor <strong>-KM2</strong> (Giro 2 · L3-L2-L1)</span>
+                <span id="invKM2" class="km-badge">OFF</span>
+              </div>
+              <div class="km-row">
+                <span>Relé Térmico <strong>-F1</strong> (95-96 NC)</span>
+                <span id="invF1Badge" class="km-badge on">NORMAL</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pilots-6">
+            <div class="pilot-item"><div id="invH1" class="pilot-lamp"></div><strong>-H1</strong><br />P_RUN</div>
+            <div class="pilot-item"><div id="invH2" class="pilot-lamp amber"></div><strong>-H2</strong><br />P_STOP</div>
+            <div class="pilot-item"><div id="invH3" class="pilot-lamp"></div><strong>-H3</strong><br />P_KM1</div>
+            <div class="pilot-item"><div id="invH4" class="pilot-lamp"></div><strong>-H4</strong><br />P_KM2</div>
+            <div class="pilot-item"><div id="invH5" class="pilot-lamp"></div><strong>-H5</strong><br />P_D (E-STOP)</div>
+            <div class="pilot-item"><div id="invH6" class="pilot-lamp"></div><strong>-H6</strong><br />FALLA (-F1)</div>
+          </div>
+        </div>
+
+        <div class="sim-controls">
+          <h4>Mando Inversor de Giro (-S0 a -S3)</h4>
+          <div class="ctrl-2">
+            <button type="button" class="sbtn sbtn-green" onclick="invCmd('cw')">↻ -S2 Giro 1 (KM1)</button>
+            <button type="button" class="sbtn sbtn-blue" onclick="invCmd('ccw')">↺ -S3 Giro 2 (KM2)</button>
+          </div>
+          <button type="button" class="sbtn sbtn-amber" onclick="invCmd('stop')">■ -S1 PARO NORMAL (Paso por Paro)</button>
+          <button type="button" id="invEstopBtn" class="sbtn sbtn-red" onclick="invToggleEstop()">🛑 -S0 EMERGENCIA (NC): LIBERADO</button>
+          <button type="button" id="invF1Btn" class="sbtn sbtn-th" onclick="invToggleF1()">⚡ Simular Disparo Térmico -F1: OK</button>
+          <p style="font-size:0.74rem; color:#94A3B8; line-height:1.35;">
+            <strong>Prueba clave:</strong> Estando en Giro 1 (<code>-KM1</code>), intenta pulsar <code>-S3</code>. El enclavamiento cruzado bloqueará la inversión directa exigiendo pasar por <code>-S1</code>.
+          </p>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: ESTRELLA-TRIÁNGULO -->
+      <div id="sim-yd" class="sim-panel hidden">
+        <div>
+          <div class="sim-status-bar">
+            <span id="ydStatus" class="sim-status-text">ESTADO: REPOSO (-H4 PARO ON)</span>
+            <span id="ydPill" class="sim-pill">TON: 0.0 s · I_arr: 0%</span>
+          </div>
+
+          <div class="motor-visual-row">
+            <div id="ydMotorBox" class="motor-box">
+              <svg class="rotor-svg" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="#0F2233" stroke="#FF6A00" stroke-width="5"/>
+                <g id="ydBlades" stroke="#7BE842" stroke-width="5" stroke-linecap="round">
+                  <line x1="50" y1="15" x2="50" y2="85"/>
+                  <line x1="15" y1="50" x2="85" y2="50"/>
+                  <line x1="25" y1="25" x2="75" y2="75"/>
+                  <line x1="75" y1="25" x2="25" y2="75"/>
+                </g>
+                <circle cx="50" cy="50" r="13" fill="#1E293B" stroke="#E2E8F0" stroke-width="3"/>
+              </svg>
+              <strong style="display:block; font-size:0.98rem;">MOTOR 6 BORNES -M1</strong>
+              <span id="ydModeText" style="font-size:0.78rem; color:#94A3B8;">Detenido (U1-V1-W1 / W2-U2-V2)</span>
+            </div>
+
+            <div class="contactors-box">
+              <div class="km-row">
+                <span><strong>-KM1</strong> (Línea Principal)</span>
+                <span id="ydKM1" class="km-badge">OFF</span>
+              </div>
+              <div class="km-row">
+                <span><strong>-KM3</strong> (Estrella Y · 1/3 I_arr)</span>
+                <span id="ydKM3" class="km-badge">OFF</span>
+              </div>
+              <div class="km-row">
+                <span><strong>-KM2</strong> (Triángulo Δ · Plena Potencia)</span>
+                <span id="ydKM2" class="km-badge">OFF</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pilots-6">
+            <div class="pilot-item"><div id="ydH1" class="pilot-lamp"></div><strong>-H1</strong><br />Línea/Run</div>
+            <div class="pilot-item"><div id="ydH2" class="pilot-lamp"></div><strong>-H2</strong><br />Triángulo Δ</div>
+            <div class="pilot-item"><div id="ydH3" class="pilot-lamp"></div><strong>-H3</strong><br />Estrella Y</div>
+            <div class="pilot-item"><div id="ydH4" class="pilot-lamp white"></div><strong>-H4</strong><br />Paro</div>
+            <div class="pilot-item"><div id="ydH5" class="pilot-lamp"></div><strong>-H5</strong><br />Emerg. (-S0)</div>
+            <div class="pilot-item"><div id="ydH6" class="pilot-lamp"></div><strong>-H6</strong><br />Falla (-F0)</div>
+          </div>
+        </div>
+
+        <div class="sim-controls">
+          <h4>Mando Estrella–Triángulo (-S0 a -S2)</h4>
+          <div class="ctrl-2">
+            <button type="button" class="sbtn sbtn-green" onclick="ydStart()">▶ -S2 MARCHA (Y → Δ)</button>
+            <button type="button" class="sbtn sbtn-amber" onclick="ydStop()">■ -S1 PARO</button>
+          </div>
+          <div>
+            <label for="ydTonTime" style="font-size:0.76rem; color:#CBD5E1; display:block; margin-bottom:4px;">Tiempo de Conmutación TON (Estrella → Triángulo):</label>
+            <select id="ydTonTime" class="ctrl-select">
+              <option value="3">3 segundos (prueba rápida)</option>
+              <option value="5" selected>5 segundos (estándar taller)</option>
+              <option value="8">8 segundos (carga pesada)</option>
+            </select>
+          </div>
+          <button type="button" id="ydEstopBtn" class="sbtn sbtn-red" onclick="ydToggleEstop()">🛑 -S0 EMERGENCIA (NC): LIBERADO</button>
+          <button type="button" id="ydF0Btn" class="sbtn sbtn-th" onclick="ydToggleF0()">⚡ Simular Disparo Térmico -F0: OK</button>
+          <p style="font-size:0.74rem; color:#94A3B8; line-height:1.35;">
+            <strong>Seguridad Y–Δ:</strong> Al finalizar el <code>TON</code>, <code>-KM3</code> abre primero con un tiempo muerto seguro antes de cerrar <code>-KM2</code>, evitando cortocircuito entre fases.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: ESPECIFICACIÓN DE LAS 2 ACTIVIDADES -->
+  <section id="actividades" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Actividades de Programación PLC · CADe_SIMU &amp; TIA Portal</div>
+        <h2>Especificación Técnica de los Dos Arranques</h2>
+        <p class="section-desc">
+          Ambas prácticas parten de los esquemas normalizados de lógica cableada entregados en clase y exigen su migración completa a <strong>CADe_SIMU (potencia + PLC + Ladder)</strong> y <strong>TIA Portal (S7-1200 o S7-1500 en Ladder)</strong>.
+        </p>
+      </div>
+    </div>
+
+    <div class="acts-grid">
+      <!-- ACTIVIDAD 1 -->
+      <article class="act-card">
+        <div class="act-head">
+          <div>
+            <span style="font-size:0.72rem; font-weight:800; color:var(--sena-green-dark); text-transform:uppercase;">Actividad 1 · 20 Criterios · 100 pts</span>
+            <h3>Arranque con Inversor de Giro de Motor Trifásico</h3>
+          </div>
+          <span class="act-badge">Inversor de Giro</span>
+        </div>
+        <div class="act-body">
+          <ul>
+            <li><strong>Potencia base:</strong> Disyuntor <code>-Q1</code>, contactores <code>-KM1</code> (Giro 1) y <code>-KM2</code> (Giro 2 con inversión de fases L1/L3), relé térmico <code>-F1</code> y motor <code>-M1</code> + <code>PE</code>.</li>
+            <li><strong>Entradas al PLC:</strong> Control <code>-Q2</code>, térmico <code>-F1</code> (95-96 NC), emergencia <code>-S0</code> (11-12 NC), paro <code>-S1</code> (11-12 NC), marcha Giro 1 <code>-S2</code> (NA) y Giro 2 <code>-S3</code> (NA).</li>
+            <li><strong>Doble Enclavamiento (Crítico):</strong> Contactos NC cruzados por hardware (<code>-KM2</code> 11-12 y <code>-KM1</code> 11-12) + enclavamiento lógico en Ladder exigiendo paso por paro <code>-S1</code>.</li>
+            <li><strong>Señalización completa:</strong> <code>-H1</code> (P_RUN), <code>-H2</code> (P_STOP), <code>-H3</code> (P_KM1), <code>-H4</code> (P_KM2), <code>-H5</code> (P_D Emergencia) y <code>-H6</code> + alarma (FALLA térmica).</li>
+          </ul>
+        </div>
+        <div class="act-foot">
+          <a href="listas_chequeo_plc_sicpi.html?tab=act1" class="btn btn-primary" style="flex:1;">📋 Abrir Lista Actividad 1</a>
+        </div>
+      </article>
+
+      <!-- ACTIVIDAD 2 -->
+      <article class="act-card yd">
+        <div class="act-head">
+          <div>
+            <span style="font-size:0.72rem; font-weight:800; color:var(--accent-orange); text-transform:uppercase;">Actividad 2 · 20 Criterios · 100 pts</span>
+            <h3>Arranque por Conmutación Estrella–Triángulo (Y–Δ)</h3>
+          </div>
+          <span class="act-badge orange">Conmutación Y–Δ</span>
+        </div>
+        <div class="act-body">
+          <ul>
+            <li><strong>Potencia base:</strong> Disyuntor <code>-Q0</code>, contactores <code>-KM1</code> (Línea), <code>-KM3</code> (Estrella con puente 1-3-5) y <code>-KM2</code> (Triángulo), relé térmico <code>-F0</code> y motor de 6 bornes <code>U1,V1,W1 / W2,U2,V2</code> + <code>PE</code>.</li>
+            <li><strong>Entradas al PLC:</strong> Control <code>-Q1</code>, térmico <code>-F0</code> (95-96 NC), emergencia <code>-S0</code> (11-12 NC), paro <code>-S1</code> (11-12 NC) y marcha <code>-S2</code> (NA).</li>
+            <li><strong>Temporización y Seguridad (Crítico):</strong> Temporizador <code>TON</code> (5–10 s) en reemplazo de la cámara <code>55-58</code>, contactos NC cruzados <code>61-62</code> entre <code>-KM3</code> y <code>-KM2</code> y tiempo muerto seguro.</li>
+            <li><strong>Señalización completa:</strong> <code>-H1</code> (Línea/Run), <code>-H2</code> (Δ), <code>-H3</code> (Y), <code>-H4</code> (Paro), <code>-H5</code> (Emergencia) y <code>-H6</code> + alarma (Falla térmica).</li>
+          </ul>
+        </div>
+        <div class="act-foot">
+          <a href="listas_chequeo_plc_sicpi.html?tab=act2" class="btn btn-primary" style="flex:1; background:#FF6A00; box-shadow:none;">📋 Abrir Lista Actividad 2</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: MAPEO I/O Y CÓDIGO LADDER DE REFERENCIA -->
+  <section id="mapeo-ladder" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Guía de Programación · TIA Portal S7-1200 / S7-1500</div>
+        <h2>Mapeo Sugerido de Tags y Código Ladder (KOP)</h2>
+        <p class="section-desc">
+          Selecciona la práctica para consultar la tabla de variables simbólicas sugerida y los Networks en lenguaje Ladder cumpliendo lógica positiva NC y cero doble bobina.
+        </p>
+      </div>
+    </div>
+
+    <div class="tabs-bar">
+      <button type="button" class="tab-switch active" onclick="switchCode('code-inv', this)">1. Mapeo y Ladder — Inversor de Giro</button>
+      <button type="button" class="tab-switch" onclick="switchCode('code-yd', this)">2. Mapeo y Ladder — Estrella–Triángulo (Y–Δ)</button>
+    </div>
+
+    <!-- PANEL CÓDIGO 1: INVERSOR DE GIRO -->
+    <div id="code-inv" class="io-panel">
+      <div class="io-grid">
+        <div class="table-card">
+          <div class="table-card-head">Entradas (%I) — Inversor de Giro</div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Tag Simbólico</th><th>Dir.</th><th>Tipo</th><th>Descripción</th></tr></thead>
+              <tbody>
+                <tr><td><code>I_F1_Termico</code></td><td><code>%I0.0</code></td><td><strong>NC</strong></td><td>Contacto 95-96 relé térmico -F1</td></tr>
+                <tr><td><code>I_S0_Emergencia</code></td><td><code>%I0.1</code></td><td><strong>NC</strong></td><td>Seta emergencia -S0 (11-12)</td></tr>
+                <tr><td><code>I_S1_Paro</code></td><td><code>%I0.2</code></td><td><strong>NC</strong></td><td>Pulsador paro -S1 (11-12)</td></tr>
+                <tr><td><code>I_S2_Giro1</code></td><td><code>%I0.3</code></td><td>NA</td><td>Pulsador marcha Giro 1 (-KM1)</td></tr>
+                <tr><td><code>I_S3_Giro2</code></td><td><code>%I0.4</code></td><td>NA</td><td>Pulsador marcha Giro 2 (-KM2)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="table-card-head green">Salidas (%Q) — Inversor de Giro</div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Tag Simbólico</th><th>Dir.</th><th>Elemento</th><th>Función</th></tr></thead>
+              <tbody>
+                <tr><td><code>Q_KM1_Giro1</code></td><td><code>%Q0.0</code></td><td>-KM1</td><td>Bobina Giro 1 (con NC -KM2 hardware)</td></tr>
+                <tr><td><code>Q_KM2_Giro2</code></td><td><code>%Q0.1</code></td><td>-KM2</td><td>Bobina Giro 2 (con NC -KM1 hardware)</td></tr>
+                <tr><td><code>Q_H1_P_RUN</code></td><td><code>%Q0.2</code></td><td>-H1</td><td>Piloto RUN (KM1 OR KM2)</td></tr>
+                <tr><td><code>Q_H2_P_STOP</code></td><td><code>%Q0.3</code></td><td>-H2</td><td>Piloto STOP (detenido sin falla)</td></tr>
+                <tr><td><code>Q_H3_KM1 / Q_H4_KM2</code></td><td><code>%Q0.4–0.5</code></td><td>-H3/-H4</td><td>Indicadores sentido Giro 1 / Giro 2</td></tr>
+                <tr><td><code>Q_H5_Emerg / Q_H6_Falla</code></td><td><code>%Q0.6–0.7</code></td><td>-H5/-H6</td><td>Emergencia (-S0) / Falla (-F1 + Alarma)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="ladder-box">
+        <div class="ladder-head">
+          <strong>OB1 / FC_InversorGiro — Lenguaje LADDER (KOP) · S7-1200 / S7-1500</strong>
+          <span>Lógica Positiva NC · Enclavamiento Cruzado · Paso por Paro</span>
+        </div>
+        <div class="ladder-code"><span class="cmt">// NETWORK 1: Marcha y Retención Giro 1 (-KM1) con enclavamiento cruzado de -KM2</span>
+   I_F1_Termico   I_S0_Emergencia   I_S1_Paro   I_S2_Giro1     Q_KM2_Giro2
+---| |------------| |---------------| |---------| |--------+---|/|--------------------------------( Q_KM1_Giro1 )
+                                                Q_KM1_Giro1|
+                                              --| |--------+
+
+<span class="cmt">// NETWORK 2: Marcha y Retención Giro 2 (-KM2) con enclavamiento cruzado de -KM1</span>
+   I_F1_Termico   I_S0_Emergencia   I_S1_Paro   I_S3_Giro2     Q_KM1_Giro1
+---| |------------| |---------------| |---------| |--------+---|/|--------------------------------( Q_KM2_Giro2 )
+                                                Q_KM2_Giro2|
+                                              --| |--------+
+
+<span class="cmt">// NETWORK 3: Señalización Completa (-H1 a -H6)</span>
+   Q_KM1_Giro1
+---| |---------+----------------------------------------------------------------------------------( Q_H1_P_RUN )
+   Q_KM2_Giro2 |
+---| |---------+
+
+   Q_KM1_Giro1   Q_KM2_Giro2   I_S0_Emergencia   I_F1_Termico
+---|/|-----------|/|-----------| |---------------| |----------------------------------------------( Q_H2_P_STOP )
+
+   Q_KM1_Giro1                                                                                     Q_KM2_Giro2
+---| |--------------------( Q_H3_KM1 )                          ---| |---------------------------( Q_H4_KM2 )
+
+   I_S0_Emergencia                                                                                 I_F1_Termico
+---|/|--------------------( Q_H5_Emerg )                        ---|/|---------------------------( Q_H6_Falla )</div>
+      </div>
+    </div>
+
+    <!-- PANEL CÓDIGO 2: ESTRELLA-TRIÁNGULO -->
+    <div id="code-yd" class="io-panel hidden">
+      <div class="io-grid">
+        <div class="table-card">
+          <div class="table-card-head">Entradas (%I) — Estrella–Triángulo</div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Tag Simbólico</th><th>Dir.</th><th>Tipo</th><th>Descripción</th></tr></thead>
+              <tbody>
+                <tr><td><code>I_F0_Termico</code></td><td><code>%I0.0</code></td><td><strong>NC</strong></td><td>Contacto 95-96 relé térmico -F0</td></tr>
+                <tr><td><code>I_S0_Emergencia</code></td><td><code>%I0.1</code></td><td><strong>NC</strong></td><td>Seta emergencia -S0 (11-12)</td></tr>
+                <tr><td><code>I_S1_Paro</code></td><td><code>%I0.2</code></td><td><strong>NC</strong></td><td>Pulsador paro -S1 (11-12)</td></tr>
+                <tr><td><code>I_S2_Marcha</code></td><td><code>%I0.3</code></td><td>NA</td><td>Pulsador marcha arranque Y–Δ</td></tr>
+                <tr><td><code>TON_YD / TON_Dead</code></td><td><code>DB1/DB2</code></td><td>TON</td><td>Conmutación <code>T#5S</code> + tiempo muerto <code>T#100MS</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="table-card-head green">Salidas (%Q) — Estrella–Triángulo</div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Tag Simbólico</th><th>Dir.</th><th>Elemento</th><th>Función</th></tr></thead>
+              <tbody>
+                <tr><td><code>Q_KM1_Linea</code></td><td><code>%Q0.0</code></td><td>-KM1</td><td>Contactor principal de línea</td></tr>
+                <tr><td><code>Q_KM3_Estrella</code></td><td><code>%Q0.1</code></td><td>-KM3</td><td>Contactor Estrella Y (con NC -KM2 61-62)</td></tr>
+                <tr><td><code>Q_KM2_Triangulo</code></td><td><code>%Q0.2</code></td><td>-KM2</td><td>Contactor Triángulo Δ (con NC -KM3 61-62)</td></tr>
+                <tr><td><code>Q_H1_Run / Q_H2_Delta</code></td><td><code>%Q0.3–0.4</code></td><td>-H1/-H2</td><td>Línea activa (-KM1) / Régimen Δ (-KM2)</td></tr>
+                <tr><td><code>Q_H3_Star / Q_H4_Paro</code></td><td><code>%Q0.5–0.6</code></td><td>-H3/-H4</td><td>Arranque Y (-KM3) / Reposo sin falla</td></tr>
+                <tr><td><code>Q_H5_Emerg / Q_H6_Falla</code></td><td><code>%Q0.7–1.0</code></td><td>-H5/-H6</td><td>Emergencia (-S0) / Falla térmica (-F0)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="ladder-box">
+        <div class="ladder-head">
+          <strong>OB1 / FC_EstrellaTriangulo — Lenguaje LADDER (KOP) · S7-1200 / S7-1500</strong>
+          <span>Temporizador TON (5 s) + Tiempo Muerto Seguro (100 ms) + Enclavamiento Y–Δ</span>
+        </div>
+        <div class="ladder-code"><span class="cmt">// NETWORK 1: Contactor de Línea (-KM1) con retención y protecciones NC</span>
+   I_F0_Termico   I_S0_Emergencia   I_S1_Paro   I_S2_Marcha
+---| |------------| |---------------| |---------| |--------+--------------------------------------( Q_KM1_Linea )
+                                                Q_KM1_Linea|
+                                              --| |--------+
+
+<span class="cmt">// NETWORK 2: Temporizador de Arranque en Estrella (TON_YD = 5 s) y Tiempo Muerto (100 ms)</span>
+   Q_KM1_Linea
+---| |---------------------------------[ <span class="kw">TON</span> "TON_YD"   | PT := <span class="warn">T#5S</span> ]-----( M_Fin_Estrella )
+
+   Q_KM1_Linea    M_Fin_Estrella
+---| |------------| |------------------[ <span class="kw">TON</span> "TON_Dead" | PT := <span class="warn">T#100MS</span> ]--( M_Hab_Triangulo )
+
+<span class="cmt">// NETWORK 3: Conmutación Segura Estrella (-KM3) y Triángulo (-KM2) con enclavamiento mutuo</span>
+   Q_KM1_Linea    M_Fin_Estrella    Q_KM2_Triangulo
+---| |------------|/|---------------|/|-----------------------------------------------------------( Q_KM3_Estrella )
+
+   Q_KM1_Linea    M_Hab_Triangulo   Q_KM3_Estrella
+---| |------------| |---------------|/|-----------------------------------------------------------( Q_KM2_Triangulo )
+
+<span class="cmt">// NETWORK 4: Señalización Completa (-H1 a -H6)</span>
+   Q_KM1_Linea     ---( Q_H1_Run )        |    Q_KM2_Triangulo ---( Q_H2_Delta )
+   Q_KM3_Estrella  ---( Q_H3_Star )       |    I_S0_Emerg(NC)  ---|/|---( Q_H5_Emerg )
+   I_F0_Termico(NC)---|/|---( Q_H6_Falla )|
+
+   Q_KM2_Triangulo   Q_KM3_Estrella   I_S0_Emergencia   I_F0_Termico
+---|/|---------------|/|--------------| |---------------| |---------------------------------------( Q_H4_Paro )</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4: ACCESO DIRECTO A LAS LISTAS -->
+  <section id="evaluacion" class="section">
+    <div class="eval-banner">
+      <div>
+        <h3>Instrumento Oficial de Evaluación — Arranques de Motores (SICPI)</h3>
+        <p>
+          Abre las dos listas de chequeo interactivas (20 criterios × 5 pts cada una, corte aprobatorio en 85 puntos, alertas críticas de seguridad y exportación limpia en hojas separadas a PDF).
+        </p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="listas_chequeo_plc_sicpi.html?tab=act1" class="btn btn-primary">📋 Lista Inversor de Giro</a>
+        <a href="listas_chequeo_plc_sicpi.html?tab=act2" class="btn btn-primary" style="background:#FF6A00; box-shadow:none;">📋 Lista Estrella–Triángulo</a>
+        <a href="listas_chequeo_plc_sicpi.html?tab=both" class="btn btn-ghost">📑 Ver Ambas Listas</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>Servicio Nacional de Aprendizaje — SENA</strong>
+        Regional Valle del Cauca · Centro de Electricidad y Automatización Industrial (C.E.A.I.)<br />
+        Tecnólogo SICPI (Cód. 224313) · Arranques de Motores Trifásicos en PLC (Inversor de Giro &amp; Y–Δ)
+      </div>
+      <div class="footer-meta">
+        Elaborado por: <span>Ing. Brayan Camilo Noreña Agudelo</span><br />
+        <a href="index.html" style="color:#CBD5E1; text-decoration:underline;">Volver a la Suite</a> ·
+        <a href="listas_chequeo_plc_sicpi.html" style="color:#7BE842; text-decoration:underline; font-weight:700;">Abrir Listas de Chequeo</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="imgLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada" onclick="if(event.target.id==='imgLightbox') closeLightbox()">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="ARRANQUES.jpg" alt="Vista ampliada del banco de arranques de motores SICPI" />
+      <div class="lightbox-bar">
+        <span><strong>Banco de Arranques de Motores (SICPI):</strong> Motor 6 bornes, S7-1200, contactores KM1–KM3 y pilotos H1–H6.</span>
+        <button type="button" class="lightbox-close" onclick="closeLightbox()">Cerrar &times;</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==================== CAMBIO DE PESTAÑAS ==================== */
+    function switchSim(which, btn) {
+      document.querySelectorAll('#simulador .tab-switch').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('sim-inv').classList.toggle('hidden', which !== 'inv');
+      document.getElementById('sim-yd').classList.toggle('hidden', which !== 'yd');
+    }
+
+    function switchCode(id, btn) {
+      document.querySelectorAll('#mapeo-ladder .tab-switch').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('code-inv').classList.toggle('hidden', id !== 'code-inv');
+      document.getElementById('code-yd').classList.toggle('hidden', id !== 'code-yd');
+    }
+
+    /* ==================== SIMULADOR 1: INVERSOR DE GIRO ==================== */
+    let invDir = 0; // 0=stop, 1=CW(KM1), -1=CCW(KM2)
+    let invEstop = false;
+    let invF1 = false;
+
+    function renderInv(msg) {
+      const box = document.getElementById('invMotorBox');
+      const blades = document.getElementById('invBlades');
+      const dirTxt = document.getElementById('invDirText');
+      const km1 = document.getElementById('invKM1');
+      const km2 = document.getElementById('invKM2');
+      const f1b = document.getElementById('invF1Badge');
+
+      box.className = 'motor-box';
+      blades.setAttribute('class', '');
+      km1.className = 'km-badge'; km1.textContent = 'OFF';
+      km2.className = 'km-badge'; km2.textContent = 'OFF';
+
+      if (invEstop || invF1) {
+        box.classList.add('fault');
+        dirTxt.textContent = invEstop ? 'BLOQUEADO · E-STOP (-S0)' : 'FALLA TÉRMICA (-F1)';
+      } else if (invDir === 1) {
+        box.classList.add('cw');
+        blades.setAttribute('class', 'spin-cw');
+        dirTxt.textContent = 'Girando Sentido Horario (Giro 1 · -KM1)';
+        km1.className = 'km-badge on'; km1.textContent = 'ON';
+      } else if (invDir === -1) {
+        box.classList.add('ccw');
+        blades.setAttribute('class', 'spin-ccw');
+        dirTxt.textContent = 'Girando Sentido Antihorario (Giro 2 · -KM2)';
+        km2.className = 'km-badge on-blue'; km2.textContent = 'ON';
+      } else {
+        dirTxt.textContent = 'Detenido (0 RPM)';
+      }
+
+      f1b.className = invF1 ? 'km-badge' : 'km-badge on';
+      if (invF1) { f1b.style.background = '#DC2626'; f1b.style.color = '#fff'; f1b.textContent = 'DISPARADO'; }
+      else { f1b.style.background = ''; f1b.style.color = ''; f1b.textContent = 'NORMAL'; }
+
+      const running = invDir !== 0;
+      const fault = invEstop || invF1;
+      document.getElementById('invH1').className = 'pilot-lamp' + (running ? ' green' : '');
+      document.getElementById('invH2').className = 'pilot-lamp' + (!running && !fault ? ' amber' : '');
+      document.getElementById('invH3').className = 'pilot-lamp' + (invDir === 1 ? ' green' : '');
+      document.getElementById('invH4').className = 'pilot-lamp' + (invDir === -1 ? ' blue' : '');
+      document.getElementById('invH5').className = 'pilot-lamp' + (invEstop ? ' orange' : '');
+      document.getElementById('invH6').className = 'pilot-lamp' + (invF1 ? ' red' : '');
+
+      if (msg) document.getElementById('invStatus').textContent = msg;
+    }
+
+    function invCmd(cmd) {
+      if (invEstop) { renderInv('BLOQUEADO: LIBERE SETA -S0 ANTES DE OPERAR'); return; }
+      if (invF1) { renderInv('BLOQUEADO: REARME RELÉ TÉRMICO -F1 ANTES DE OPERAR'); return; }
+      if (cmd === 'stop') {
+        invDir = 0;
+        renderInv('PARO NORMAL (-S1): MOTOR DETENIDO (-H2 P_STOP ON)');
+      } else if (cmd === 'cw') {
+        if (invDir === -1) {
+          renderInv('⛔ ENCLAVAMIENTO ACTIVO: PULSE -S1 (PARO) ANTES DE INVERTIR A GIRO 1');
+          return;
+        }
+        invDir = 1;
+        renderInv('GIRO 1 ACTIVO (-KM1 ON · -H1 & -H3 ON · -KM2 BLOQUEADO)');
+      } else if (cmd === 'ccw') {
+        if (invDir === 1) {
+          renderInv('⛔ ENCLAVAMIENTO ACTIVO: PULSE -S1 (PARO) ANTES DE INVERTIR A GIRO 2');
+          return;
+        }
+        invDir = -1;
+        renderInv('GIRO 2 ACTIVO (-KM2 ON · -H1 & -H4 ON · -KM1 BLOQUEADO)');
+      }
+    }
+
+    function invToggleEstop() {
+      invEstop = !invEstop;
+      const btn = document.getElementById('invEstopBtn');
+      if (invEstop) {
+        invDir = 0;
+        btn.classList.add('latched');
+        btn.textContent = '🛑 -S0 EMERGENCIA (NC): ACCIONADO (CLIC PARA LIBERAR)';
+        renderInv('¡EMERGENCIA -S0! -KM1/-KM2 EN OFF · -H5 (P_D) ACTIVO');
+      } else {
+        btn.classList.remove('latched');
+        btn.textContent = '🛑 -S0 EMERGENCIA (NC): LIBERADO';
+        renderInv('EMERGENCIA LIBERADA · SIN AUTOARRANQUE (-H2 P_STOP ON)');
+      }
+    }
+
+    function invToggleF1() {
+      invF1 = !invF1;
+      const btn = document.getElementById('invF1Btn');
+      btn.classList.toggle('tripped', invF1);
+      btn.textContent = invF1 ? '⚡ Disparo Térmico -F1: FALLA ACTIVA (CLIC REARMAR)' : '⚡ Simular Disparo Térmico -F1: OK';
+      if (invF1) {
+        invDir = 0;
+        renderInv('¡FALLA TÉRMICA -F1! MOTOR DETENIDO · -H6 + ALARMA ACTIVOS');
+      } else {
+        renderInv('RELÉ -F1 REARMADO · SIN AUTOARRANQUE (-H2 P_STOP ON)');
+      }
+    }
+
+    /* ==================== SIMULADOR 2: ESTRELLA-TRIÁNGULO ==================== */
+    let ydPhase = 'STOP'; // STOP, STAR, DEAD, DELTA, FAULT
+    let ydEstop = false;
+    let ydF0 = false;
+    let ydTimer = null;
+
+    function clearYdTimer() {
+      if (ydTimer) { clearInterval(ydTimer); ydTimer = null; }
+    }
+
+    function renderYd(msg, pillTxt) {
+      const box = document.getElementById('ydMotorBox');
+      const blades = document.getElementById('ydBlades');
+      const modeTxt = document.getElementById('ydModeText');
+      const km1 = document.getElementById('ydKM1');
+      const km3 = document.getElementById('ydKM3');
+      const km2 = document.getElementById('ydKM2');
+
+      box.className = 'motor-box';
+      blades.setAttribute('class', '');
+      [km1, km3, km2].forEach(el => { el.className = 'km-badge'; el.textContent = 'OFF'; });
+
+      const fault = ydEstop || ydF0;
+      if (fault) {
+        box.classList.add('fault');
+        modeTxt.textContent = ydEstop ? 'BLOQUEADO · E-STOP (-S0)' : 'FALLA TÉRMICA (-F0)';
+      } else if (ydPhase === 'STAR') {
+        box.classList.add('star');
+        blades.setAttribute('class', 'spin-slow');
+        modeTxt.textContent = 'Arranque Suave en ESTRELLA (Y · 33% I_arr)';
+        km1.className = 'km-badge on'; km1.textContent = 'ON';
+        km3.className = 'km-badge on-amber'; km3.textContent = 'ON (Y)';
+      } else if (ydPhase === 'DEAD') {
+        box.classList.add('star');
+        blades.setAttribute('class', 'spin-slow');
+        modeTxt.textContent = 'Tiempo muerto seguro (100 ms · Y & Δ abiertos)';
+        km1.className = 'km-badge on'; km1.textContent = 'ON';
+      } else if (ydPhase === 'DELTA') {
+        box.classList.add('delta');
+        blades.setAttribute('class', 'spin-cw');
+        modeTxt.textContent = 'Régimen Nominal en TRIÁNGULO (Δ · 100% Par)';
+        km1.className = 'km-badge on'; km1.textContent = 'ON';
+        km2.className = 'km-badge on-blue'; km2.textContent = 'ON (Δ)';
+      } else {
+        modeTxt.textContent = 'Detenido (U1-V1-W1 / W2-U2-V2)';
+      }
+
+      const isLine = ydPhase === 'STAR' || ydPhase === 'DEAD' || ydPhase === 'DELTA';
+      document.getElementById('ydH1').className = 'pilot-lamp' + (isLine ? ' green' : '');
+      document.getElementById('ydH2').className = 'pilot-lamp' + (ydPhase === 'DELTA' ? ' blue' : '');
+      document.getElementById('ydH3').className = 'pilot-lamp' + (ydPhase === 'STAR' ? ' amber' : '');
+      document.getElementById('ydH4').className = 'pilot-lamp' + (!isLine && !fault ? ' white' : '');
+      document.getElementById('ydH5').className = 'pilot-lamp' + (ydEstop ? ' orange' : '');
+      document.getElementById('ydH6').className = 'pilot-lamp' + (ydF0 ? ' red' : '');
+
+      if (msg) document.getElementById('ydStatus').textContent = msg;
+      if (pillTxt) document.getElementById('ydPill').textContent = pillTxt;
+    }
+
+    function ydStart() {
+      if (ydEstop) { renderYd('BLOQUEADO: LIBERE SETA -S0 ANTES DE ARRANCAR', 'E-STOP ACTIVO'); return; }
+      if (ydF0) { renderYd('BLOQUEADO: REARME RELÉ -F0 ANTES DE ARRANCAR', 'FALLA -F0'); return; }
+      if (ydPhase === 'STAR' || ydPhase === 'DELTA') return;
+
+      clearYdTimer();
+      const totalSec = parseInt(document.getElementById('ydTonTime').value, 10) || 5;
+      let rem = totalSec;
+      ydPhase = 'STAR';
+      renderYd('FASE ESTRELLA (Y): -KM1 + -KM3 ACTIVOS · CONTANDO TON...', `TON: ${rem.toFixed(1)} s · I_arr: 33%`);
+
+      ydTimer = setInterval(() => {
+        rem = Math.max(0, +(rem - 0.1).toFixed(1));
+        if (rem > 0) {
+          document.getElementById('ydPill').textContent = `TON: ${rem.toFixed(1)} s · I_arr: 33%`;
+        } else {
+          clearYdTimer();
+          ydPhase = 'DEAD';
+          renderYd('CONMUTACIÓN SEGURA: -KM3 ABIERTO (TIEMPO MUERTO 100 ms)...', 'TON: 0.0 s · PAUSA Y→Δ');
+          setTimeout(() => {
+            if (ydEstop || ydF0 || ydPhase !== 'DEAD') return;
+            ydPhase = 'DELTA';
+            renderYd('RÉGIMEN TRIÁNGULO (Δ): -KM1 + -KM2 ACTIVOS (-H1 & -H2 ON)', 'RÉGIMEN Δ · 100%');
+          }, 260);
+        }
+      }, 100);
+    }
+
+    function ydStop() {
+      if (ydEstop || ydF0) return;
+      clearYdTimer();
+      ydPhase = 'STOP';
+      renderYd('PARO NORMAL (-S1): -KM1/-KM2/-KM3 OFF · TON REINICIADO (-H4 ON)', 'TON: 0.0 s · I_arr: 0%');
+    }
+
+    function ydToggleEstop() {
+      ydEstop = !ydEstop;
+      const btn = document.getElementById('ydEstopBtn');
+      if (ydEstop) {
+        clearYdTimer();
+        ydPhase = 'STOP';
+        btn.classList.add('latched');
+        btn.textContent = '🛑 -S0 EMERGENCIA (NC): ACCIONADO (CLIC PARA LIBERAR)';
+        renderYd('¡EMERGENCIA -S0! CORTE TOTAL · TON RESETEADO · -H5 ON', 'E-STOP ACTIVO');
+      } else {
+        btn.classList.remove('latched');
+        btn.textContent = '🛑 -S0 EMERGENCIA (NC): LIBERADO';
+        renderYd('EMERGENCIA LIBERADA · SIN AUTOARRANQUE (-H4 PARO ON)', 'TON: 0.0 s · I_arr: 0%');
+      }
+    }
+
+    function ydToggleF0() {
+      ydF0 = !ydF0;
+      const btn = document.getElementById('ydF0Btn');
+      btn.classList.toggle('tripped', ydF0);
+      btn.textContent = ydF0 ? '⚡ Disparo Térmico -F0: FALLA ACTIVA (CLIC REARMAR)' : '⚡ Simular Disparo Térmico -F0: OK';
+      if (ydF0) {
+        clearYdTimer();
+        ydPhase = 'STOP';
+        renderYd('¡DISPARO TÉRMICO -F0! MOTOR DETENIDO · -H6 + ALARMA ACTIVOS', 'FALLA -F0');
+      } else {
+        renderYd('RELÉ -F0 REARMADO · SIN AUTOARRANQUE (-H4 PARO ON)', 'TON: 0.0 s · I_arr: 0%');
+      }
+    }
+
+    function openLightbox() {
+      const heroImg = document.getElementById('heroImg');
+      if (heroImg.style.display === 'none') return;
+      document.getElementById('lightboxImg').src = heroImg.src;
+      document.getElementById('imgLightbox').classList.add('open');
+    }
+    function closeLightbox() { document.getElementById('imgLightbox').classList.remove('open'); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    renderInv();
+    renderYd();
+  </script>
+</body>
+</html>
