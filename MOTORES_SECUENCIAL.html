@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Chequeo - Arranque Secuencial de Motores (S7-1200 Ladder) | SICPI - SENA</title>
+  <style>
+    :root {
+      --sena-green: #39A900;
+      --sena-dark: #007832;
+      --sena-navy: #00324D;
+      --sena-light: #eef8e8;
+      --danger: #d93025;
+      --danger-bg: #fdecea;
+      --warning: #f29900;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --border: #d1d5db;
+      --bg-page: #f3f4f6;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+      padding: 18px;
+    }
+
+    .top-nav-strip {
+      max-width: 1120px;
+      margin: 0 auto 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      background: var(--white);
+      color: var(--sena-navy);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .nav-pill-btn:hover {
+      background: var(--sena-light);
+      border-color: var(--sena-green);
+      color: var(--sena-dark);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .doc-header {
+      display: grid;
+      grid-template-columns: 140px 1fr 205px;
+      align-items: center;
+      border-bottom: 4px solid var(--sena-green);
+      padding: 16px 24px;
+      background: var(--white);
+      gap: 16px;
+    }
+
+    .logo-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .logo-box img {
+      max-width: 105px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .header-title { text-align: center; }
+    .header-title h1 {
+      font-size: 1.12rem;
+      color: var(--sena-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .header-title h2 {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-top: 4px;
+      font-weight: 700;
+    }
+    .header-title p {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-meta {
+      font-size: 0.77rem;
+      border-left: 2px solid var(--border);
+      padding-left: 14px;
+      color: var(--text-muted);
+    }
+    .header-meta div { margin-bottom: 4px; }
+    .header-meta strong { color: var(--text-main); }
+
+    .info-section {
+      padding: 18px 24px;
+      background-color: #fafafa;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .program-banner {
+      background: var(--sena-light);
+      border: 1px solid #b9e2a4;
+      border-left: 5px solid var(--sena-green);
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 0.83rem;
+      color: var(--sena-navy);
+      font-weight: 800;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px 20px;
+      font-size: 0.83rem;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .project-grid span.label { font-weight: 700; color: var(--sena-dark); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .form-group input {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 0.87rem;
+      font-family: inherit;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--sena-green);
+      box-shadow: 0 0 0 2px rgba(57, 169, 0, 0.15);
+    }
+
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #1f2937;
+      color: var(--white);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .score-summary {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .score-box { font-size: 0.98rem; font-weight: 700; }
+    .score-box span { font-size: 1.32rem; color: #a3e635; }
+
+    .status-badge {
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.83rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .status-approved { background-color: var(--sena-green); color: var(--white); }
+    .status-failed { background-color: var(--danger); color: var(--white); }
+
+    .progress-wrap {
+      width: 170px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--danger);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      padding: 7px 13px;
+      border-radius: 6px;
+      border: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .btn-green { background: var(--sena-green); color: var(--white); }
+    .btn-green:hover { background: var(--sena-dark); }
+    .btn-light { background: #e5e7eb; color: var(--text-main); }
+    .btn-light:hover { background: #d1d5db; }
+    .btn-blue { background: #2563eb; color: var(--white); }
+    .btn-blue:hover { background: #1d4ed8; }
+
+    .critical-alert {
+      display: none;
+      margin: 14px 24px 0;
+      padding: 10px 14px;
+      background: var(--danger-bg);
+      border: 1px solid #f5c2c0;
+      border-left: 5px solid var(--danger);
+      border-radius: 6px;
+      color: var(--danger);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .critical-alert.visible { display: block; }
+
+    main { padding: 20px 24px 28px; }
+
+    .section-block {
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .section-header {
+      background: linear-gradient(90deg, var(--sena-navy), #07537A);
+      color: var(--white);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-weight: 700;
+      font-size: 0.91rem;
+    }
+
+    .sec-badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    thead th {
+      background: #f3f4f6;
+      color: var(--text-main);
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.77rem;
+      text-transform: uppercase;
+    }
+    tbody td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f9fafb; }
+
+    .col-num, .col-pts, .col-chk, .col-score { text-align: center; }
+    .col-num { font-weight: 700; color: var(--sena-dark); }
+    .col-pts { font-weight: 700; color: var(--sena-navy); }
+
+    .badge-critico {
+      display: inline-block;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #f5c2c0;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 5px;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+
+    .chk-cumple {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--sena-green);
+      cursor: pointer;
+    }
+
+    .score-input {
+      width: 64px;
+      padding: 5px 6px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    .obs-input {
+      width: 100%;
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-family: inherit;
+    }
+
+    .final-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 18px;
+      margin-top: 22px;
+      align-items: stretch;
+    }
+
+    .obs-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .obs-box label {
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--sena-navy);
+      text-transform: uppercase;
+    }
+    .obs-box textarea {
+      width: 100%;
+      min-height: 105px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      resize: vertical;
+    }
+
+    .verdict-card {
+      border-radius: 8px;
+      padding: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid var(--danger);
+      background: var(--danger-bg);
+    }
+    .verdict-card.approved {
+      border-color: var(--sena-green);
+      background: var(--sena-light);
+    }
+    .verdict-title {
+      font-size: 0.79rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .verdict-score { font-size: 2.1rem; font-weight: 800; color: var(--sena-navy); }
+    .verdict-note { font-size: 0.77rem; color: var(--text-muted); }
+
+    .signatures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 36px;
+      padding-top: 14px;
+    }
+    .sig-line {
+      border-top: 1.5px solid #374151;
+      padding-top: 8px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .sig-line strong { display: block; color: var(--text-main); font-size: 0.88rem; }
+
+    @media (max-width: 820px) {
+      .doc-header { grid-template-columns: 1fr; text-align: center; }
+      .header-meta { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 10px; }
+      .final-grid, .signatures { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .top-nav-strip, .sticky-bar .actions { display: none !important; }
+      .sticky-bar {
+        position: static;
+        background: #ffffff;
+        color: #000000;
+        border-bottom: 2px solid var(--sena-green);
+      }
+      .score-box span { color: var(--sena-dark); }
+      .container { box-shadow: none; border: none; }
+      .section-block { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-nav-strip">
+  <a href="index_MOTORES.html" class="nav-pill-btn">← Volver al Portal Motores SICPI</a>
+  <a href="index.html" class="nav-pill-btn">🏠 Suite Proyectos de Automatización</a>
+</div>
+
+<div class="container">
+  <header class="doc-header">
+    <div class="logo-box">
+      <img
+        src="https://www.camaraocana.com/wp-content/uploads/2025/10/logo-sena-verde-complementario-png-2022.png"
+        alt="Logo SENA"
+        onerror="this.src='https://bogota.gov.co/sites/default/files/inline-images/logosena.png';"
+      />
+    </div>
+    <div class="header-title">
+      <h1>Servicio Nacional de Aprendizaje — SENA</h1>
+      <h2>Lista de Chequeo: Arranque Secuencial de Motores Trifásicos (Ladder · S7-1200)</h2>
+      <p>Regional Valle del Cauca · Centro de Electricidad y Automatización Industrial (C.E.A.I.)</p>
+    </div>
+    <div class="header-meta">
+      <div><strong>Programa:</strong> SICPI (Cód. 224313)</div>
+      <div><strong>PLC:</strong> SIEMENS S7-1200</div>
+      <div><strong>Lenguaje:</strong> Ladder (IEC 61131-3)</div>
+      <div><strong>Aprobación:</strong> &ge; 85 pts (sin críticos)</div>
+    </div>
+  </header>
+
+  <section class="info-section">
+    <div class="program-banner">
+      TECNOLOGÍA: IMPLEMENTACIÓN Y MANTENIMIENTO DE SISTEMAS DE INSTRUMENTACIÓN Y CONTROL DE PROCESOS INDUSTRIALES — SICPI (Cód. 224313)
+    </div>
+    <div class="project-grid">
+      <div><span class="label">Proyecto Formativo:</span> Arranque Secuencial en Cascada de 3 Motores Trifásicos (M1→M2→M3) con Parada Inversa (M3→M2→M1), Parada Directa y Protecciones Térmicas en PLC SIEMENS S7-1200 (CPU 1214C).</div>
+      <div><span class="label">Competencia:</span> 280401020 – Programar equipo de control de acuerdo con diseño de automatización.</div>
+      <div><span class="label">Herramientas:</span> TIA Portal (Ladder + PLCSIM) · CADe_SIMU / EPLAN Electric P8 · Banco S7-1200.</div>
+      <div><span class="label">Instructor Evaluador:</span> Ing. Brayan Camilo Noreña Agudelo</div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="aprendiz">Nombre del Aprendiz / Equipo</label>
+        <input type="text" id="aprendiz" placeholder="Nombre(s) completo(s)" />
+      </div>
+      <div class="form-group">
+        <label for="documento">Documento de Identidad</label>
+        <input type="text" id="documento" placeholder="CC / TI" />
+      </div>
+      <div class="form-group">
+        <label for="grupo">Grupo (SICPI)</label>
+        <input type="text" id="grupo" placeholder="Ej. SICPI-9" />
+      </div>
+      <div class="form-group">
+        <label for="ficha">Número de Ficha</label>
+        <input type="text" id="ficha" placeholder="Número de ficha" />
+      </div>
+      <div class="form-group">
+        <label for="fecha">Fecha de Evaluación</label>
+        <input type="date" id="fecha" />
+      </div>
+    </div>
+  </section>
+
+  <div class="sticky-bar">
+    <div class="score-summary">
+      <div class="score-box">Puntaje Total: <span id="topScore">0</span> / 100</div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="status-badge status-failed" id="topBadge">NO APROBADO</div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-green" onclick="marcarTodo()">✓ Marcar Todo</button>
+      <button type="button" class="btn btn-light" onclick="limpiarTodo()">↺ Reiniciar</button>
+      <button type="button" class="btn btn-blue" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+    </div>
+  </div>
+
+  <div id="criticalAlert" class="critical-alert">
+    ⚠ ALERTA DE SEGURIDAD CRÍTICA: Hay al menos un criterio crítico de seguridad (ítems 7, 11, 18 o 19) sin puntaje completo. Verifique lógica positiva NC, E-STOP y bloqueo contra autoarranque antes de aprobar.
+  </div>
+
+  <main>
+    
+    <section class="section-block">
+      <div class="section-header">
+        <span>Sección 1. Documentación Técnica SICPI, Mapeo I/O y Cronograma</span>
+        <span class="sec-badge">Subtotal: <strong class="sec-score">0</strong> / 15 pts</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:44px;">#</th>
+              <th>Criterio de Evaluación (Producto y Desempeño)</th>
+              <th style="width:68px;">Máx.</th>
+              <th style="width:70px;">Cumple</th>
+              <th style="width:86px;">Puntaje</th>
+              <th style="width:210px;">Observaciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr data-max="4">
+            <td class="col-num">1</td>
+            <td class="col-desc">
+              <strong>Requerimiento técnico e informe estructurado (SICPI):</strong> Documenta el caso industrial de transporte/extracción en cascada (M1, M2, M3), justificación eléctrica de arranque escalonado para evitar picos de corriente, objetivos y normas aplicables.
+            </td>
+            <td class="col-pts">4</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 1" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="4" step="0.5" value="0" aria-label="Puntaje ítem 1" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 1" />
+            </td>
+          </tr>
+          <tr data-max="4">
+            <td class="col-num">2</td>
+            <td class="col-desc">
+              <strong>Tabla de asignación de variables (PLC Tags S7-1200):</strong> Define direcciones simbólicas y absolutas completas en CPU 1214C DC/DC/DC (%I0.0–%I0.6, %Q0.0–%Q0.6, marcas %M y DBs de temporizadores TON) sin ambigüedades.
+            </td>
+            <td class="col-pts">4</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 2" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="4" step="0.5" value="0" aria-label="Puntaje ítem 2" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 2" />
+            </td>
+          </tr>
+          <tr data-max="4">
+            <td class="col-num">3</td>
+            <td class="col-desc">
+              <strong>Diagrama espacio-tiempo (Cronograma de encendido y parada):</strong> Grafica con precisión la secuencia de arranque FIFO (M1→5s→M2→5s→M3) y los dos modos de parada (Secuencial Inversa LIFO M3→5s→M2→5s→M1 vs. Parada Directa).
+            </td>
+            <td class="col-pts">4</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 3" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="4" step="0.5" value="0" aria-label="Puntaje ítem 3" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 3" />
+            </td>
+          </tr>
+          <tr data-max="3">
+            <td class="col-num">4</td>
+            <td class="col-desc">
+              <strong>Criterios de protección en cascada ante disparo térmico:</strong> Especifica la matriz de actuación ante sobrecarga en -F1, -F2 o -F3 para prevenir atascamientos de material o daños en la línea.
+            </td>
+            <td class="col-pts">3</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 4" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="3" step="0.5" value="0" aria-label="Puntaje ítem 4" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 4" />
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section-block">
+      <div class="section-header">
+        <span>Sección 2. Diseño Eléctrico (Potencia y Control S7-1200) en CADe_SIMU / EPLAN</span>
+        <span class="sec-badge">Subtotal: <strong class="sec-score">0</strong> / 25 pts</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:44px;">#</th>
+              <th>Criterio de Evaluación (Producto y Desempeño)</th>
+              <th style="width:68px;">Máx.</th>
+              <th style="width:70px;">Cumple</th>
+              <th style="width:86px;">Puntaje</th>
+              <th style="width:210px;">Observaciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr data-max="6">
+            <td class="col-num">5</td>
+            <td class="col-desc">
+              <strong>Circuito de potencia trifásico normalizado (M1, M2, M3):</strong> Incluye disyuntores/guardamotores (-Q1, -Q2, -Q3), contactores (-KM1, -KM2, -KM3), relés térmicos (-F1, -F2, -F3), motores trifásicos (M1, M2, M3) y puesta a tierra PE bajo IEC 60204-1 y RETIE.
+            </td>
+            <td class="col-pts">6</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 5" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="6" step="0.5" value="0" aria-label="Puntaje ítem 5" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 5" />
+            </td>
+          </tr>
+          <tr data-max="5">
+            <td class="col-num">6</td>
+            <td class="col-desc">
+              <strong>Alimentación 24 VDC y protección de mando del S7-1200:</strong> Integra interruptor termomagnético de control (-Q4), fuente 24 VDC (SITOP o equivalente), borneras de campo y alimentación correcta de la CPU 1214C DC/DC/DC.
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 6" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 6" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 6" />
+            </td>
+          </tr>
+          <tr data-max="5" data-critical="true">
+            <td class="col-num">7</td>
+            <td class="col-desc">
+              <strong>Cableado de entradas físicas (Lógica Positiva NC en seguridad):</strong> Conecta correctamente a %I0.0–%I0.6 la seta de emergencia (-S0 NC), paro (-S1 NC), marcha (-S2 NA), selector de modo (-S3) y contactos auxiliares 95-96 de -F1, -F2 y -F3. <span class="badge-critico">Crítico</span>
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 7" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 7" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 7" />
+            </td>
+          </tr>
+          <tr data-max="5">
+            <td class="col-num">8</td>
+            <td class="col-desc">
+              <strong>Cableado de salidas, relés de interfaz y señalización:</strong> Conecta las salidas %Q0.0–%Q0.6 hacia bobinas de contactores (-KM1 a -KM3, con relés de interfaz si aplica) y los 4 pilotos normalizados (-H1 Verde, -H2 Ámbar, -H3 Azul, -H4 Rojo).
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 8" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 8" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 8" />
+            </td>
+          </tr>
+          <tr data-max="4">
+            <td class="col-num">9</td>
+            <td class="col-desc">
+              <strong>Simbología IEC, numeración de conductores y simulación CADe_SIMU:</strong> Aplica nomenclatura consistente entre esquema de potencia, esquema de control y tabla de tags; valida la simulación eléctrica + Ladder sin errores de conexión.
+            </td>
+            <td class="col-pts">4</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 9" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="4" step="0.5" value="0" aria-label="Puntaje ítem 9" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 9" />
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section-block">
+      <div class="section-header">
+        <span>Sección 3. Programación en Lenguaje Ladder (TIA Portal — S7-1200)</span>
+        <span class="sec-badge">Subtotal: <strong class="sec-score">0</strong> / 35 pts</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:44px;">#</th>
+              <th>Criterio de Evaluación (Producto y Desempeño)</th>
+              <th style="width:68px;">Máx.</th>
+              <th style="width:70px;">Cumple</th>
+              <th style="width:86px;">Puntaje</th>
+              <th style="width:210px;">Observaciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr data-max="5">
+            <td class="col-num">10</td>
+            <td class="col-desc">
+              <strong>Configuración de hardware S7-1200 y organización de Networks:</strong> Configura CPU 1214C DC/DC/DC en TIA Portal, organiza segmentos comentados (Seguridad, Arranque Cascada, Temporización, Parada Inversa, Salidas y Pilotos) y compila con 0 errores.
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 10" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 10" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 10" />
+            </td>
+          </tr>
+          <tr data-max="6" data-critical="true">
+            <td class="col-num">11</td>
+            <td class="col-desc">
+              <strong>Evaluación de seguridad positiva y ausencia de doble bobina:</strong> Programa contactos NA en Ladder para entradas físicas NC (-S0, -S1, -F1, -F2, -F3) garantizando disparo ante rotura de hilo, asignando cada salida física (%Q) en una única bobina. <span class="badge-critico">Crítico</span>
+            </td>
+            <td class="col-pts">6</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 11" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="6" step="0.5" value="0" aria-label="Puntaje ítem 11" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 11" />
+            </td>
+          </tr>
+          <tr data-max="7">
+            <td class="col-num">12</td>
+            <td class="col-desc">
+              <strong>Arranque secuencial temporizado (M1 → 5 s → M2 → 5 s → M3):</strong> Al pulsar -S2 enciende inmediatamente M1; mediante temporizadores TON (T1 = 5 s, T2 = 5 s) encadena M2 y M3 garantizando que M2 no arranque sin M1 ni M3 sin M2.
+            </td>
+            <td class="col-pts">7</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 12" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="7" step="0.5" value="0" aria-label="Puntaje ítem 12" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 12" />
+            </td>
+          </tr>
+          <tr data-max="7">
+            <td class="col-num">13</td>
+            <td class="col-desc">
+              <strong>Parada Secuencial Inversa LIFO (M3 → 5 s → M2 → 5 s → M1):</strong> Con selector -S3 en Modo Secuencial, al pulsar -S1 detiene inmediatamente M3 y mediante temporizadores TON (T3 = 5 s, T4 = 5 s) apaga ordenadamente M2 y luego M1.
+            </td>
+            <td class="col-pts">7</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 13" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="7" step="0.5" value="0" aria-label="Puntaje ítem 13" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 13" />
+            </td>
+          </tr>
+          <tr data-max="5">
+            <td class="col-num">14</td>
+            <td class="col-desc">
+              <strong>Selector de Modo de Parada (Secuencial vs. Directa):</strong> Con selector -S3 en Modo Directo, al pulsar -S1 desenergiza simultáneamente los tres motores y reinicia todos los temporizadores de forma limpia.
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 14" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 14" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 14" />
+            </td>
+          </tr>
+          <tr data-max="5">
+            <td class="col-num">15</td>
+            <td class="col-desc">
+              <strong>Lógica de fallos térmicos en cascada y señalización (-H1 a -H4):</strong> Implementa desconexión protectora ante disparo de -F1/-F2/-F3 y activa correctamente -H1 (RUN), -H2 (STOP), -H3 (3 Motores en Régimen) y -H4 (Falla/Emergencia).
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 15" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 15" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 15" />
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section-block">
+      <div class="section-header">
+        <span>Sección 4. Pruebas Funcionales (PLCSIM / Banco S7-1200) y Sustentación</span>
+        <span class="sec-badge">Subtotal: <strong class="sec-score">0</strong> / 25 pts</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:44px;">#</th>
+              <th>Criterio de Evaluación (Producto y Desempeño)</th>
+              <th style="width:68px;">Máx.</th>
+              <th style="width:70px;">Cumple</th>
+              <th style="width:86px;">Puntaje</th>
+              <th style="width:210px;">Observaciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr data-max="5">
+            <td class="col-num">16</td>
+            <td class="col-desc">
+              <strong>Validación del encendido en cascada y tiempos exactos:</strong> Demuestra en PLCSIM o banco físico S7-1200 la activación escalonada M1 → M2 → M3 respetando los 5 segundos por etapa y el encendido de -H1 y -H3.
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 16" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 16" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 16" />
+            </td>
+          </tr>
+          <tr data-max="5">
+            <td class="col-num">17</td>
+            <td class="col-desc">
+              <strong>Validación de parada secuencial inversa y parada directa:</strong> Comprueba ambos modos del selector -S3: vaciado escalonado M3 → M2 → M1 en modo secuencial y corte inmediato en modo directo, encendiendo -H2 al reposo.
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 17" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 17" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 17" />
+            </td>
+          </tr>
+          <tr data-max="5" data-critical="true">
+            <td class="col-num">18</td>
+            <td class="col-desc">
+              <strong>Prueba crítica de Parada de Emergencia (-S0):</strong> Accionando -S0 en cualquier fase (encendido o vaciado), caen de inmediato M1, M2 y M3, se resetean los temporizadores y enciende -H4 bloqueando cualquier marcha. <span class="badge-critico">Crítico</span>
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 18" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 18" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 18" />
+            </td>
+          </tr>
+          <tr data-max="5" data-critical="true">
+            <td class="col-num">19</td>
+            <td class="col-desc">
+              <strong>Prueba crítica de disparo térmico y No Autoarranque:</strong> Simula falla en -F1/-F2/-F3 verificando corte seguro y señalización -H4; al rearmar térmicos o liberar -S0, el sistema permanece detenido sin autoarrancar hasta pulsar -S2. <span class="badge-critico">Crítico</span>
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 19" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 19" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 19" />
+            </td>
+          </tr>
+          <tr data-max="5">
+            <td class="col-num">20</td>
+            <td class="col-desc">
+              <strong>Sustentación técnica y uso de herramientas de diagnóstico:</strong> Explica con propiedad técnica la lógica Ladder en línea (Watch Table / Gafas TIA Portal), justificando la ventaja del arranque escalonado en instalaciones industriales SICPI.
+            </td>
+            <td class="col-pts">5</td>
+            <td class="col-chk">
+              <input type="checkbox" class="chk-cumple" aria-label="Cumple ítem 20" />
+            </td>
+            <td class="col-score">
+              <input type="number" class="score-input" min="0" max="5" step="0.5" value="0" aria-label="Puntaje ítem 20" />
+            </td>
+            <td class="col-obs">
+              <input type="text" class="obs-input" placeholder="Observaciones..." aria-label="Observación ítem 20" />
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="final-grid">
+      <div class="obs-box">
+        <label for="obsGenerales">Comentarios, Retroalimentación Técnica y Plan de Mejoramiento</label>
+        <textarea id="obsGenerales" placeholder="Registre observaciones sobre el circuito de potencia trifásico, la programación Ladder en S7-1200 (TON de encendido y parada inversa), protección térmica en cascada y pruebas de seguridad..."></textarea>
+      </div>
+
+      <div class="verdict-card failed" id="verdictCard">
+        <div class="verdict-title">Resultado Final de Evaluación</div>
+        <div class="verdict-score"><span id="finalScore">0</span> / 100</div>
+        <div class="status-badge status-failed" id="finalBadge">NO APROBADO</div>
+        <div class="verdict-note">Mínimo para aprobar: <strong>85 puntos</strong> y cumplimiento de ítems críticos.</div>
+      </div>
+    </section>
+
+    <section class="signatures">
+      <div class="sig-line">
+        <strong>Ing. Brayan Camilo Noreña Agudelo</strong>
+        Firma del Instructor Evaluador · C.E.A.I. – Regional Valle del Cauca
+      </div>
+      <div class="sig-line">
+        <strong>Firma del Aprendiz</strong>
+        Recibido y socializado el resultado de evaluación
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const PASSING_SCORE = 85;
+  document.getElementById('fecha').valueAsDate = new Date();
+  const rows = document.querySelectorAll('tbody tr');
+
+  rows.forEach(row => {
+    const maxVal = parseFloat(row.dataset.max);
+    const checkbox = row.querySelector('.chk-cumple');
+    const scoreInput = row.querySelector('.score-input');
+
+    checkbox.addEventListener('change', () => {
+      scoreInput.value = checkbox.checked ? maxVal : 0;
+      actualizarTotales();
+    });
+
+    scoreInput.addEventListener('input', () => {
+      let val = parseFloat(scoreInput.value);
+      if (isNaN(val) || val < 0) val = 0;
+      if (val > maxVal) {
+        val = maxVal;
+        scoreInput.value = maxVal;
+      }
+      checkbox.checked = (val === maxVal);
+      actualizarTotales();
+    });
+  });
+
+  function actualizarTotales() {
+    let grandTotal = 0;
+    let criticalFailed = false;
+
+    document.querySelectorAll('.section-block').forEach(section => {
+      let secTotal = 0;
+      section.querySelectorAll('tbody tr').forEach(row => {
+        const maxVal = parseFloat(row.dataset.max);
+        const val = parseFloat(row.querySelector('.score-input').value) || 0;
+        secTotal += val;
+        if (row.dataset.critical === 'true' && val < maxVal) {
+          criticalFailed = true;
+        }
+      });
+      section.querySelector('.sec-score').textContent = formatearNumero(secTotal);
+      grandTotal += secTotal;
+    });
+
+    const formattedTotal = formatearNumero(grandTotal);
+    const approved = (grandTotal >= PASSING_SCORE) && !criticalFailed;
+
+    document.getElementById('topScore').textContent = formattedTotal;
+    document.getElementById('finalScore').textContent = formattedTotal;
+
+    const progressBar = document.getElementById('progressBar');
+    progressBar.style.width = Math.min(grandTotal, 100) + '%';
+    progressBar.style.backgroundColor = approved ? '#39A900' : (grandTotal >= 60 ? '#f29900' : '#d93025');
+
+    document.getElementById('criticalAlert').classList.toggle('visible', grandTotal > 0 && criticalFailed);
+
+    const topBadge = document.getElementById('topBadge');
+    const finalBadge = document.getElementById('finalBadge');
+    const verdictCard = document.getElementById('verdictCard');
+
+    if (approved) {
+      topBadge.textContent = 'APROBADO';
+      topBadge.className = 'status-badge status-approved';
+      finalBadge.textContent = 'APROBADO';
+      finalBadge.className = 'status-badge status-approved';
+      verdictCard.className = 'verdict-card approved';
+    } else {
+      const txt = (grandTotal >= PASSING_SCORE && criticalFailed) ? 'NO APROBADO (CRÍTICO)' : 'NO APROBADO';
+      topBadge.textContent = txt;
+      topBadge.className = 'status-badge status-failed';
+      finalBadge.textContent = txt;
+      finalBadge.className = 'status-badge status-failed';
+      verdictCard.className = 'verdict-card failed';
+    }
+  }
+
+  function formatearNumero(num) {
+    return Number.isInteger(num) ? num.toString() : num.toFixed(1);
+  }
+
+  function marcarTodo() {
+    rows.forEach(row => {
+      const maxVal = parseFloat(row.dataset.max);
+      row.querySelector('.chk-cumple').checked = true;
+      row.querySelector('.score-input').value = maxVal;
+    });
+    actualizarTotales();
+  }
+
+  function limpiarTodo() {
+    rows.forEach(row => {
+      row.querySelector('.chk-cumple').checked = false;
+      row.querySelector('.score-input').value = 0;
+      row.querySelector('.obs-input').value = '';
+    });
+    document.getElementById('obsGenerales').value = '';
+    actualizarTotales();
+  }
+
+  actualizarTotales();
+</script>
+</body>
+</html>
